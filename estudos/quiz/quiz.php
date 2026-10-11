@@ -158,7 +158,7 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
                     <span class="eyebrow">Revisão inteligente</span>
                     <h1>Quiz</h1>
                     <p>
-                        Revise o que você estudou usando suas anotações e flashcards.
+                        Revise o que você estudou usando suas anotações e baralhos de flashcards.
                     </p>
                 </div>
             </section>
@@ -208,7 +208,7 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
                         </div>
 
                         <div class="content-source-grid">
-                            <section class="content-source-card">
+                            <section id="notes-source-card" class="content-source-card">
                                 <div class="content-source-head">
                                     <div>
                                         <span class="choice-icon notes-icon"><i class="fa-regular fa-note-sticky"></i></span>
@@ -224,15 +224,20 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
                                     <i class="fa-regular fa-note-sticky"></i>
                                     <span>Nenhuma anotação encontrada.</span>
                                 </div>
+
+                                <button id="toggle-notes-expand" class="content-expand-button" type="button" hidden>
+                                    <span>Expandir</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
                             </section>
 
-                            <section class="content-source-card">
+                            <section id="decks-source-card" class="content-source-card">
                                 <div class="content-source-head">
                                     <div>
                                         <span class="choice-icon flash-icon"><i class="fa-solid fa-layer-group"></i></span>
                                         <div>
-                                            <h3>Flashcards</h3>
-                                            <p>Mostrando os flashcards da matéria escolhida.</p>
+                                            <h3>Baralhos de Flashcards</h3>
+                                            <p>Escolha os baralhos da matéria que quer usar no quiz.</p>
                                         </div>
                                     </div>
                                     <button id="select-all-flashcards-content" class="mini-action" type="button">Selecionar visíveis</button>
@@ -240,8 +245,13 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
                                 <div id="flashcards-content-list" class="content-item-list"></div>
                                 <div id="flashcards-empty" class="content-empty" hidden>
                                     <i class="fa-solid fa-layer-group"></i>
-                                    <span>Nenhum flashcard encontrado.</span>
+                                    <span>Nenhum baralho encontrado.</span>
                                 </div>
+
+                                <button id="toggle-decks-expand" class="content-expand-button" type="button" hidden>
+                                    <span>Expandir</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
                             </section>
                         </div>
 
@@ -319,7 +329,7 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
 
                                 <div class="preview-benefits">
                                     <span><i class="fa-solid fa-check"></i> Filtra anotações por matéria</span>
-                                    <span><i class="fa-solid fa-check"></i> Filtra flashcards por matéria</span>
+                                    <span><i class="fa-solid fa-check"></i> Filtra baralhos por matéria</span>
                                     <span><i class="fa-solid fa-check"></i> Geral reúne todos os conteúdos</span>
                                 </div>
                             </div>
@@ -329,7 +339,7 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
                             <div class="tip-icon"><i class="fa-regular fa-lightbulb"></i></div>
                             <div>
                                 <strong>Dica FOAG</strong>
-                                <p>Depois de escolher a matéria, marque somente as anotações e os flashcards que quer usar naquele quiz.</p>
+                                <p>Depois de escolher a matéria, marque as anotações e os baralhos de flashcards que quer usar naquele quiz.</p>
                             </div>
                         </div>
                     </aside>
@@ -508,6 +518,50 @@ if (!isset($agendaData['notas']) || !is_array($agendaData['notas'])) {
         </div>
     </footer>
 
+    </div>
+</div>
+
+<!-- MODAL DE CONTEÚDOS EXPANDIDOS -->
+<div id="content-expand-modal" class="modal content-expand-modal" aria-hidden="true">
+    <div
+        class="modal-card content-expand-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="content-expand-title"
+    >
+        <button
+            id="close-content-expand-modal"
+            class="modal-close content-expand-close"
+            type="button"
+            aria-label="Fechar"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="content-expand-heading">
+            <span id="content-expand-icon" class="modal-icon">
+                <i class="fa-regular fa-note-sticky"></i>
+            </span>
+
+            <div>
+                <span class="eyebrow">Conteúdos disponíveis</span>
+                <h2 id="content-expand-title">Anotações</h2>
+                <p id="content-expand-subtitle">Selecione os conteúdos que entrarão no quiz.</p>
+            </div>
+        </div>
+
+        <div class="content-expand-toolbar">
+            <div>
+                <strong id="content-expand-count">0 itens</strong>
+                <small id="content-expand-selected-count">0 selecionados</small>
+            </div>
+
+            <button id="select-all-expanded-content" class="mini-action" type="button">
+                Selecionar todos
+            </button>
+        </div>
+
+        <div id="expanded-content-list" class="expanded-content-list"></div>
     </div>
 </div>
 

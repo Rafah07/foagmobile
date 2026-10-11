@@ -29,8 +29,11 @@
         selectedAnswer: null,
         locked: false,
         selectedNoteKeys: new Set(),
-        selectedFlashcardKeys: new Set()
+        selectedFlashcardKeys: new Set(),
+        expandedContentType: null
     };
+
+    const COLLAPSED_CONTENT_LIMIT = 3;
 
     const difficultyLabels = {
         easy: 'Fácil',
@@ -148,38 +151,52 @@
         return notes.sort((a, b) => b.timestamp - a.timestamp);
     }
 
-    function buildFlashcards() {
-        const cards = [];
+    function buildDecks() {
+        const decks = [];
 
         baralhos.forEach((deck, deckIndex) => {
             const deckCards = Array.isArray(deck?.cartoes) ? deck.cartoes : [];
             const deckId = String(deck?.id ?? `deck-${deckIndex}`);
-            const deckName = String(deck?.nome ?? deck?.titulo ?? 'Flashcards').trim();
+            const deckName = String(deck?.nome ?? deck?.titulo ?? 'Baralho').trim();
             const materia = String(deck?.materia ?? '').trim();
 
-            deckCards.forEach((card, cardIndex) => {
-                const pergunta = String(card?.pergunta ?? '').trim();
-                const resposta = String(card?.resposta ?? '').trim();
-                if (!pergunta || !resposta) return;
+            const cards = deckCards
+                .map((card, cardIndex) => {
+                    const pergunta = String(card?.pergunta ?? '').trim();
+                    const resposta = String(card?.resposta ?? '').trim();
+                    if (!pergunta || !resposta) return null;
 
-                const cardId = String(card?.id ?? `card-${cardIndex}`);
-                cards.push({
-                    key: `flash::${deckId}::${cardId}`,
-                    id: cardId,
-                    deckId,
-                    deckName,
-                    materia,
-                    pergunta,
-                    resposta
-                });
+                    const cardId = String(card?.id ?? `card-${cardIndex}`);
+
+                    return {
+                        key: `flash::${deckId}::${cardId}`,
+                        id: cardId,
+                        deckId,
+                        deckName,
+                        materia,
+                        pergunta,
+                        resposta
+                    };
+                })
+                .filter(Boolean);
+
+            if (!cards.length) return;
+
+            decks.push({
+                key: `deck::${deckId}`,
+                id: deckId,
+                nome: deckName,
+                materia,
+                cards,
+                quantidade: cards.length
             });
         });
 
-        return cards;
+        return decks;
     }
 
     const notes = buildNotes();
-    const flashcards = buildFlashcards();
+    const decks = buildDecks();
 
     function populateSubjects() {
         const select = el('quiz-subject');
@@ -245,14 +262,17 @@
         });
     }
 
-    function visibleFlashcards() {
+    function visibleDecks() {
         const search = currentSearch();
         const subject = normalize(currentSubjectFilter());
         const geral = isGeneralSubjectFilter();
 
-        return flashcards.filter((card) => {
-            const haystack =
-                normalize(`${card.pergunta} ${card.resposta} ${card.deckName} ${card.materia}`);
+        return decks.filter((deck) => {
+            const haystack = normalize(
+                `${deck.nome} ${deck.materia} ${deck.cards
+                    .map((card) => `${card.pergunta} ${card.resposta}`)
+                    .join(' ')}`
+            );
 
             const matchesSearch =
                 !search ||
@@ -260,7 +280,7 @@
 
             const matchesSubject =
                 geral ||
-                normalize(card.materia) === subject;
+                normalize(deck.materia) === subject;
 
             return matchesSearch && matchesSubject;
         });
@@ -271,16 +291,40 @@
         return value.length > max ? `${value.slice(0, max - 1)}…` : value;
     }
 
+    function displayedNotes() {
+        return visibleNotes().slice(0, COLLAPSED_CONTENT_LIMIT);
+    }
+
+    function displayedDecks() {
+        return visibleDecks().slice(0, COLLAPSED_CONTENT_LIMIT);
+    }
+
+    function updateExpandButton(buttonId, total) {
+        const button = el(buttonId);
+        if (!button) return;
+
+        const hasMore = total > COLLAPSED_CONTENT_LIMIT;
+        button.hidden = !hasMore;
+
+        if (!hasMore) return;
+
+        const remaining = Math.max(0, total - COLLAPSED_CONTENT_LIMIT);
+
+        button.innerHTML =
+            `<span>Expandir +${remaining}</span><i class="fa-solid fa-up-right-and-down-left-from-center"></i>`;
+    }
+
     function renderNotes() {
         const list = el('notes-content-list');
         const empty = el('notes-empty');
         const items = visibleNotes();
+        const itemsToRender = displayedNotes();
 
         list.innerHTML = '';
         empty.hidden = items.length > 0;
         list.hidden = items.length === 0;
 
-        items.forEach((note) => {
+        itemsToRender.forEach((note) => {
             const label = document.createElement('label');
             label.className = 'selectable-content-item';
             label.dataset.key = note.key;
@@ -302,39 +346,52 @@
             list.appendChild(label);
         });
 
+        updateExpandButton(
+            'toggle-notes-expand',
+            items.length
+        );
+
         updateBulkButtons();
     }
 
     function renderFlashcards() {
         const list = el('flashcards-content-list');
         const empty = el('flashcards-empty');
-        const items = visibleFlashcards();
+        const items = visibleDecks();
+        const itemsToRender = displayedDecks();
 
         list.innerHTML = '';
         empty.hidden = items.length > 0;
         list.hidden = items.length === 0;
 
-        items.forEach((card) => {
+        itemsToRender.forEach((deck) => {
             const label = document.createElement('label');
-            label.className = 'selectable-content-item flashcard-content-item';
-            label.dataset.key = card.key;
-            label.dataset.type = 'flashcard';
+            label.className = 'selectable-content-item flashcard-content-item deck-content-item';
+            label.dataset.key = deck.key;
+            label.dataset.type = 'deck';
 
-            const checked = state.selectedFlashcardKeys.has(card.key);
+            const checked = state.selectedFlashcardKeys.has(deck.key);
+            const qtdLabel = `${deck.quantidade} ${deck.quantidade === 1 ? 'cartão' : 'cartões'}`;
+
             label.innerHTML = `
                 <input class="content-checkbox flashcard-content-checkbox" type="checkbox" ${checked ? 'checked' : ''}>
                 <span class="content-checkmark"><i class="fa-solid fa-check"></i></span>
                 <span class="content-item-body">
                     <span class="content-item-meta">
-                        <span><i class="fa-solid fa-layer-group"></i> ${escapeHtml(card.deckName)}</span>
-                        ${card.materia ? `<span>${escapeHtml(card.materia)}</span>` : ''}
+                        <span><i class="fa-solid fa-layer-group"></i> Baralho</span>
+                        ${deck.materia ? `<span>${escapeHtml(deck.materia)}</span>` : ''}
                     </span>
-                    <strong>${escapeHtml(truncate(card.pergunta, 100))}</strong>
-                    <small>${escapeHtml(truncate(card.resposta, 110))}</small>
+                    <strong>${escapeHtml(truncate(deck.nome, 100))}</strong>
+                    <small>${escapeHtml(qtdLabel)}</small>
                 </span>
             `;
             list.appendChild(label);
         });
+
+        updateExpandButton(
+            'toggle-decks-expand',
+            items.length
+        );
 
         updateBulkButtons();
     }
@@ -349,14 +406,18 @@
         return notes.filter((note) => state.selectedNoteKeys.has(note.key));
     }
 
+    function selectedDecks() {
+        return decks.filter((deck) => state.selectedFlashcardKeys.has(deck.key));
+    }
+
     function selectedFlashcards() {
-        return flashcards.filter((card) => state.selectedFlashcardKeys.has(card.key));
+        return selectedDecks().flatMap((deck) => deck.cards);
     }
 
     function updateSelectionSummary() {
         const noteCount = state.selectedNoteKeys.size;
-        const flashCount = state.selectedFlashcardKeys.size;
-        const total = noteCount + flashCount;
+        const deckCount = state.selectedFlashcardKeys.size;
+        const total = noteCount + deckCount;
 
         el('selected-content-count').textContent =
             `${total} ${total === 1 ? 'conteúdo selecionado' : 'conteúdos selecionados'}`;
@@ -366,27 +427,173 @@
         } else {
             const parts = [];
             if (noteCount) parts.push(`${noteCount} ${noteCount === 1 ? 'anotação' : 'anotações'}`);
-            if (flashCount) parts.push(`${flashCount} ${flashCount === 1 ? 'flashcard' : 'flashcards'}`);
+            if (deckCount) parts.push(`${deckCount} ${deckCount === 1 ? 'baralho' : 'baralhos'}`);
             el('selected-content-detail').textContent = parts.join(' + ');
         }
 
         el('clear-content-selection').disabled = total === 0;
     }
 
+    function expandedItems() {
+        return state.expandedContentType === 'notes'
+            ? visibleNotes()
+            : visibleDecks();
+    }
+
+    function renderExpandedContent() {
+        const list = el('expanded-content-list');
+        const title = el('content-expand-title');
+        const subtitle = el('content-expand-subtitle');
+        const icon = el('content-expand-icon');
+        const count = el('content-expand-count');
+        const selectedCount = el('content-expand-selected-count');
+        const bulkButton = el('select-all-expanded-content');
+
+        if (!list || !state.expandedContentType) return;
+
+        const items = expandedItems();
+        const isNotes = state.expandedContentType === 'notes';
+
+        title.textContent = isNotes
+            ? 'Anotações'
+            : 'Baralhos de Flashcards';
+
+        subtitle.textContent = isNotes
+            ? `Anotações disponíveis em ${currentSubjectLabel()}.`
+            : `Baralhos disponíveis em ${currentSubjectLabel()}.`;
+
+        icon.innerHTML = isNotes
+            ? '<i class="fa-regular fa-note-sticky"></i>'
+            : '<i class="fa-solid fa-layer-group"></i>';
+
+        count.textContent =
+            `${items.length} ${items.length === 1 ? 'item' : 'itens'}`;
+
+        list.innerHTML = '';
+
+        if (!items.length) {
+            const empty = document.createElement('div');
+            empty.className = 'content-empty expanded-content-empty';
+            empty.innerHTML = isNotes
+                ? '<i class="fa-regular fa-note-sticky"></i><span>Nenhuma anotação encontrada.</span>'
+                : '<i class="fa-solid fa-layer-group"></i><span>Nenhum baralho encontrado.</span>';
+            list.appendChild(empty);
+            selectedCount.textContent = '0 selecionados';
+            bulkButton.disabled = true;
+            bulkButton.textContent = 'Selecionar todos';
+            return;
+        }
+
+        let selected = 0;
+
+        items.forEach((item) => {
+            const label = document.createElement('label');
+            label.className = isNotes
+                ? 'selectable-content-item expanded-selectable-item'
+                : 'selectable-content-item flashcard-content-item deck-content-item expanded-selectable-item';
+            label.dataset.key = item.key;
+            label.dataset.type = isNotes ? 'note' : 'deck';
+
+            const checked = isNotes
+                ? state.selectedNoteKeys.has(item.key)
+                : state.selectedFlashcardKeys.has(item.key);
+
+            if (checked) selected += 1;
+
+            if (isNotes) {
+                label.innerHTML = `
+                    <input class="content-checkbox expanded-note-checkbox" type="checkbox" ${checked ? 'checked' : ''}>
+                    <span class="content-checkmark"><i class="fa-solid fa-check"></i></span>
+                    <span class="content-item-body">
+                        <span class="content-item-meta">
+                            <span><i class="fa-regular fa-note-sticky"></i> ${escapeHtml(item.materia || 'Geral')}</span>
+                            ${item.date ? `<span>${escapeHtml(item.date)}</span>` : ''}
+                        </span>
+                        <strong>${escapeHtml(item.title)}</strong>
+                        <small>${escapeHtml(truncate(item.text, 180))}</small>
+                    </span>
+                `;
+            } else {
+                const qtdLabel = `${item.quantidade} ${item.quantidade === 1 ? 'cartão' : 'cartões'}`;
+                label.innerHTML = `
+                    <input class="content-checkbox expanded-deck-checkbox" type="checkbox" ${checked ? 'checked' : ''}>
+                    <span class="content-checkmark"><i class="fa-solid fa-check"></i></span>
+                    <span class="content-item-body">
+                        <span class="content-item-meta">
+                            <span><i class="fa-solid fa-layer-group"></i> Baralho</span>
+                            ${item.materia ? `<span>${escapeHtml(item.materia)}</span>` : ''}
+                        </span>
+                        <strong>${escapeHtml(item.nome)}</strong>
+                        <small>${escapeHtml(qtdLabel)}</small>
+                    </span>
+                `;
+            }
+
+            list.appendChild(label);
+        });
+
+        selectedCount.textContent =
+            `${selected} ${selected === 1 ? 'selecionado' : 'selecionados'}`;
+
+        bulkButton.disabled = false;
+        bulkButton.textContent = selected === items.length
+            ? 'Desmarcar todos'
+            : 'Selecionar todos';
+    }
+
+    function openContentExpandModal(type) {
+        state.expandedContentType = type;
+        renderExpandedContent();
+
+        const modal = el('content-expand-modal');
+        modal?.classList.add('open');
+        modal?.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('quiz-modal-open');
+    }
+
+    function closeContentExpandModal() {
+        const modal = el('content-expand-modal');
+        modal?.classList.remove('open');
+        modal?.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('quiz-modal-open');
+        state.expandedContentType = null;
+        renderContentLists();
+    }
+
+    function toggleAllExpandedContent() {
+        const items = expandedItems();
+        if (!items.length || !state.expandedContentType) return;
+
+        const targetSet = state.expandedContentType === 'notes'
+            ? state.selectedNoteKeys
+            : state.selectedFlashcardKeys;
+
+        const allSelected = items.every((item) => targetSet.has(item.key));
+
+        items.forEach((item) => {
+            if (allSelected) targetSet.delete(item.key);
+            else targetSet.add(item.key);
+        });
+
+        renderExpandedContent();
+        updateSelectionSummary();
+        updateBulkButtons();
+    }
+
     function updateBulkButtons() {
-        const visibleNoteItems = visibleNotes();
+        const visibleNoteItems = displayedNotes();
         const allNotesSelected = visibleNoteItems.length > 0 && visibleNoteItems.every((n) => state.selectedNoteKeys.has(n.key));
         el('select-all-notes').textContent = allNotesSelected ? 'Desmarcar visíveis' : 'Selecionar visíveis';
         el('select-all-notes').disabled = visibleNoteItems.length === 0;
 
-        const visibleCardItems = visibleFlashcards();
-        const allCardsSelected = visibleCardItems.length > 0 && visibleCardItems.every((c) => state.selectedFlashcardKeys.has(c.key));
-        el('select-all-flashcards-content').textContent = allCardsSelected ? 'Desmarcar visíveis' : 'Selecionar visíveis';
-        el('select-all-flashcards-content').disabled = visibleCardItems.length === 0;
+        const visibleDeckItems = displayedDecks();
+        const allDecksSelected = visibleDeckItems.length > 0 && visibleDeckItems.every((deck) => state.selectedFlashcardKeys.has(deck.key));
+        el('select-all-flashcards-content').textContent = allDecksSelected ? 'Desmarcar visíveis' : 'Selecionar visíveis';
+        el('select-all-flashcards-content').disabled = visibleDeckItems.length === 0;
     }
 
     function toggleVisibleNotes() {
-        const items = visibleNotes();
+        const items = displayedNotes();
         const allSelected = items.length > 0 && items.every((n) => state.selectedNoteKeys.has(n.key));
         items.forEach((note) => {
             if (allSelected) state.selectedNoteKeys.delete(note.key);
@@ -396,11 +603,11 @@
     }
 
     function toggleVisibleFlashcards() {
-        const items = visibleFlashcards();
-        const allSelected = items.length > 0 && items.every((c) => state.selectedFlashcardKeys.has(c.key));
-        items.forEach((card) => {
-            if (allSelected) state.selectedFlashcardKeys.delete(card.key);
-            else state.selectedFlashcardKeys.add(card.key);
+        const items = displayedDecks();
+        const allSelected = items.length > 0 && items.every((deck) => state.selectedFlashcardKeys.has(deck.key));
+        items.forEach((deck) => {
+            if (allSelected) state.selectedFlashcardKeys.delete(deck.key);
+            else state.selectedFlashcardKeys.add(deck.key);
         });
         renderContentLists();
     }
@@ -415,23 +622,25 @@
     function getConfig() {
         const type = document.querySelector('input[name="quiz-type"]:checked')?.value ?? 'multiple';
         const selectedNotesData = selectedNotes();
+        const selectedDecksData = selectedDecks();
         const selectedFlashcardsData = selectedFlashcards();
 
         return {
             filterSubject: currentSubjectFilter(),
             subjectLabel: currentSubjectLabel(),
             selectedNotes: selectedNotesData,
+            selectedDecks: selectedDecksData,
             selectedFlashcards: selectedFlashcardsData,
             count: Number(el('quiz-count').value || 10),
             difficulty: el('quiz-difficulty').value,
             type,
-            totalContents: selectedNotesData.length + selectedFlashcardsData.length
+            totalContents: selectedNotesData.length + selectedDecksData.length
         };
     }
 
     function validateConfig(config) {
         if (!config.totalContents) {
-            setAlert(el('setup-warning'), 'Selecione pelo menos uma anotação ou um flashcard para montar o quiz.', 'error');
+            setAlert(el('setup-warning'), 'Selecione pelo menos uma anotação ou um baralho para montar o quiz.', 'error');
             return false;
         }
 
@@ -449,6 +658,12 @@
                 quantidade: config.count,
                 dificuldade: config.difficulty,
                 tipo: config.type,
+                baralhos_selecionados: config.selectedDecks.map((deck) => ({
+                    id: deck.id,
+                    nome: deck.nome,
+                    materia: deck.materia,
+                    quantidade_cartoes: deck.quantidade
+                })),
                 conteudos: [
                     ...config.selectedNotes.map((note) => ({
                         tipo: 'anotacao',
@@ -559,13 +774,13 @@
         // interrompemos e avisamos claramente.
         if (config.selectedNotes.length) {
             throw new Error(
-                'As anotações selecionadas já estão prontas para entrar no quiz, mas precisam da API de IA. Por enquanto, gere o quiz somente com os flashcards selecionados ou conecte a API.'
+                'As anotações selecionadas já estão prontas para entrar no quiz, mas precisam da API de IA. Por enquanto, gere o quiz somente com os baralhos selecionados ou conecte a API.'
             );
         }
 
         const pool = config.selectedFlashcards;
         if (!pool.length) {
-            throw new Error('Selecione pelo menos um flashcard para gerar o quiz sem a API.');
+            throw new Error('Selecione pelo menos um baralho com flashcards para gerar o quiz sem a API.');
         }
 
         const shuffled = shuffle(pool);
@@ -933,6 +1148,10 @@
         state.answers = [];
         state.selectedAnswer = null;
         state.locked = false;
+        state.expandedContentType = null;
+        document.body.classList.remove('quiz-modal-open');
+        el('content-expand-modal')?.classList.remove('open');
+        el('content-expand-modal')?.setAttribute('aria-hidden', 'true');
         renderContentLists();
         showScreen('setup');
     }
@@ -952,6 +1171,42 @@
         el('select-all-notes').addEventListener('click', toggleVisibleNotes);
         el('select-all-flashcards-content').addEventListener('click', toggleVisibleFlashcards);
         el('clear-content-selection').addEventListener('click', clearSelection);
+
+        el('toggle-notes-expand')?.addEventListener('click', () => {
+            openContentExpandModal('notes');
+        });
+
+        el('toggle-decks-expand')?.addEventListener('click', () => {
+            openContentExpandModal('decks');
+        });
+
+        el('close-content-expand-modal')?.addEventListener('click', closeContentExpandModal);
+        el('select-all-expanded-content')?.addEventListener('click', toggleAllExpandedContent);
+
+        el('content-expand-modal')?.addEventListener('click', (event) => {
+            if (event.target === el('content-expand-modal')) {
+                closeContentExpandModal();
+            }
+        });
+
+        el('expanded-content-list')?.addEventListener('change', (event) => {
+            const item = event.target.closest('.selectable-content-item');
+            if (!item) return;
+
+            const input = event.target.closest('input[type="checkbox"]');
+            if (!input) return;
+
+            const targetSet = item.dataset.type === 'note'
+                ? state.selectedNoteKeys
+                : state.selectedFlashcardKeys;
+
+            if (input.checked) targetSet.add(item.dataset.key);
+            else targetSet.delete(item.dataset.key);
+
+            renderExpandedContent();
+            updateSelectionSummary();
+            updateBulkButtons();
+        });
 
         el('notes-content-list').addEventListener('change', (event) => {
             const input = event.target.closest('.note-checkbox');
@@ -1016,6 +1271,10 @@
         });
 
         document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && el('content-expand-modal')?.classList.contains('open')) {
+                closeContentExpandModal();
+                return;
+            }
             if (event.key !== 'Escape') return;
             if (el('flashcard-modal').classList.contains('open')) closeFlashcardModal();
             if (el('logout-modal')?.classList.contains('open')) {

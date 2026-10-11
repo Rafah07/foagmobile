@@ -2066,3 +2066,221 @@ nav.menu a:hover {
         width: fit-content;
     }
 }
+
+/* QUIZ — seleção por baralho */
+.deck-content-item .content-item-body strong {
+    font-size: 13px;
+}
+
+.deck-content-item .content-item-body small {
+    display: block;
+    margin-top: 4px;
+    color: #7b8796;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   QUIZ — ESTADOS VAZIOS E EXPANSÃO DE CONTEÚDOS
+========================================================= */
+
+/* O CSS antigo usava display:grid e acabava anulando o atributo hidden. */
+.content-empty[hidden],
+.content-item-list[hidden],
+.content-expand-button[hidden] {
+    display: none !important;
+}
+
+/* Cada coluna mantém sua própria altura. */
+.content-source-grid {
+    align-items: start;
+}
+
+.content-source-card {
+    align-self: start;
+}
+
+/* No estado recolhido só renderizamos os primeiros itens; não precisa scroll. */
+.content-item-list {
+    max-height: none;
+    overflow: visible;
+}
+
+
+.content-expand-button {
+    width: 100%;
+    min-height: 38px;
+    margin-top: 10px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #dce7f0;
+    border-radius: 10px;
+    background: #f7fbff;
+    color: #2f91df;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.content-expand-button:hover {
+    border-color: #a9d7f8;
+    background: #eef8ff;
+}
+
+.content-expand-button i {
+    font-size: 9px;
+}
+
+
+
+/* =========================================================
+   QUIZ — EXPANSÃO EM MODAL (PADRÃO CALENDÁRIO)
+========================================================= */
+body.quiz-modal-open {
+    overflow: hidden !important;
+}
+
+.content-expand-modal {
+    z-index: 350;
+    padding: 24px;
+    background: rgba(15, 23, 42, .62);
+    backdrop-filter: blur(4px);
+}
+
+.content-expand-modal-card {
+    width: min(780px, calc(100vw - 48px));
+    height: min(720px, calc(100vh - 48px));
+    max-height: none;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2eaf2;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 28px 80px rgba(7, 26, 46, .32);
+}
+
+.content-expand-heading {
+    padding-right: 50px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+}
+
+.content-expand-heading h2 {
+    margin: 3px 0 3px;
+    font-size: 22px;
+}
+
+.content-expand-heading p {
+    margin: 0;
+    color: #778394;
+    font-size: 11px;
+}
+
+.content-expand-close {
+    z-index: 3;
+}
+
+.content-expand-toolbar {
+    min-height: 54px;
+    margin: 20px 0 13px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 0 0 auto;
+    border: 1px solid #e2ebf3;
+    border-radius: 12px;
+    background: #f8fbfe;
+}
+
+.content-expand-toolbar strong,
+.content-expand-toolbar small {
+    display: block;
+}
+
+.content-expand-toolbar strong {
+    color: #344054;
+    font-size: 12px;
+}
+
+.content-expand-toolbar small {
+    margin-top: 2px;
+    color: #8a96a6;
+    font-size: 10px;
+}
+
+.expanded-content-list {
+    min-height: 0;
+    flex: 1 1 auto;
+    padding-right: 6px;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.expanded-selectable-item {
+    min-height: 78px;
+}
+
+.expanded-selectable-item .content-item-body strong {
+    font-size: 13px;
+}
+
+.expanded-selectable-item .content-item-body small {
+    line-height: 1.45;
+}
+
+.expanded-content-empty {
+    min-height: 260px;
+}
+
+.content-expand-modal-card ::-webkit-scrollbar {
+    width: 7px;
+}
+
+.content-expand-modal-card ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #c6d3df;
+}
+
+.content-expand-modal-card ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+@media (max-width: 700px) {
+    .content-expand-modal {
+        padding: 12px;
+    }
+
+    .content-expand-modal-card {
+        width: calc(100vw - 24px);
+        height: calc(100vh - 24px);
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    .content-expand-heading {
+        padding-right: 42px;
+    }
+
+    .content-expand-heading h2 {
+        font-size: 19px;
+    }
+
+    .content-expand-toolbar {
+        align-items: flex-start;
+    }
+}

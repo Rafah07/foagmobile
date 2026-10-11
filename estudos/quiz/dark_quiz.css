@@ -227,3 +227,43 @@ body.dark-mode .quiz-options-divider::after {
 body.dark-mode .review-save-subject {
     background: #1b2937;
 }
+
+
+/* QUIZ — EXPANDIR CONTEÚDOS / MODO ESCURO */
+body.dark-mode .content-expand-button {
+    border-color: #31465a;
+    background: #1a2a39;
+    color: #78c4ff;
+}
+
+body.dark-mode .content-expand-button:hover {
+    border-color: #3d617e;
+    background: #203447;
+}
+
+
+/* QUIZ — MODAL DE EXPANSÃO / MODO ESCURO */
+body.dark-mode .content-expand-modal-card {
+    background: #182431 !important;
+    border-color: #2d4053 !important;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .48);
+}
+
+body.dark-mode .content-expand-heading h2,
+body.dark-mode .content-expand-toolbar strong {
+    color: #edf4fb !important;
+}
+
+body.dark-mode .content-expand-heading p,
+body.dark-mode .content-expand-toolbar small {
+    color: #93a2b3 !important;
+}
+
+body.dark-mode .content-expand-toolbar {
+    background: #1d2b3a !important;
+    border-color: #31465a !important;
+}
+
+body.dark-mode .content-expand-modal-card ::-webkit-scrollbar-thumb {
+    background: #44586b;
+}
