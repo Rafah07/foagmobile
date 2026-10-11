@@ -3544,3 +3544,104 @@ body.dark-mode #btn-excluir-linha-horario.horario-btn-desativado {
         min-width: 0 !important;
     }
 }
+
+
+/* =========================================================
+   FOAG — MATÉRIA DAS ANOTAÇÕES
+========================================================= */
+
+.modal-nomear-nota .modal-content {
+    text-align: left;
+}
+
+.modal-nomear-nota .modal-content h3 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.nota-modal-campo {
+    margin-bottom: 14px;
+}
+
+.nota-modal-campo label {
+    display: block;
+    margin-bottom: 6px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.modal-nomear-nota .nota-modal-campo input,
+.modal-nomear-nota .nota-modal-campo select {
+    width: 100%;
+    min-height: 43px;
+    margin: 0;
+    padding: 9px 11px;
+    box-sizing: border-box;
+    border: 1px solid #d9e2ec;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #344054;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.modal-nomear-nota .nota-modal-campo input:focus,
+.modal-nomear-nota .nota-modal-campo select:focus {
+    border-color: #38a5ff;
+    box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.12);
+}
+
+.nota-modal-campo small {
+    display: block;
+    margin-top: 6px;
+    color: #98a2b3;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.nota-cabecalho-info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nota-cabecalho-info .nota-titulo {
+    min-width: 0;
+    flex: 1;
+}
+
+.nota-materia {
+    max-width: 48%;
+    padding: 5px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: #eef8ff;
+    color: #2e8fde;
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nota-materia i {
+    flex: 0 0 auto;
+    font-size: 8px;
+}
+
+@media (max-width: 520px) {
+    .nota-cabecalho-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .nota-materia {
+        max-width: 100%;
+    }
+}

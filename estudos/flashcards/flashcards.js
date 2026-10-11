@@ -684,6 +684,32 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
 
+    // EXCLUIR BARALHO (com confirmação)
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'deck-delete-btn';
+    deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i> Excluir';
+    deleteButton.setAttribute('aria-label', `Excluir baralho ${baralho.nome}`);
+    deleteButton.addEventListener('click', async () => {
+      if (!await window.foagConfirmar({ titulo: 'Excluir baralho?', mensagem: 'O baralho e todos os cartões dele serão excluídos.', detalhe: baralho.nome })) return;
+      deleteButton.disabled = true;
+      try {
+        const response = await fetch('excluir_baralho.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ baralho_id: baralho.id })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.sucesso) throw new Error(result.mensagem || 'Não foi possível excluir o baralho.');
+        baralhos = baralhos.filter(item => String(item.id) !== String(baralho.id));
+        renderDecks();
+        showToast('Baralho excluído com sucesso.');
+      } catch (error) {
+        showToast(error.message || 'Erro ao excluir o baralho.');
+        deleteButton.disabled = false;
+      }
+    });
+
     deckActions.appendChild(
     manageButton
     );
@@ -691,6 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
     deckActions.appendChild(
     studyButton
     );
+
 
 
     footer.appendChild(
@@ -704,6 +731,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================
     // MONTAR CARD
     // ==========================
+
+    card.appendChild(deleteButton);
 
     card.appendChild(
       top

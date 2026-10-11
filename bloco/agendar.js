@@ -331,6 +331,11 @@ document.addEventListener('DOMContentLoaded', function () {
             'nome-nota'
         );
 
+    const selectMateriaNota =
+        document.getElementById(
+            'materia-nota'
+        );
+
     const btnConfirmarNomeNota =
         document.getElementById(
             'confirmar-nome-nota'
@@ -378,8 +383,131 @@ document.addEventListener('DOMContentLoaded', function () {
     let dadosExclusao =
         null;
 
+    function normalizarMateriaNota(
+        valor
+    ) {
+        const chave =
+            String(
+                valor || ''
+            ).trim();
+
+        if (
+            chave === '' ||
+            chave.toLocaleLowerCase('pt-BR') ===
+                'geral'
+        ) {
+            return {
+                id: 'geral',
+                nome: 'Geral'
+            };
+        }
+
+        const chaveNormalizada =
+            chave.toLocaleLowerCase(
+                'pt-BR'
+            );
+
+        const encontrada =
+            materiasHorario.find(
+                function (
+                    materia
+                ) {
+                    return (
+                        materia.id
+                            .toLocaleLowerCase(
+                                'pt-BR'
+                            ) ===
+                            chaveNormalizada ||
+                        materia.nome
+                            .toLocaleLowerCase(
+                                'pt-BR'
+                            ) ===
+                            chaveNormalizada
+                    );
+                }
+            );
+
+        if (!encontrada) {
+            return {
+                id: 'geral',
+                nome: 'Geral'
+            };
+        }
+
+        return {
+            id:
+                encontrada.id,
+
+            nome:
+                encontrada.nome
+        };
+    }
+
+    function preencherMateriasNota() {
+        if (
+            !selectMateriaNota
+        ) {
+            return;
+        }
+
+        const valorAtual =
+            selectMateriaNota.value ||
+            'geral';
+
+        selectMateriaNota.innerHTML =
+            '';
+
+        const opcaoGeral =
+            document.createElement(
+                'option'
+            );
+
+        opcaoGeral.value =
+            'geral';
+
+        opcaoGeral.textContent =
+            'Geral';
+
+        selectMateriaNota.appendChild(
+            opcaoGeral
+        );
+
+        materiasHorario.forEach(
+            function (
+                materia
+            ) {
+                const opcao =
+                    document.createElement(
+                        'option'
+                    );
+
+                opcao.value =
+                    materia.id;
+
+                opcao.textContent =
+                    materia.nome;
+
+                selectMateriaNota
+                    .appendChild(
+                        opcao
+                    );
+            }
+        );
+
+        const materiaAtual =
+            normalizarMateriaNota(
+                valorAtual
+            );
+
+        selectMateriaNota.value =
+            materiaAtual.id;
+    }
+
+    preencherMateriasNota();
+
     function abrirModalNomearNota(
-        tituloInicial = ''
+        tituloInicial = '',
+        materiaInicial = 'geral'
     ) {
         if (
             !modalNomearNota ||
@@ -388,8 +516,22 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
+        preencherMateriasNota();
+
         inputNomeNota.value =
             tituloInicial;
+
+        if (
+            selectMateriaNota
+        ) {
+            const materia =
+                normalizarMateriaNota(
+                    materiaInicial
+                );
+
+            selectMateriaNota.value =
+                materia.id;
+        }
 
         modalNomearNota.style.display =
             'flex';
@@ -418,11 +560,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 '';
         }
 
+        if (
+            selectMateriaNota
+        ) {
+            selectMateriaNota.value =
+                'geral';
+        }
+
         notaPendente =
             '';
-
-        notaEmEdicaoId =
-            null;
     }
 
     function abrirModalExclusao(
@@ -1631,12 +1777,32 @@ document.addEventListener('DOMContentLoaded', function () {
                 elementoNota.className =
                     'nota-item';
 
+                const materiaDaNota =
+                    normalizarMateriaNota(
+                        nota.materia_id ||
+                        nota.materia ||
+                        'geral'
+                    );
+
                 elementoNota.innerHTML = `
-                    <span class="nota-titulo">
-                        ${escaparHtml(
-                            nota.titulo
-                        )}
-                    </span>
+                    <div class="nota-cabecalho-info">
+                        <span class="nota-titulo">
+                            ${escaparHtml(
+                                nota.titulo
+                            )}
+                        </span>
+
+                        <span class="nota-materia">
+                            <i class="fa-solid ${
+                                materiaDaNota.id === 'geral'
+                                    ? 'fa-layer-group'
+                                    : 'fa-book'
+                            }"></i>
+                            ${escaparHtml(
+                                materiaDaNota.nome
+                            )}
+                        </span>
+                    </div>
 
                     <span class="nota-data">
                         ${escaparHtml(
@@ -1814,7 +1980,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function salvarNotaComTitulo(
         texto,
-        titulo
+        titulo,
+        materiaValor = 'geral'
     ) {
         const textoTratado =
             String(
@@ -1825,6 +1992,11 @@ document.addEventListener('DOMContentLoaded', function () {
             String(
                 titulo || ''
             ).trim();
+
+        const materiaTratada =
+            normalizarMateriaNota(
+                materiaValor
+            );
 
         if (
             notaEmEdicaoId &&
@@ -1901,6 +2073,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     texto:
                         textoTratado,
 
+                    materia_id:
+                        materiaTratada.id,
+
+                    materia:
+                        materiaTratada.nome,
+
                     notaEmEdicaoId:
                         notaEmEdicaoId
                 }
@@ -1938,6 +2116,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 texto:
                     textoTratado,
 
+                materia_id:
+                    materiaTratada.id,
+
+                materia:
+                    materiaTratada.nome,
+
                 data:
                     new Date()
                         .toLocaleString(
@@ -1956,6 +2140,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     texto:
                         textoTratado,
+
+                    materia_id:
+                        materiaTratada.id,
+
+                    materia:
+                        materiaTratada.nome,
 
                     data:
                         new Date()
@@ -2038,6 +2228,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 texto:
                     dados.texto,
 
+                materia_id:
+                    dados.materia_id ||
+                    'geral',
+
+                materia:
+                    dados.materia ||
+                    'Geral',
+
                 data:
                     new Date()
                         .toLocaleString(
@@ -2077,6 +2275,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 'editando-nota-aviso'
             )
             ?.remove();
+
+        fecharModalNomearNota();
     }
 
     function excluirNota(
@@ -2335,11 +2535,18 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (
                         notaOriginal
                     ) {
-                        salvarNotaComTitulo(
-                            texto,
+                        notaPendente =
+                            texto;
+
+                        abrirModalNomearNota(
+                            notaOriginal
+                                .titulo,
 
                             notaOriginal
-                                .titulo
+                                .materia_id ||
+                            notaOriginal
+                                .materia ||
+                            'geral'
                         );
 
                     } else {
@@ -2369,10 +2576,16 @@ document.addEventListener('DOMContentLoaded', function () {
                         .trim() ||
                     '';
 
+                const materia =
+                    selectMateriaNota
+                        ?.value ||
+                    'geral';
+
                 const salvou =
                     salvarNotaComTitulo(
                         notaPendente,
-                        titulo
+                        titulo,
+                        materia
                     );
 
                 if (

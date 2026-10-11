@@ -134,6 +134,7 @@ $current = basename($_SERVER['PHP_SELF']);
 
     <link rel="stylesheet" href="flashcards.css">
     <link rel="stylesheet" href="dark_flash.css">
+    <link rel="stylesheet" href="confirmacao.css?v=<?= time() ?>">
     <link rel="stylesheet" href="../../m.escuro/dark_basee.css">
     <link rel="stylesheet" href="../../global/css/cursor.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -787,6 +788,7 @@ $current = basename($_SERVER['PHP_SELF']);
 ></div>
 <script src="../../global/js/cursor.js?v=<?= time() ?>"></script>
 
+<script defer src="confirmacao.js?v=<?= time() ?>"></script>
 <script defer src="flashcards.js?v=<?= time() ?>"></script>
 
 <script src="../../configuracoes/aparencia.js?v=6"></script>

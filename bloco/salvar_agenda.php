@@ -318,6 +318,142 @@ if (
 
 
 // ==========================================
+// NORMALIZAR MATÉRIA DAS ANOTAÇÕES
+// ==========================================
+
+$arquivoMaterias =
+    $pastaUsuario
+    . '/materias.json';
+
+$materiasDisponiveis =
+    [];
+
+if (file_exists($arquivoMaterias)) {
+
+    $materiasJson =
+        json_decode(
+            file_get_contents(
+                $arquivoMaterias
+            ),
+            true
+        );
+
+    if (is_array($materiasJson)) {
+
+        $listaMaterias =
+            isset($materiasJson['materias']) &&
+            is_array($materiasJson['materias'])
+                ? $materiasJson['materias']
+                : $materiasJson;
+
+        foreach (
+            $listaMaterias
+            as $materia
+        ) {
+            if (!is_array($materia)) {
+                continue;
+            }
+
+            $nome =
+                trim(
+                    (string) (
+                        $materia['nome']
+                        ?? ''
+                    )
+                );
+
+            if ($nome === '') {
+                continue;
+            }
+
+            $id =
+                trim(
+                    (string) (
+                        $materia['id']
+                        ?? $materia['codigo']
+                        ?? $nome
+                    )
+                );
+
+            $materiasDisponiveis[] = [
+                'id' => $id,
+                'nome' => $nome
+            ];
+        }
+    }
+}
+
+foreach (
+    $dados['notas']
+    as &$nota
+) {
+    if (!is_array($nota)) {
+        continue;
+    }
+
+    $valorMateria =
+        trim(
+            (string) (
+                $nota['materia_id']
+                ?? $nota['materia']
+                ?? 'geral'
+            )
+        );
+
+    $materiaValida =
+        null;
+
+    if (
+        $valorMateria !== '' &&
+        mb_strtolower(
+            $valorMateria
+        ) !== 'geral'
+    ) {
+        foreach (
+            $materiasDisponiveis
+            as $materia
+        ) {
+            if (
+                mb_strtolower(
+                    $materia['id']
+                ) ===
+                    mb_strtolower(
+                        $valorMateria
+                    )
+                ||
+                mb_strtolower(
+                    $materia['nome']
+                ) ===
+                    mb_strtolower(
+                        $valorMateria
+                    )
+            ) {
+                $materiaValida =
+                    $materia;
+
+                break;
+            }
+        }
+    }
+
+    if ($materiaValida) {
+        $nota['materia_id'] =
+            $materiaValida['id'];
+
+        $nota['materia'] =
+            $materiaValida['nome'];
+    } else {
+        $nota['materia_id'] =
+            'geral';
+
+        $nota['materia'] =
+            'Geral';
+    }
+}
+unset($nota);
+
+
+// ==========================================
 // ARQUIVO DA AGENDA
 // ==========================================
 

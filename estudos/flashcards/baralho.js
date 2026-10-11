@@ -443,10 +443,11 @@ document.addEventListener(
       cartao
     ) {
 
-      const confirmar =
-        confirm(
-          `Deseja realmente excluir este cartão?\n\n${cartao.pergunta}`
-        );
+      const confirmar = await window.foagConfirmar({
+        titulo: 'Excluir cartão?',
+        mensagem: 'Deseja realmente excluir este cartão?',
+        detalhe: cartao.pergunta
+      });
 
 
       if (!confirmar) {

@@ -893,14 +893,27 @@ if (file_exists($arquivoMaterias)) {
         aria-labelledby="titulo-modal-nomear">
 
         <div class="modal-content">
-            <h3 id="titulo-modal-nomear">Dê um nome para sua nota</h3>
+            <h3 id="titulo-modal-nomear">Detalhes da anotação</h3>
 
-            <input
-                type="text"
-                id="nome-nota"
-                placeholder="Digite um título para sua nota..."
-                maxlength="50"
-            >
+            <div class="nota-modal-campo">
+                <label for="nome-nota">Título</label>
+                <input
+                    type="text"
+                    id="nome-nota"
+                    placeholder="Digite um título para sua anotação..."
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="nota-modal-campo">
+                <label for="materia-nota">Matéria</label>
+                <select id="materia-nota">
+                    <option value="geral">Geral</option>
+                </select>
+                <small>
+                    Escolha a matéria desta anotação ou deixe como Geral.
+                </small>
+            </div>
 
             <div class="modal-buttons">
                 <button id="confirmar-nome-nota">

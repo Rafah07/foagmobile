@@ -1,21 +1,21 @@
 {
     "baralhos": [
         {
-            "id": "BAR_EDC80925",
-            "nome": "Algebra",
+            "id": "BAR_B7E25135",
+            "nome": "algebra linear",
             "materia": "matematica",
             "descricao": "",
             "cor": "#38ffbd",
             "icone": "fa-language",
             "cartoes": [
                 {
-                    "id": "CARD_58AEE2E7",
-                    "pergunta": "batata frita",
-                    "resposta": "Sim",
+                    "id": "CARD_D42EF195",
+                    "pergunta": "exemplo exemplo",
+                    "resposta": "resposta",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-08-20 16:48:40"
+                    "criado_em": "2026-10-12 01:35:29"
                 }
             ],
             "estatisticas": {
@@ -23,464 +23,1342 @@
                 "erros": 0,
                 "revisoes": 0
             },
-            "criado_em": "2026-08-20 16:48:26"
+            "criado_em": "2026-10-12 01:35:11"
         },
         {
-            "id": "BAR_F299F4FB",
-            "nome": "batata",
+            "id": "BAR_DF6C99C3",
+            "nome": "Equações e funções",
             "materia": "matematica",
-            "descricao": "",
+            "descricao": "Equações do 1º e 2º grau, funções e gráficos",
             "cor": "#38ffbd",
             "icone": "fa-language",
             "cartoes": [
                 {
-                    "id": "CARD_E8A7E386",
-                    "pergunta": "asdasd",
-                    "resposta": "ads",
-                    "acertos": 1,
+                    "id": "CARD_2A5BC87C",
+                    "pergunta": "O que é uma equação do 1º grau?",
+                    "resposta": "É uma igualdade em que a incógnita aparece com expoente 1, como 2x + 3 = 9.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437550088,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:09:55"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_E2C73635",
-                    "pergunta": "asddsa",
-                    "resposta": "asdads",
-                    "acertos": 1,
+                    "id": "CARD_B8D57957",
+                    "pergunta": "Como resolver 3x + 6 = 21?",
+                    "resposta": "Subtraia 6 dos dois lados: 3x = 15. Divida por 3: x = 5.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437551161,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:09:57"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_69DCB552",
-                    "pergunta": "sdads",
-                    "resposta": "asdasd",
-                    "acertos": 1,
+                    "id": "CARD_61B96D08",
+                    "pergunta": "Qual é a forma geral de uma equação do 2º grau?",
+                    "resposta": "ax² + bx + c = 0, com a diferente de zero.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437552185,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:09:59"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_28E39FAD",
-                    "pergunta": "sdasd",
-                    "resposta": "asddas",
-                    "acertos": 1,
+                    "id": "CARD_5BF11DB7",
+                    "pergunta": "Qual é a fórmula de Bhaskara?",
+                    "resposta": "x = (-b ± √Δ)/(2a), sendo Δ = b² - 4ac.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437553225,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:02"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_9B07C8CC",
-                    "pergunta": "asdsda",
-                    "resposta": "dsadad",
-                    "acertos": 1,
+                    "id": "CARD_D5420B7F",
+                    "pergunta": "O que indica o coeficiente a em f(x) = ax + b?",
+                    "resposta": "A taxa de variação da função; se a for positivo, a função é crescente.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437554248,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:05"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_C439547D",
-                    "pergunta": "sdsd",
-                    "resposta": "asd",
-                    "acertos": 1,
+                    "id": "CARD_1CAD1F77",
+                    "pergunta": "Onde o gráfico de f(x) = ax + b corta o eixo y?",
+                    "resposta": "No ponto (0, b), pois f(0) = b.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437555201,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:08"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_0AC8A8A5",
-                    "pergunta": "asd",
-                    "resposta": "asd",
-                    "acertos": 1,
+                    "id": "CARD_EA338CF7",
+                    "pergunta": "Qual é a raiz de f(x) = 2x - 8?",
+                    "resposta": "É x = 4, porque 2(4) - 8 = 0.",
+                    "acertos": 0,
                     "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437556233,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:10"
-                },
-                {
-                    "id": "CARD_30EC41F3",
-                    "pergunta": "fasf",
-                    "resposta": "fd",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437557224,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:13"
-                },
-                {
-                    "id": "CARD_3E6BA2D1",
-                    "pergunta": "ggg",
-                    "resposta": "ghjd",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437558257,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:16"
-                },
-                {
-                    "id": "CARD_84BB21A4",
-                    "pergunta": "gjjdg",
-                    "resposta": "dgjh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437559282,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:19"
-                },
-                {
-                    "id": "CARD_01F0BD96",
-                    "pergunta": "jhg",
-                    "resposta": "dhj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437560306,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:21"
-                },
-                {
-                    "id": "CARD_1ED0024B",
-                    "pergunta": "dgjhj",
-                    "resposta": "dghj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437561467,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:24"
-                },
-                {
-                    "id": "CARD_385CA322",
-                    "pergunta": "dghj",
-                    "resposta": "dghjgh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437562505,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:10:27"
-                },
-                {
-                    "id": "CARD_4AD9FCDD",
-                    "pergunta": "fghjf",
-                    "resposta": "hjfghjfgh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437563514,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:22"
-                },
-                {
-                    "id": "CARD_3C71A0C5",
-                    "pergunta": "fghjfhg",
-                    "resposta": "jfghjfghj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437564793,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:25"
-                },
-                {
-                    "id": "CARD_D7B274CD",
-                    "pergunta": "fghj",
-                    "resposta": "fghjfghj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437565753,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:28"
-                },
-                {
-                    "id": "CARD_11418A78",
-                    "pergunta": "ghjfghj",
-                    "resposta": "djdg",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437567017,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:31"
-                },
-                {
-                    "id": "CARD_CB466EE6",
-                    "pergunta": "gjdgj",
-                    "resposta": "dghjdgh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437567976,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:34"
-                },
-                {
-                    "id": "CARD_47FBC6BA",
-                    "pergunta": "ghjdghj",
-                    "resposta": "dghj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437568960,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:36"
-                },
-                {
-                    "id": "CARD_804DDD59",
-                    "pergunta": "ghj",
-                    "resposta": "dghj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437570129,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:39"
-                },
-                {
-                    "id": "CARD_790876F0",
-                    "pergunta": "hshtsr",
-                    "resposta": "dghj",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437571393,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:47"
-                },
-                {
-                    "id": "CARD_C4EA9E80",
-                    "pergunta": "srhts",
-                    "resposta": "srthsrht",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437572449,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:50"
-                },
-                {
-                    "id": "CARD_5C8BAC0F",
-                    "pergunta": "rthsh",
-                    "resposta": "shtrsh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437573561,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:53"
-                },
-                {
-                    "id": "CARD_1D4C2849",
-                    "pergunta": "rthshtr",
-                    "resposta": "shtsr",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437574697,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:56"
-                },
-                {
-                    "id": "CARD_E80DAB98",
-                    "pergunta": "thsrth",
-                    "resposta": "srthtr",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437575649,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:11:58"
-                },
-                {
-                    "id": "CARD_627AB747",
-                    "pergunta": "rhtshtr",
-                    "resposta": "srthshrt",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437576746,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:12:01"
-                },
-                {
-                    "id": "CARD_8048B5EA",
-                    "pergunta": "tmm",
-                    "resposta": "dmdgh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437577745,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:12:04"
-                },
-                {
-                    "id": "CARD_A639829A",
-                    "pergunta": "mghmgh",
-                    "resposta": "dghm",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437578777,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:12:07"
-                },
-                {
-                    "id": "CARD_2EB16FAF",
-                    "pergunta": "dgmdgm",
-                    "resposta": "dmhmh",
-                    "acertos": 1,
-                    "erros": 0,
-                    "revisoes": [
-                        {
-                            "ts": 1788437579769,
-                            "resultado": "acerto"
-                        }
-                    ],
-                    "criado_em": "2026-09-03 14:12:09"
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 }
             ],
             "estatisticas": {
-                "acertos": 29,
+                "acertos": 0,
                 "erros": 0,
-                "revisoes": 29
+                "revisoes": 0
             },
-            "criado_em": "2026-09-03 14:09:43"
+            "criado_em": "2026-10-11 23:44:19"
         },
         {
-            "id": "BAR_9189B894",
-            "nome": "Sociologia",
+            "id": "BAR_4202528B",
+            "nome": "Geometria e porcentagem",
+            "materia": "matematica",
+            "descricao": "Áreas, perímetros, Pitágoras e cálculos percentuais",
+            "cor": "#38ffbd",
+            "icone": "fa-language",
+            "cartoes": [
+                {
+                    "id": "CARD_1EAE1A29",
+                    "pergunta": "Como calcular a área de um retângulo?",
+                    "resposta": "Multiplique base pela altura: A = b × h.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_9FB64B70",
+                    "pergunta": "Como calcular o perímetro de um quadrado de lado 5 cm?",
+                    "resposta": "P = 4 × 5 = 20 cm.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_62103349",
+                    "pergunta": "Qual é a fórmula da área de um triângulo?",
+                    "resposta": "A = (base × altura)/2.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F7664446",
+                    "pergunta": "O que diz o teorema de Pitágoras?",
+                    "resposta": "Em um triângulo retângulo, a² + b² = c², com c sendo a hipotenusa.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_87823AF7",
+                    "pergunta": "Quanto é 15% de 200?",
+                    "resposta": "30, porque 0,15 × 200 = 30.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_9A0B2A22",
+                    "pergunta": "Como calcular um aumento de 10% sobre R$ 80?",
+                    "resposta": "Multiplique 80 por 1,10: o novo valor é R$ 88.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_0F10B45C",
+                    "pergunta": "Qual é a soma dos ângulos internos de um triângulo?",
+                    "resposta": "180 graus.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_DAD83358",
+            "nome": "Células e organelas",
+            "materia": "biologia",
+            "descricao": "Estrutura celular, membrana e metabolismo",
+            "cor": "#0ea42c",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CARD_81942B86",
+                    "pergunta": "Qual é a função principal da membrana plasmática?",
+                    "resposta": "Delimitar a célula e controlar seletivamente a entrada e saída de substâncias.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1295D592",
+                    "pergunta": "Qual organela produz grande parte do ATP na respiração aeróbica?",
+                    "resposta": "A mitocôndria.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C1F4F019",
+                    "pergunta": "Onde ocorre a fotossíntese nas células vegetais?",
+                    "resposta": "Nos cloroplastos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_8E4A8E9E",
+                    "pergunta": "Qual é a função dos ribossomos?",
+                    "resposta": "Sintetizar proteínas a partir das informações do RNA mensageiro.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1400B551",
+                    "pergunta": "Qual estrutura abriga a maior parte do DNA nas células eucarióticas?",
+                    "resposta": "O núcleo celular.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_CADED452",
+                    "pergunta": "Qual é a diferença básica entre células procarióticas e eucarióticas?",
+                    "resposta": "Procarióticas não têm núcleo delimitado por membrana; eucarióticas têm.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_CBCCD523",
+                    "pergunta": "O que é osmose?",
+                    "resposta": "Movimento de água através de membrana semipermeável em resposta à diferença de concentração de solutos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_6A5056CC",
+            "nome": "Genética e ecologia",
+            "materia": "biologia",
+            "descricao": "Hereditariedade, cadeias alimentares e ecossistemas",
+            "cor": "#0ea42c",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CARD_ECD2E462",
+                    "pergunta": "O que é um gene?",
+                    "resposta": "É um segmento de DNA que contém informação para produzir um RNA funcional, muitas vezes relacionado a uma proteína.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_3C80C725",
+                    "pergunta": "O que é genótipo?",
+                    "resposta": "É a constituição genética de um indivíduo para um ou mais genes.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_8D0219AD",
+                    "pergunta": "O que é fenótipo?",
+                    "resposta": "É o conjunto de características observáveis resultante da interação entre genes e ambiente.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_FC135965",
+                    "pergunta": "O que significa um alelo dominante em dominância completa?",
+                    "resposta": "Ele se manifesta no fenótipo mesmo quando há apenas uma cópia.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_7AAD4EF9",
+                    "pergunta": "Quem são os produtores de uma cadeia alimentar?",
+                    "resposta": "Organismos autótrofos, como plantas e algas, que produzem matéria orgânica.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_4366C1E4",
+                    "pergunta": "O que é biodiversidade?",
+                    "resposta": "É a variedade de genes, espécies e ecossistemas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_FEF13651",
+                    "pergunta": "Por que a energia diminui entre níveis tróficos?",
+                    "resposta": "Parte da energia é utilizada pelo organismo e dissipada como calor em cada transferência.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_E53DE9E6",
+            "nome": "Cartografia e clima",
+            "materia": "geografia",
+            "descricao": "Orientação, escalas e fatores climáticos",
+            "cor": "#8a6a15",
+            "icone": "fa-globe",
+            "cartoes": [
+                {
+                    "id": "CARD_A4A2B48F",
+                    "pergunta": "Para que serve a escala cartográfica?",
+                    "resposta": "Relacionar uma distância no mapa à distância real.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_70C3C314",
+                    "pergunta": "O que significa escala 1:100.000?",
+                    "resposta": "1 cm no mapa corresponde a 100.000 cm, ou 1 km, na realidade.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_419F2615",
+                    "pergunta": "O que são coordenadas geográficas?",
+                    "resposta": "Valores de latitude e longitude usados para localizar pontos na Terra.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_3F5BAE62",
+                    "pergunta": "O que é latitude?",
+                    "resposta": "Distância angular, em graus, ao norte ou ao sul da linha do Equador.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_3AB65873",
+                    "pergunta": "Qual é a diferença entre tempo e clima?",
+                    "resposta": "Tempo descreve condições atmosféricas de curto prazo; clima, padrões observados ao longo de décadas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_61C7ACBE",
+                    "pergunta": "Como a altitude costuma influenciar a temperatura?",
+                    "resposta": "Em geral, locais mais elevados apresentam temperaturas menores, se os demais fatores forem comparáveis.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F3BCC9EF",
+                    "pergunta": "O que é uma massa de ar?",
+                    "resposta": "Grande porção de ar com características relativamente semelhantes de temperatura e umidade.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_FB3D8FA1",
+            "nome": "População e urbanização",
+            "materia": "geografia",
+            "descricao": "Demografia, migrações e desafios das cidades",
+            "cor": "#8a6a15",
+            "icone": "fa-globe",
+            "cartoes": [
+                {
+                    "id": "CARD_361E6772",
+                    "pergunta": "O que é densidade demográfica?",
+                    "resposta": "Número de habitantes dividido pela área, normalmente em habitantes por km².",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_7449E821",
+                    "pergunta": "O que é êxodo rural?",
+                    "resposta": "Deslocamento populacional do campo para as cidades.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_7003C5C6",
+                    "pergunta": "O que significa urbanização?",
+                    "resposta": "Crescimento da proporção de pessoas vivendo em áreas urbanas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_58D30230",
+                    "pergunta": "O que é taxa de natalidade?",
+                    "resposta": "Número de nascidos vivos por mil habitantes em determinado período, geralmente um ano.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_23A6070B",
+                    "pergunta": "O que é migração pendular?",
+                    "resposta": "Deslocamento frequente entre moradia e trabalho ou estudo, sem mudança definitiva de residência.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_71905182",
+                    "pergunta": "O que é segregação socioespacial?",
+                    "resposta": "Distribuição desigual de grupos sociais no espaço urbano, associada a diferenças de renda e acesso a serviços.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_867AB5A2",
+                    "pergunta": "Por que o saneamento básico é importante?",
+                    "resposta": "Ajuda a prevenir doenças e melhora a saúde pública e as condições ambientais.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_F8AD7ABD",
+            "nome": "Átomos e tabela periódica",
+            "materia": "Quimica",
+            "descricao": "Partículas, elementos e ligações químicas",
+            "cor": "#27dd5e",
+            "icone": "fa-flask",
+            "cartoes": [
+                {
+                    "id": "CARD_10E52A77",
+                    "pergunta": "Qual partícula determina o número atômico de um elemento?",
+                    "resposta": "O próton; o número atômico Z é o número de prótons do núcleo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_69DB3A94",
+                    "pergunta": "Qual é a carga elétrica do elétron?",
+                    "resposta": "Negativa.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_58225F7A",
+                    "pergunta": "O que são isótopos?",
+                    "resposta": "Átomos do mesmo elemento, com igual número de prótons e diferentes números de nêutrons.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_59F6B66E",
+                    "pergunta": "Como a tabela periódica moderna é organizada?",
+                    "resposta": "Em ordem crescente de número atômico.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_FA507DA9",
+                    "pergunta": "O que caracteriza uma ligação iônica?",
+                    "resposta": "A atração eletrostática entre íons de cargas opostas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_90DA9E61",
+                    "pergunta": "O que caracteriza uma ligação covalente?",
+                    "resposta": "O compartilhamento de pares de elétrons entre átomos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_912CAA20",
+                    "pergunta": "Qual é a fórmula química da água?",
+                    "resposta": "H₂O: duas unidades de hidrogênio para uma de oxigênio por molécula.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_6BC34324",
+            "nome": "Reações e soluções",
+            "materia": "Quimica",
+            "descricao": "Balanceamento, pH e concentrações",
+            "cor": "#27dd5e",
+            "icone": "fa-flask",
+            "cartoes": [
+                {
+                    "id": "CARD_E42BC6B7",
+                    "pergunta": "O que diz a lei da conservação da massa em reações químicas?",
+                    "resposta": "Em um sistema fechado, a massa total dos reagentes é igual à massa total dos produtos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1170AEB3",
+                    "pergunta": "Como balancear H₂ + O₂ → H₂O?",
+                    "resposta": "2 H₂ + O₂ → 2 H₂O.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_06401D0B",
+                    "pergunta": "O que é um catalisador?",
+                    "resposta": "Substância que aumenta a velocidade de uma reação sem ser consumida no saldo final.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_A7D45E90",
+                    "pergunta": "Qual é o pH de uma solução neutra a 25 °C?",
+                    "resposta": "Aproximadamente 7.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_83818535",
+                    "pergunta": "O que significa uma solução com pH menor que 7 a 25 °C?",
+                    "resposta": "Ela é ácida.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_0CBB7C42",
+                    "pergunta": "O que é soluto?",
+                    "resposta": "Substância dissolvida em uma solução.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F67332A3",
+                    "pergunta": "Como calcular concentração comum em g/L?",
+                    "resposta": "Divida a massa do soluto em gramas pelo volume da solução em litros: C = m/V.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_47B22C65",
+            "nome": "Filosofia antiga",
+            "materia": "Filosofia",
+            "descricao": "Sócrates, Platão, Aristóteles e argumentos",
+            "cor": "#fe86e8",
+            "icone": "fa-book",
+            "cartoes": [
+                {
+                    "id": "CARD_E2EAD0EE",
+                    "pergunta": "Qual é a principal característica do método socrático?",
+                    "resposta": "O diálogo por perguntas que examina crenças e procura inconsistências.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_595762EE",
+                    "pergunta": "O que é maiêutica na tradição socrática?",
+                    "resposta": "Método de conduzir o interlocutor à elaboração crítica de suas próprias ideias.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C35FA28C",
+                    "pergunta": "O que são as Formas ou Ideias em Platão?",
+                    "resposta": "Realidades inteligíveis, estáveis, das quais as coisas sensíveis participam.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C901C214",
+                    "pergunta": "O que ilustra a alegoria da caverna de Platão?",
+                    "resposta": "A passagem da aparência e da opinião para o conhecimento, por meio da educação filosófica.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F74D7890",
+                    "pergunta": "Como Aristóteles caracteriza o ser humano na Política?",
+                    "resposta": "Como um animal político, cuja vida se realiza em comunidade.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_3133DCA2",
+                    "pergunta": "O que é lógica?",
+                    "resposta": "Estudo das formas de raciocínio e das condições de validade dos argumentos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_ED50F8B5",
+                    "pergunta": "O que torna um argumento dedutivo válido?",
+                    "resposta": "A impossibilidade de as premissas serem verdadeiras e a conclusão falsa ao mesmo tempo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_ADA5C1F1",
+            "nome": "Ética e conhecimento",
+            "materia": "Filosofia",
+            "descricao": "Moral, razão, empirismo e ética moderna",
+            "cor": "#fe86e8",
+            "icone": "fa-book",
+            "cartoes": [
+                {
+                    "id": "CARD_989361BA",
+                    "pergunta": "Qual é a diferença entre ética e moral?",
+                    "resposta": "Moral refere-se a normas e valores vividos; ética investiga criticamente seus fundamentos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5AF21C42",
+                    "pergunta": "O que é empirismo?",
+                    "resposta": "Corrente que destaca a experiência sensível como fonte central do conhecimento.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_01B70E2C",
+                    "pergunta": "O que é racionalismo?",
+                    "resposta": "Corrente que enfatiza o papel da razão na formação e justificação do conhecimento.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F9E09BA5",
+                    "pergunta": "Qual é a importância da dúvida metódica em Descartes?",
+                    "resposta": "Suspender crenças questionáveis para buscar uma base segura para o conhecimento.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_2F6439B2",
+                    "pergunta": "O que é imperativo categórico em Kant?",
+                    "resposta": "Princípio moral que orienta agir segundo máximas que possam valer como lei universal.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_7905784A",
+                    "pergunta": "O que é utilitarismo, em linhas gerais?",
+                    "resposta": "Perspectiva ética que avalia ações por suas consequências para o bem-estar.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_BD8ED31B",
+                    "pergunta": "O que é um dilema moral?",
+                    "resposta": "Situação em que valores ou deveres entram em conflito e exigem deliberação.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_9CAE45C2",
+            "nome": "Corpo e capacidades físicas",
+            "materia": "Ed. fisica",
+            "descricao": "Resistência, força, flexibilidade e saúde",
+            "cor": "#39639d",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CARD_E01C72B9",
+                    "pergunta": "O que é resistência cardiorrespiratória?",
+                    "resposta": "Capacidade de sustentar esforços com participação eficiente dos sistemas cardiovascular e respiratório.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_2E451C19",
+                    "pergunta": "O que é força muscular?",
+                    "resposta": "Capacidade de um músculo ou grupo muscular produzir tensão contra uma resistência.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_A237A083",
+                    "pergunta": "O que é flexibilidade?",
+                    "resposta": "Capacidade de realizar movimentos com amplitude adequada nas articulações.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_B491EE20",
+                    "pergunta": "Por que o aquecimento é usado antes de exercícios?",
+                    "resposta": "Para preparar progressivamente o organismo para as exigências da atividade.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_2F42435B",
+                    "pergunta": "O que é frequência cardíaca?",
+                    "resposta": "Quantidade de batimentos do coração por minuto.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_69B09EE7",
+                    "pergunta": "Qual é uma diferença entre atividade física e exercício físico?",
+                    "resposta": "Atividade física é movimento com gasto energético; exercício é planejado e estruturado para determinado objetivo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_AE5369CA",
+                    "pergunta": "Por que o descanso importa no treinamento?",
+                    "resposta": "Permite recuperação e adaptação após o esforço, reduzindo o risco de excesso de carga.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_BDE4AB96",
+            "nome": "Esportes e cultura corporal",
+            "materia": "Ed. fisica",
+            "descricao": "Regras, modalidades e práticas inclusivas",
+            "cor": "#39639d",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CARD_81BECBB4",
+                    "pergunta": "Quantos jogadores por equipe ficam em quadra no voleibol?",
+                    "resposta": "Seis jogadores por equipe durante o jogo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_E7EFA7F8",
+                    "pergunta": "Quantos jogadores por equipe ficam em campo no futebol de campo?",
+                    "resposta": "Onze, incluindo o goleiro, no início da partida regulamentar.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_629B2646",
+                    "pergunta": "O que é fair play?",
+                    "resposta": "Conduta esportiva baseada em respeito, honestidade e cumprimento das regras.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_02DF276F",
+                    "pergunta": "Qual é o objetivo principal do basquetebol?",
+                    "resposta": "Marcar pontos colocando a bola na cesta adversária e impedir pontos do outro time.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_D390D3EB",
+                    "pergunta": "O que são esportes coletivos?",
+                    "resposta": "Modalidades praticadas por equipes que cooperam para alcançar objetivos no jogo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F727AB71",
+                    "pergunta": "Por que adaptar regras e materiais nas aulas?",
+                    "resposta": "Para ampliar a participação, a segurança e a inclusão de pessoas com diferentes habilidades.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1076A31C",
+                    "pergunta": "O que é cultura corporal de movimento?",
+                    "resposta": "Conjunto de práticas e significados sociais ligados a jogos, danças, lutas, esportes e ginásticas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_2E721A61",
+            "nome": "Movimento e forças",
+            "materia": "Fisica",
+            "descricao": "Velocidade, aceleração e leis de Newton",
+            "cor": "#57568a",
+            "icone": "fa-calculator",
+            "cartoes": [
+                {
+                    "id": "CARD_0F1DCD73",
+                    "pergunta": "Como calcular velocidade média?",
+                    "resposta": "Divida a variação da posição pelo intervalo de tempo: vₘ = Δs/Δt.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_696A5EA7",
+                    "pergunta": "Um corpo percorre 100 m em 20 s. Qual é sua velocidade média?",
+                    "resposta": "5 m/s, pois 100 ÷ 20 = 5.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_2FA0E0CB",
+                    "pergunta": "O que é aceleração média?",
+                    "resposta": "Variação da velocidade dividida pelo intervalo de tempo: aₘ = Δv/Δt.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_3A9AB7AD",
+                    "pergunta": "O que afirma a primeira lei de Newton?",
+                    "resposta": "Sem força resultante, um corpo mantém repouso ou movimento retilíneo uniforme.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C423FAEA",
+                    "pergunta": "Qual é a expressão da segunda lei de Newton?",
+                    "resposta": "Força resultante F = m × a, para massa constante.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_A694C94D",
+                    "pergunta": "O que afirma a terceira lei de Newton?",
+                    "resposta": "As forças de interação entre dois corpos têm mesma intensidade e sentidos opostos, atuando em corpos diferentes.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_862858E8",
+                    "pergunta": "Qual é a unidade de força no SI?",
+                    "resposta": "Newton (N), equivalente a kg·m/s².",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_2722A01E",
+            "nome": "Energia e eletricidade",
+            "materia": "Fisica",
+            "descricao": "Trabalho, potência e circuitos",
+            "cor": "#57568a",
+            "icone": "fa-calculator",
+            "cartoes": [
+                {
+                    "id": "CARD_BA817079",
+                    "pergunta": "Qual é a fórmula da energia cinética?",
+                    "resposta": "Eₖ = m v²/2.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_EE1A71C1",
+                    "pergunta": "Qual é a expressão da energia potencial gravitacional próxima à superfície da Terra?",
+                    "resposta": "Eₚ = mgh, tomando um nível de referência.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5F90223C",
+                    "pergunta": "O que é potência?",
+                    "resposta": "Taxa de transferência ou transformação de energia por unidade de tempo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_A29EB598",
+                    "pergunta": "Qual é a unidade de potência no SI?",
+                    "resposta": "Watt (W), equivalente a joule por segundo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_41A6B5FD",
+                    "pergunta": "O que é corrente elétrica?",
+                    "resposta": "Taxa de fluxo de carga elétrica através de uma seção de um condutor.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_844E1F07",
+                    "pergunta": "Qual é a relação expressa pela lei de Ohm para um resistor ôhmico?",
+                    "resposta": "U = R × I, tensão igual à resistência vezes a corrente.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_E7205747",
+                    "pergunta": "Dois resistores de 3 Ω e 5 Ω em série têm que resistência equivalente?",
+                    "resposta": "8 Ω, porque as resistências em série se somam.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_0CD1C4C9",
+            "nome": "Classes de palavras e sintaxe",
+            "materia": "Português",
+            "descricao": "Verbos, sujeito, predicado e concordância",
+            "cor": "#ea3e3e",
+            "icone": "fa-language",
+            "cartoes": [
+                {
+                    "id": "CARD_76B89E99",
+                    "pergunta": "O que é um substantivo?",
+                    "resposta": "Palavra que nomeia seres, lugares, ideias, sentimentos ou entidades.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_FA273EF4",
+                    "pergunta": "O que é um adjetivo?",
+                    "resposta": "Palavra que atribui característica a um substantivo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5B039485",
+                    "pergunta": "O que é um verbo?",
+                    "resposta": "Palavra que pode expressar ação, estado, processo ou fenômeno, com flexões de tempo, modo, número e pessoa.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_7D9696A2",
+                    "pergunta": "Qual é o sujeito de 'Os alunos estudaram ontem'?",
+                    "resposta": "Os alunos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_4AF66999",
+                    "pergunta": "Qual é o predicado de 'A professora explicou a matéria'?",
+                    "resposta": "explicou a matéria.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_307DABC3",
+                    "pergunta": "Qual é a forma correta: 'houveram problemas' ou 'houve problemas'?",
+                    "resposta": "'Houve problemas', pois haver no sentido de existir é impessoal.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5D73188C",
+                    "pergunta": "Quando se usa 'por que' separado em perguntas diretas?",
+                    "resposta": "Para perguntar o motivo: 'Por que você faltou?'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_D8B9D7EF",
+            "nome": "Interpretação e figuras de linguagem",
+            "materia": "Português",
+            "descricao": "Sentido, gêneros e recursos expressivos",
+            "cor": "#ea3e3e",
+            "icone": "fa-language",
+            "cartoes": [
+                {
+                    "id": "CARD_FB5B5ECF",
+                    "pergunta": "Qual é a diferença entre denotação e conotação?",
+                    "resposta": "Denotação é o sentido mais literal; conotação é um sentido figurado ou associado ao contexto.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_36416D26",
+                    "pergunta": "O que é metáfora?",
+                    "resposta": "Comparação implícita entre elementos, sem conectivo comparativo explícito.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_19877AD6",
+                    "pergunta": "O que é ironia?",
+                    "resposta": "Recurso pelo qual se sugere um sentido diferente, muitas vezes oposto, ao significado literal.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1359D411",
+                    "pergunta": "O que é personificação?",
+                    "resposta": "Atribuição de características humanas a animais, objetos ou ideias.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1A53F214",
+                    "pergunta": "O que é ideia principal de um texto?",
+                    "resposta": "Informação ou tese central em torno da qual as demais se organizam.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_564E41AB",
+                    "pergunta": "O que é inferência na leitura?",
+                    "resposta": "Conclusão construída a partir de pistas do texto e conhecimentos pertinentes.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_33E55F77",
+                    "pergunta": "Qual é a finalidade predominante de um texto argumentativo?",
+                    "resposta": "Defender uma tese com razões e evidências para convencer o leitor.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_9FDC515F",
+            "nome": "Sociedade e cultura",
             "materia": "Sociologia",
-            "descricao": "",
+            "descricao": "Socialização, cultura e instituições",
             "cor": "#ff6bd0",
             "icone": "fa-landmark",
             "cartoes": [
                 {
-                    "id": "CARD_1D44E419",
-                    "pergunta": "O que é fato social para Émile Durkheim?",
-                    "resposta": "Maneiras de agir, pensar e sentir que existem fora do indivíduo e exercem influência sobre ele.",
+                    "id": "CARD_29212F33",
+                    "pergunta": "O que é socialização?",
+                    "resposta": "Processo pelo qual pessoas aprendem normas, valores e práticas de grupos sociais.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-09-08 15:43:49"
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_50A46BA6",
-                    "pergunta": "O que significa solidariedade mecânica em Durkheim?",
-                    "resposta": "União social baseada na semelhança entre os indivíduos, comum em sociedades mais tradicionais.",
+                    "id": "CARD_FAC08AB0",
+                    "pergunta": "O que é cultura em sociologia?",
+                    "resposta": "Conjunto de práticas, significados, valores e conhecimentos aprendidos socialmente.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-09-08 15:44:18"
+                    "criado_em": "2026-10-11 23:44:19"
                 },
                 {
-                    "id": "CARD_5E288853",
-                    "pergunta": "Para Karl Marx, o que são classes sociais?",
-                    "resposta": "Grupos definidos principalmente pela posição que ocupam nas relações de produção.",
+                    "id": "CARD_5553C5F0",
+                    "pergunta": "O que é etnocentrismo?",
+                    "resposta": "Tendência a julgar outras culturas usando a própria como padrão superior ou universal.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-09-08 15:44:30"
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_9F32629F",
+                    "pergunta": "O que é relativismo cultural como método de compreensão?",
+                    "resposta": "Esforço para entender práticas culturais em seus próprios contextos, sem julgamento imediato.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_99161932",
+                    "pergunta": "O que são instituições sociais?",
+                    "resposta": "Estruturas relativamente estáveis que organizam aspectos da vida coletiva, como escola e família.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_E48CA682",
+                    "pergunta": "O que é norma social?",
+                    "resposta": "Expectativa compartilhada sobre comportamentos considerados adequados em um grupo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C76C007B",
+                    "pergunta": "Qual é a diferença entre status e papel social?",
+                    "resposta": "Status é uma posição social; papel é o conjunto de expectativas associado a essa posição.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
                 }
             ],
             "estatisticas": {
@@ -488,7 +1366,718 @@
                 "erros": 0,
                 "revisoes": 0
             },
-            "criado_em": "2026-09-08 15:43:01"
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_78E77F11",
+            "nome": "Trabalho e desigualdade",
+            "materia": "Sociologia",
+            "descricao": "Classes, mobilidade e cidadania",
+            "cor": "#ff6bd0",
+            "icone": "fa-landmark",
+            "cartoes": [
+                {
+                    "id": "CARD_794DE50F",
+                    "pergunta": "O que é desigualdade social?",
+                    "resposta": "Distribuição desigual de recursos, oportunidades e poder entre grupos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_FF64B55B",
+                    "pergunta": "O que é estratificação social?",
+                    "resposta": "Organização da sociedade em camadas com diferentes posições socioeconômicas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_59EE2985",
+                    "pergunta": "O que é mobilidade social?",
+                    "resposta": "Mudança de posição de um indivíduo ou grupo na estrutura social.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_28FD8FC4",
+                    "pergunta": "O que é divisão social do trabalho?",
+                    "resposta": "Distribuição de tarefas e funções produtivas entre pessoas e grupos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_738F66EE",
+                    "pergunta": "O que Marx chamou de classes sociais no capitalismo?",
+                    "resposta": "Grupos definidos sobretudo pela relação com os meios de produção, como burguesia e proletariado.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_AB345FA1",
+                    "pergunta": "O que significa cidadania?",
+                    "resposta": "Condição de pertencimento político associada a direitos e deveres.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_04FB3203",
+                    "pergunta": "O que é discriminação?",
+                    "resposta": "Tratamento desigual e injusto de pessoas por características ou pertencimentos sociais.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_8ECB100A",
+            "nome": "Elementos das artes visuais",
+            "materia": "Artes",
+            "descricao": "Linha, cor, composição e perspectiva",
+            "cor": "#dc388f",
+            "icone": "fa-book",
+            "cartoes": [
+                {
+                    "id": "CARD_D95C0612",
+                    "pergunta": "Quais são alguns elementos básicos da linguagem visual?",
+                    "resposta": "Ponto, linha, forma, cor, textura e espaço.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_A17BE96B",
+                    "pergunta": "O que são cores primárias no modelo tradicional de pintura escolar?",
+                    "resposta": "Vermelho, amarelo e azul.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_4928AAF2",
+                    "pergunta": "O que é contraste em uma imagem?",
+                    "resposta": "Diferença perceptível entre elementos, como claro e escuro ou cores distintas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_B2105029",
+                    "pergunta": "O que é perspectiva linear?",
+                    "resposta": "Técnica de representar profundidade com linhas que convergem para ponto(s) de fuga.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_AC17ABE0",
+                    "pergunta": "O que é composição artística?",
+                    "resposta": "Organização dos elementos visuais em uma obra.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_D62E0B93",
+                    "pergunta": "O que é textura visual?",
+                    "resposta": "Efeito de superfície percebido pelo olhar, mesmo sem toque.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_192C3B42",
+                    "pergunta": "O que é arte abstrata?",
+                    "resposta": "Produção que não depende da representação reconhecível de objetos do mundo visível.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_215D1E02",
+            "nome": "Movimentos e expressões artísticas",
+            "materia": "Artes",
+            "descricao": "Renascimento, modernismo e linguagens",
+            "cor": "#dc388f",
+            "icone": "fa-book",
+            "cartoes": [
+                {
+                    "id": "CARD_2E39565C",
+                    "pergunta": "Qual foi uma característica importante da arte renascentista?",
+                    "resposta": "Valorização de estudos de proporção, anatomia e perspectiva, entre outras características.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_A2599CFE",
+                    "pergunta": "O que marcou o Impressionismo na pintura?",
+                    "resposta": "Interesse pelos efeitos da luz, da cor e pela impressão momentânea da cena.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_B2A2026A",
+                    "pergunta": "O que o Cubismo explorou?",
+                    "resposta": "Fragmentação de formas e representação de múltiplos pontos de vista.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5763A9D3",
+                    "pergunta": "Qual foi a importância da Semana de Arte Moderna de 1922?",
+                    "resposta": "Tornou-se marco simbólico de debates e experimentações modernistas no Brasil.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_AFAC5A29",
+                    "pergunta": "Quem pintou 'Abaporu'?",
+                    "resposta": "Tarsila do Amaral, em 1928.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C8AB9026",
+                    "pergunta": "O que é performance artística?",
+                    "resposta": "Linguagem em que a ação e a presença do artista fazem parte da obra.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_9B845A36",
+                    "pergunta": "O que é patrimônio cultural imaterial?",
+                    "resposta": "Práticas, saberes, celebrações e expressões reconhecidos por comunidades como parte de sua herança cultural.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_906B3984",
+            "nome": "Inglês básico — gramática",
+            "materia": "Inglês",
+            "descricao": "Pronomes, verb to be e presente simples",
+            "cor": "#4fb5c9",
+            "icone": "fa-language",
+            "cartoes": [
+                {
+                    "id": "CARD_EBFFBDE4",
+                    "pergunta": "Como traduzir 'I am a student'?",
+                    "resposta": "'Eu sou estudante' ou 'Eu sou um(a) estudante'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5B163E95",
+                    "pergunta": "Qual é a forma correta do verb to be com 'she' no presente?",
+                    "resposta": "She is.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_44FFCB45",
+                    "pergunta": "Como fica 'They are happy' na forma negativa?",
+                    "resposta": "They are not happy (ou They aren't happy).",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_51B88D6B",
+                    "pergunta": "Qual auxiliar geralmente inicia perguntas no simple present com 'you'?",
+                    "resposta": "Do. Exemplo: Do you study English?",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F66D22B9",
+                    "pergunta": "Como dizer 'Ela estuda todos os dias' em inglês?",
+                    "resposta": "She studies every day.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_17162284",
+                    "pergunta": "Qual é o plural de 'child'?",
+                    "resposta": "Children.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_0C619D27",
+                    "pergunta": "Quando usamos 'an' antes de um substantivo?",
+                    "resposta": "Normalmente antes de som vocálico, como 'an apple' e 'an hour'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_A7B4C83C",
+            "nome": "Inglês — vocabulário e leitura",
+            "materia": "Inglês",
+            "descricao": "Rotina, conectivos e interpretação",
+            "cor": "#4fb5c9",
+            "icone": "fa-language",
+            "cartoes": [
+                {
+                    "id": "CARD_DB3F0CDB",
+                    "pergunta": "O que significa 'usually'?",
+                    "resposta": "'Geralmente' ou 'normalmente'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5C1AE3E9",
+                    "pergunta": "Como traduzir 'because'?",
+                    "resposta": "'Porque', para introduzir uma razão.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_45557AEB",
+                    "pergunta": "Qual é a diferença entre 'but' e 'and'?",
+                    "resposta": "'But' indica contraste ('mas'); 'and' indica adição ('e').",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_84083D03",
+                    "pergunta": "O que significa 'although'?",
+                    "resposta": "'Embora' ou 'apesar de que'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C818387B",
+                    "pergunta": "Como traduzir 'I have been studying'?",
+                    "resposta": "'Tenho estudado' ou 'estou estudando há algum tempo', conforme o contexto.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_127370DD",
+                    "pergunta": "O que é 'false friend' no estudo de inglês?",
+                    "resposta": "Palavra parecida com outra em português, mas com sentido diferente; 'actually' significa 'na verdade'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_9250A4CA",
+                    "pergunta": "O que quer dizer 'What time is it?'?",
+                    "resposta": "'Que horas são?'.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_43817F08",
+            "nome": "História do Brasil",
+            "materia": "Historia",
+            "descricao": "Colônia, independência e República",
+            "cor": "#9c4bd2",
+            "icone": "fa-landmark",
+            "cartoes": [
+                {
+                    "id": "CARD_4211651E",
+                    "pergunta": "Em que ano começou a colonização portuguesa do território que hoje é o Brasil?",
+                    "resposta": "A chegada da frota de Cabral ocorreu em 1500; a ocupação colonial se intensificou nas décadas seguintes.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_E5119B4B",
+                    "pergunta": "Qual era a principal atividade econômica do ciclo do açúcar colonial?",
+                    "resposta": "Produção açucareira voltada principalmente à exportação, baseada amplamente no trabalho escravizado.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_447A3F49",
+                    "pergunta": "Em que ano ocorreu a Independência do Brasil?",
+                    "resposta": "1822.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_DC3FFF16",
+                    "pergunta": "Qual lei aboliu formalmente a escravidão no Brasil?",
+                    "resposta": "Lei Áurea, de 13 de maio de 1888.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_5F49D2CD",
+                    "pergunta": "Em que ano foi proclamada a República no Brasil?",
+                    "resposta": "1889.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_6BEC4497",
+                    "pergunta": "O que foi a Era Vargas?",
+                    "resposta": "Período de forte protagonismo político de Getúlio Vargas, especialmente entre 1930 e 1945, além do governo de 1951 a 1954.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_E7F51BF9",
+                    "pergunta": "Em que ano entrou em vigor a atual Constituição brasileira?",
+                    "resposta": "1988.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_22C859B4",
+            "nome": "História geral",
+            "materia": "Historia",
+            "descricao": "Revoluções, guerras e direitos",
+            "cor": "#9c4bd2",
+            "icone": "fa-landmark",
+            "cartoes": [
+                {
+                    "id": "CARD_E98C9646",
+                    "pergunta": "Em que ano começou a Revolução Francesa?",
+                    "resposta": "1789.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1D39649A",
+                    "pergunta": "Qual lema é associado à Revolução Francesa?",
+                    "resposta": "Liberdade, igualdade e fraternidade.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_40C6085D",
+                    "pergunta": "O que foi a Revolução Industrial?",
+                    "resposta": "Processo de transformação da produção com máquinas, fábricas e novas fontes de energia, iniciado na Grã-Bretanha.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_CE6A127D",
+                    "pergunta": "Em que anos ocorreu a Primeira Guerra Mundial?",
+                    "resposta": "De 1914 a 1918.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_2E20F10A",
+                    "pergunta": "Em que anos ocorreu a Segunda Guerra Mundial?",
+                    "resposta": "De 1939 a 1945.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_B79BE0E3",
+                    "pergunta": "O que foi a Guerra Fria?",
+                    "resposta": "Disputa geopolítica e ideológica, sem guerra direta generalizada entre EUA e URSS, sobretudo após 1945.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_34C42F5A",
+                    "pergunta": "Em que ano a ONU aprovou a Declaração Universal dos Direitos Humanos?",
+                    "resposta": "1948.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_939BF4C1",
+            "nome": "Lógica de programação",
+            "materia": "ADS",
+            "descricao": "Algoritmos, variáveis e estruturas de controle",
+            "cor": "#38a5ff",
+            "icone": "fa-laptop-code",
+            "cartoes": [
+                {
+                    "id": "CARD_4B320105",
+                    "pergunta": "O que é um algoritmo?",
+                    "resposta": "Sequência finita de passos definidos para resolver um problema ou executar uma tarefa.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_F7D280C4",
+                    "pergunta": "O que é uma variável em programação?",
+                    "resposta": "Identificador associado a um valor que pode ser utilizado e, em geral, alterado durante a execução.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_4606088B",
+                    "pergunta": "Para que serve uma estrutura condicional?",
+                    "resposta": "Escolher caminhos diferentes conforme uma condição seja verdadeira ou falsa.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_26620F87",
+                    "pergunta": "Qual é a finalidade de um laço de repetição?",
+                    "resposta": "Executar um bloco de instruções repetidamente enquanto uma condição ou contagem determinar.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_CA72945D",
+                    "pergunta": "O que é uma função?",
+                    "resposta": "Bloco reutilizável de código que executa uma tarefa e pode receber parâmetros e retornar resultado.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_324B3851",
+                    "pergunta": "O que é um array?",
+                    "resposta": "Estrutura que armazena uma coleção de elementos acessados por índices ou chaves, dependendo da linguagem.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1C08414A",
+                    "pergunta": "Qual é a diferença entre erro de sintaxe e erro lógico?",
+                    "resposta": "Erro de sintaxe viola regras da linguagem; erro lógico produz comportamento incorreto mesmo com código válido.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_C2C2F7C0",
+            "nome": "Web e desenvolvimento de sistemas",
+            "materia": "ADS",
+            "descricao": "HTML, CSS, JavaScript, PHP e segurança",
+            "cor": "#38a5ff",
+            "icone": "fa-laptop-code",
+            "cartoes": [
+                {
+                    "id": "CARD_B2A28E99",
+                    "pergunta": "Qual é a função principal do HTML?",
+                    "resposta": "Estruturar semanticamente o conteúdo de uma página web.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C7DF3C94",
+                    "pergunta": "Qual é a função principal do CSS?",
+                    "resposta": "Definir apresentação visual, como cores, layout e tipografia.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_1FEF17C3",
+                    "pergunta": "Para que serve JavaScript no navegador?",
+                    "resposta": "Criar comportamentos dinâmicos e interatividade em páginas web.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_3E3FC14B",
+                    "pergunta": "O que o PHP costuma fazer em aplicações web?",
+                    "resposta": "Executar lógica no servidor, processar requisições e gerar respostas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_C96B4223",
+                    "pergunta": "O que é JSON?",
+                    "resposta": "Formato textual de intercâmbio de dados baseado em pares chave-valor, arrays e valores simples.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_31B87233",
+                    "pergunta": "Por que validar dados também no servidor?",
+                    "resposta": "Porque entradas do cliente podem ser alteradas; a validação no servidor ajuda a preservar regras e segurança.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                },
+                {
+                    "id": "CARD_EA324792",
+                    "pergunta": "Qual é a função de uma requisição HTTP POST?",
+                    "resposta": "Enviar dados ao servidor para processamento, frequentemente criando ou alterando recursos, conforme a aplicação.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-11 23:44:19"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-11 23:44:19"
         }
     ]
 }
