@@ -1,0 +1,143 @@
+/* FOAG — Padronização visual com Agenda/Bloco.
+   Apenas layout. Sem alterações em scripts, dados ou eventos. */
+/* =========================
+   CABEÇALHO
+========================= */
+
+header.cabecalho {
+    width: 100%;
+    padding: 15px;
+    position: relative;
+    z-index: 100;
+
+    background-color: #38a5ff;
+    color: #ffffff;
+
+    font-family: 'Snap ITC', cursive, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: left;
+
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Ícones do cabeçalho */
+
+.header-icons {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: #ffffff;
+    font-size: 22px;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.header-icons i {
+    color: #ffffff;
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.header-icons i:hover {
+    color: #006cc5;
+    transform: translateY(-13%) scale(1.1);
+}
+
+/* =========================
+   ESTRUTURA PRINCIPAL
+========================= */
+
+.container {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+/* =========================
+   MENU LATERAL
+========================= */
+
+nav.menu {
+    width: 260px;
+    min-width: 260px;
+    flex-shrink: 0;
+
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    background: #38a5ff;
+
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+nav.menu a {
+    width: 100%;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #ffffff;
+    background: transparent;
+
+    font-size: 16px;
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+nav.menu a i {
+    width: 22px;
+    text-align: center;
+}
+
+nav.menu a:hover,
+nav.menu a.active {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+nav.menu a:hover {
+    transform: translateX(2px);
+}
+
+
+/* Conteúdo Estudos conserva seus próprios cartões e componentes. */
+html, body {max-width:100%;}
+body {overflow-x:hidden;}
+.container {min-width:0;max-width:100%;}
+.page-area {min-width:0;max-width:100%;}
+.page-area > main.conteudo {min-width:0;width:100%;max-width:100%;}
+.study-overview,.continue-card,.stats-grid,.methods-grid,.subjects-grid,.content-section {min-width:0;max-width:100%;}
+@media (max-width: 768px) {
+  .container {flex-direction:column;}
+  nav.menu {width:100%;min-width:0;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;}
+  nav.menu a {width:auto;}
+  header.cabecalho {padding:12px 15px;font-size:21px;}
+  .header-icons {right:15px;gap:11px;font-size:19px;}
+}
+@media (max-width:480px) {
+  header.cabecalho {padding:11px 10px;font-size:19px;}
+  .header-icons {right:10px;gap:9px;font-size:17px;}
+  nav.menu {flex-direction:column;}
+  nav.menu a {width:100%;}
+}
