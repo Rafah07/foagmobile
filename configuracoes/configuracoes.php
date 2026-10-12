@@ -184,7 +184,6 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
 <a href="../comunidade/comunidade.php"><i class="fa-solid fa-comments" aria-hidden="true"></i> <span class="menu-foag-label">Comunidade</span></a>
 <a href="../rank/rank.php"><i class="fa-solid fa-trophy" aria-hidden="true"></i> <span class="menu-foag-label">Ranking</span></a>
 <a href="../loja/loja.php"><i class="fa-solid fa-store" aria-hidden="true"></i> <span class="menu-foag-label">Loja</span></a>
-<a href="../configuracoes/configuracoes.php" class="active" aria-current="page"><i class="fa-solid fa-gear" aria-hidden="true"></i> <span class="menu-foag-label">Configurações</span></a>
 </nav>
 
         <div class="page-area">
