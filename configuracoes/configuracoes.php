@@ -143,6 +143,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao_perigo'])) {
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>/* FOAG: aplica estado salvo antes da renderização */
+try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') document.documentElement.classList.add('foag-menu-inicial-recolhido'); } catch (_) {}
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configurações - FOAG</title>
@@ -151,6 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao_perigo'])) {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../global/css/cursor.css">
+<link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-2">
 </head>
 
 <body>
@@ -169,17 +174,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao_perigo'])) {
 
     <div class="container">
         <!-- ===== MENU ===== -->
-        <nav class="menu" role="navigation" aria-label="Menu principal">
-            <a href="../inicioo/inicio.php"><i class="fa-solid fa-house" aria-hidden="true"></i> Início</a>
-            <a href="../calend/calendario.php"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Calendário</a>
-            <a href="../bloco/agenda.php"><i class="fa-solid fa-book" aria-hidden="true"></i> Agenda</a>
-            <a href="../estudos/estudos.php"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Estudos</a>
-            <a href="../notas/notas.php"><i class="fa-solid fa-check-double" aria-hidden="true"></i> Boletim</a>
-            <a href="../loja/loja.php"><i class="fa-solid fa-store" aria-hidden="true"></i> Loja</a>
-            <a href="../rank/rank.php"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Ranking</a>
-            <a href="../configuracoes/configuracoes.php" class="active" aria-current="page"><i class="fa-solid fa-gear" aria-hidden="true"></i> Configurações</a>
-        </nav>
+        <nav class="menu" id="menu-foag" aria-label="Menu principal">
+<button type="button" class="menu-foag-toggle" id="menu-foag-toggle" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+<a href="../inicioo/inicio.php"><i class="fa-solid fa-house" aria-hidden="true"></i> <span class="menu-foag-label">Início</span></a>
+<a href="../estudos/estudos.php"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span class="menu-foag-label">Estudos</span></a>
+<a href="../bloco/agenda.php"><i class="fa-solid fa-book" aria-hidden="true"></i> <span class="menu-foag-label">Agenda</span></a>
+<a href="../calend/calendario.php"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> <span class="menu-foag-label">Calendário</span></a>
+<a href="../notas/notas.php"><i class="fa-solid fa-check-double" aria-hidden="true"></i> <span class="menu-foag-label">Boletim</span></a>
+<a href="../comunidade/comunidade.php"><i class="fa-solid fa-comments" aria-hidden="true"></i> <span class="menu-foag-label">Comunidade</span></a>
+<a href="../rank/rank.php"><i class="fa-solid fa-trophy" aria-hidden="true"></i> <span class="menu-foag-label">Ranking</span></a>
+<a href="../loja/loja.php"><i class="fa-solid fa-store" aria-hidden="true"></i> <span class="menu-foag-label">Loja</span></a>
+<a href="../configuracoes/configuracoes.php" class="active" aria-current="page"><i class="fa-solid fa-gear" aria-hidden="true"></i> <span class="menu-foag-label">Configurações</span></a>
+</nav>
 
+        <div class="page-area">
         <!-- ===== CONTEÚDO PRINCIPAL ===== -->
         <main class="conteudo configuracoes-conteudo" id="conteudo-principal" role="main">
             <div class="configuracoes-pagina">
@@ -578,6 +586,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao_perigo'])) {
                 </form>
             </div>
         </main>
+<footer class="footer" role="contentinfo"><div class="footer-content"><div class="footer-left"><span class="footer-brand">FOAG</span><nav class="footer-links"><a href="../sobre/sobre.php">Sobre</a><a href="../contato/contato.php">Contato</a><a href="../privacidade/privacidade.php">Privacidade</a></nav></div><span class="footer-copy">© <?= date('Y') ?> FOAG</span></div></footer>
+        </div>
     </div>
 
     <!-- ===== MODAIS ===== -->
@@ -695,7 +705,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao_perigo'])) {
     </div>
 
     <!-- ===== RODAPÉ ===== -->
-    <footer role="contentinfo">&copy; 2026 FOAG. Todos os direitos reservados.</footer>
+
 
     <!-- ========================================== -->
     <!-- JAVASCRIPT -->
@@ -2030,6 +2040,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao_perigo'])) {
 
     <script src="../global/js/cursor.js?v=<?= time() ?>"></script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+ const menu = document.getElementById('menu-foag'), toggle = document.getElementById('menu-foag-toggle');
+ if (!menu || !toggle) return;
+ const key = 'foag_calendario_menu_recolhido';
+ function atualizar(recolhido) {
+   menu.classList.toggle('menu-foag-recolhido', recolhido);
+   toggle.setAttribute('aria-expanded', String(!recolhido));
+   toggle.setAttribute('aria-label', recolhido ? 'Expandir menu' : 'Recolher menu');
+   toggle.title = recolhido ? 'Expandir menu' : 'Recolher menu';
+   const icone = toggle.querySelector('i'); if (icone) icone.className = recolhido ? 'fa-solid fa-chevron-right' : 'fa-solid fa-chevron-left';
+ }
+ let recolhido = document.documentElement.classList.contains('foag-menu-inicial-recolhido');
+ atualizar(recolhido);
+ document.documentElement.classList.remove('foag-menu-inicial-recolhido');
+ toggle.addEventListener('click', function () {
+   recolhido = !menu.classList.contains('menu-foag-recolhido');
+   atualizar(recolhido);
+   try { localStorage.setItem(key, recolhido ? '1' : '0'); } catch (_) {}
+ });
+});
+</script>
 </body>
 
 </html>

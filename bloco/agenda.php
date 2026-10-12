@@ -240,6 +240,14 @@ if (file_exists($arquivoMaterias)) {
 <html lang="pt-BR">
 
 <head>
+    <!-- Aplica o estado salvo antes da primeira renderização do menu. -->
+    <script>
+    try {
+        if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') {
+            document.documentElement.classList.add('foag-menu-inicial-recolhido');
+        }
+    } catch (_) {}
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -249,6 +257,7 @@ if (file_exists($arquivoMaterias)) {
     <link rel="stylesheet" href="agenda.css?v=20261005-excluir-visivel-final">
     <link rel="stylesheet" href="../m.escuro/dark_basee.css">
     <link rel="stylesheet" href="dark_agend.css?v=20261004-2">
+    <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-sem-animacao-inicial">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -456,37 +465,38 @@ if (file_exists($arquivoMaterias)) {
              MENU
         ======================================= -->
 
-        <nav class="menu">
+        <nav class="menu" id="menu-foag">
+        <button type="button" class="menu-foag-toggle" id="menu-foag-toggle" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
         <a href="../inicioo/inicio.php" class="<?= $current === 'inicio.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-house"></i> Início
+            <i class="fa-solid fa-house"></i> <span class="menu-foag-label">Início</span>
         </a>
 
         <a href="../estudos/estudos.php" class="<?= $current === 'estudos.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-graduation-cap"></i> Estudos
+            <i class="fa-solid fa-graduation-cap"></i> <span class="menu-foag-label">Estudos</span>
         </a>
 
         <a href="../bloco/agenda.php" class="<?= $current === 'agenda.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-book"></i> Agenda
+            <i class="fa-solid fa-book"></i> <span class="menu-foag-label">Agenda</span>
         </a>
 
         <a href="../calend/calendario.php" class="<?= $current === 'calendario.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-calendar-days"></i> Calendário
+            <i class="fa-solid fa-calendar-days"></i> <span class="menu-foag-label">Calendário</span>
         </a>
 
         <a href="../notas/notas.php" class="<?= $current === 'notas.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-check-double"></i> Boletim
+            <i class="fa-solid fa-check-double"></i> <span class="menu-foag-label">Boletim</span>
         </a>
 
         <a href="../comunidade/comunidade.php" class="<?= $current === 'comunidade.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-comments"></i> Comunidade
+            <i class="fa-solid fa-comments"></i> <span class="menu-foag-label">Comunidade</span>
         </a>
 
         <a href="../rank/rank.php" class="<?= $current === 'rank.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-trophy"></i> Ranking
+            <i class="fa-solid fa-trophy"></i> <span class="menu-foag-label">Ranking</span>
         </a>
 
         <a href="../loja/loja.php" class="<?= $current === 'loja.php' ? 'active' : '' ?>">
-            <i class="fa-solid fa-store"></i> Loja
+            <i class="fa-solid fa-store"></i> <span class="menu-foag-label">Loja</span>
         </a>
         </nav>
 
@@ -1256,6 +1266,33 @@ if (file_exists($arquivoMaterias)) {
 
             atualizarResumoAgenda();
         });
+    </script>
+
+    <script>
+    // Menu lateral com o mesmo comportamento visual do Calendário.
+    document.addEventListener('DOMContentLoaded', function () {
+        const menu = document.getElementById('menu-foag');
+        const toggle = document.getElementById('menu-foag-toggle');
+        if (!menu || !toggle) return;
+        const key = 'foag_calendario_menu_recolhido';
+        function atualizar(recolhido) {
+            menu.classList.toggle('menu-foag-recolhido', recolhido);
+            toggle.setAttribute('aria-expanded', String(!recolhido));
+            toggle.setAttribute('aria-label', recolhido ? 'Expandir menu' : 'Recolher menu');
+            toggle.title = recolhido ? 'Expandir menu' : 'Recolher menu';
+            toggle.querySelector('i').className = recolhido ? 'fa-solid fa-chevron-right' : 'fa-solid fa-chevron-left';
+        }
+        let recolhido = false;
+        try { recolhido = localStorage.getItem(key) === '1'; } catch (_) {}
+        atualizar(recolhido);
+        // O menu já está no tamanho certo: não anima ao navegar entre páginas.
+        document.documentElement.classList.remove('foag-menu-inicial-recolhido');
+        toggle.addEventListener('click', function () {
+            recolhido = !menu.classList.contains('menu-foag-recolhido');
+            atualizar(recolhido);
+            try { localStorage.setItem(key, recolhido ? '1' : '0'); } catch (_) {}
+        });
+    });
     </script>
 
     <script src="../configuracoes/aparencia.js?v=5"></script>

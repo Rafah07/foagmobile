@@ -466,6 +466,14 @@ function gerarCalendario(
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+    <!-- Aplica o estado salvo antes da primeira renderização do menu. -->
+    <script>
+    try {
+        if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') {
+            document.documentElement.classList.add('foag-menu-inicial-recolhido');
+        }
+    } catch (_) {}
+    </script>
       <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendário - FOAG</title>
@@ -474,7 +482,7 @@ function gerarCalendario(
     <link rel="stylesheet" href="../m.escuro/dark_basee.css">
     <link rel="stylesheet" href="dark_calendario.css">
     <link rel="stylesheet" href="calendario_dashboard.css">
-    <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-altura-total">
+    <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-sem-animacao-inicial">
     <link rel="stylesheet" href="../estrelas/modal_estrelas.css?v=<?= time() ?>">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
@@ -1330,6 +1338,8 @@ function gerarCalendario(
         let recolhido = false;
         try { recolhido = localStorage.getItem(key) === '1'; } catch (_) {}
         atualizar(recolhido);
+        // O menu já está no tamanho certo: não anima ao navegar entre páginas.
+        document.documentElement.classList.remove('foag-menu-inicial-recolhido');
         toggle.addEventListener('click', function () {
             recolhido = !menu.classList.contains('menu-foag-recolhido');
             atualizar(recolhido);

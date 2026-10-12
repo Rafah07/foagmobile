@@ -1471,6 +1471,10 @@ $progressoInsigniasPerfil =
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<script>
+try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') document.documentElement.classList.add('foag-menu-inicial-recolhido'); } catch (_) {}
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FOAG - Perfil</title>
@@ -1497,6 +1501,7 @@ $progressoInsigniasPerfil =
     <script src="../acessibilidade/acessibilidade.js?v=4" defer></script>
     <script src="../m.escuro/dark-mode.js"></script>
     <link rel="stylesheet" href="../global/css/cursor.css">
+<link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-global4">
 </head>
 
 <body>
@@ -1513,37 +1518,20 @@ $progressoInsigniasPerfil =
 
     <div class="container">
         <!-- Menu lateral -->
-        <nav class="menu">
-            <a href="../inicioo/inicio.php" class="<?= $current === 'inicio.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-house"></i> Início
-            </a>
+        <nav class="menu" id="menu-foag">
+<button type="button" class="menu-foag-toggle" id="menu-foag-toggle" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <a href="../inicioo/inicio.php" class="<?= basename($_SERVER['PHP_SELF']) === 'inicio.php' ? 'active' : '' ?>"><i class="fa-solid fa-house"></i> <span class="menu-foag-label">Início</span></a>
+  <a href="../estudos/estudos.php" class="<?= basename($_SERVER['PHP_SELF']) === 'estudos.php' ? 'active' : '' ?>"><i class="fa-solid fa-graduation-cap"></i> <span class="menu-foag-label">Estudos</span></a>
+  <a href="../bloco/agenda.php" class="<?= basename($_SERVER['PHP_SELF']) === 'agenda.php' ? 'active' : '' ?>"><i class="fa-solid fa-book"></i> <span class="menu-foag-label">Agenda</span></a>
+  <a href="../calend/calendario.php" class="<?= basename($_SERVER['PHP_SELF']) === 'calendario.php' ? 'active' : '' ?>"><i class="fa-solid fa-calendar-days"></i> <span class="menu-foag-label">Calendário</span></a>
+  <a href="../notas/notas.php" class="<?= basename($_SERVER['PHP_SELF']) === 'notas.php' ? 'active' : '' ?>"><i class="fa-solid fa-check-double"></i> <span class="menu-foag-label">Boletim</span></a>
+  <a href="../comunidade/comunidade.php" class="<?= basename($_SERVER['PHP_SELF']) === 'comunidade.php' ? 'active' : '' ?>"><i class="fa-solid fa-comments"></i> <span class="menu-foag-label">Comunidade</span></a>
+  <a href="../rank/rank.php" class="<?= basename($_SERVER['PHP_SELF']) === 'rank.php' ? 'active' : '' ?>"><i class="fa-solid fa-trophy"></i> <span class="menu-foag-label">Ranking</span></a>
+  <a href="../loja/loja.php" class="<?= basename($_SERVER['PHP_SELF']) === 'loja.php' ? 'active' : '' ?>"><i class="fa-solid fa-store"></i> <span class="menu-foag-label">Loja</span></a>
+</nav>
 
-            <a href="../calend/calendario.php" class="<?= $current === 'calendario.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-calendar-days"></i> Calendário
-            </a>
-
-            <a href="../bloco/agenda.php" class="<?= $current === 'agenda.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-book"></i> Agenda
-            </a>
-
-            <a href="../estudos/estudos.php" class="<?= $current === 'estudos.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-graduation-cap"></i> Estudos
-            </a>
-
-            <a href="../notas/notas.php" class="<?= $current === 'notas.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-check-double"></i> Boletim 
-            </a>
-
-            <a href="../loja/loja.php" class="<?= $current === 'loja.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-store"></i> Loja 
-            </a>
-
-            <a href="../rank/rank.php" class="<?= $current === 'rank.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-trophy"></i> Ranking
-            </a>
-        </nav>
-
-        <main class="conteudo perfil-conteudo">
+        <div class="page-area">
+<main class="conteudo perfil-conteudo">
             <div class="perfil-wrapper">
                 <div class="titulo-pagina">
                     <div>
@@ -2174,7 +2162,21 @@ $progressoInsigniasPerfil =
 
             </div>
         </main>
+    <footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <span class="footer-brand">FOAG</span>
+      <nav class="footer-links">
+        <a href="../sobre/sobre.php">Sobre</a>
+        <a href="../contato/contato.php">Contato</a>
+        <a href="../privacidade/privacidade.php">Privacidade</a>
+      </nav>
     </div>
+    <span class="footer-copy">© <?= date('Y') ?> FOAG</span>
+  </div>
+</footer>
+</div>
+</div>
 
     <!-- ===========================================
          MODAL — TODAS AS INSÍGNIAS
@@ -2615,7 +2617,7 @@ $progressoInsigniasPerfil =
         </div>
     </div>
 
-    <footer>&copy; 2025 FOAG. Todos os direitos reservados.</footer>
+    
 
     <script>
     document.addEventListener("DOMContentLoaded", function() {
@@ -3833,6 +3835,31 @@ $progressoInsigniasPerfil =
     });
     </script>
     <script src="../global/js/cursor.js?v=<?= time() ?>"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+ const menu = document.getElementById('menu-foag');
+ const toggle = document.getElementById('menu-foag-toggle');
+ if (!menu || !toggle) return;
+ const key = 'foag_calendario_menu_recolhido';
+ function atualizar(recolhido) {
+  menu.classList.toggle('menu-foag-recolhido', recolhido);
+  toggle.setAttribute('aria-expanded', String(!recolhido));
+  toggle.setAttribute('aria-label', recolhido ? 'Expandir menu' : 'Recolher menu');
+  toggle.title = recolhido ? 'Expandir menu' : 'Recolher menu';
+  const arrow = toggle.querySelector('i');
+  if (arrow) arrow.className = recolhido ? 'fa-solid fa-chevron-right' : 'fa-solid fa-chevron-left';
+ }
+ let recolhido = document.documentElement.classList.contains('foag-menu-inicial-recolhido');
+ atualizar(recolhido);
+ document.documentElement.classList.remove('foag-menu-inicial-recolhido');
+ toggle.addEventListener('click', function () {
+  recolhido = !menu.classList.contains('menu-foag-recolhido');
+  atualizar(recolhido);
+  try { localStorage.setItem(key, recolhido ? '1' : '0'); } catch (_) {}
+ });
+});
+</script>
 
 </body>
 

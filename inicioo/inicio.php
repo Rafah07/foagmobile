@@ -706,6 +706,7 @@ $anotacoesImportantes =
     <title>FOAG - Início</title>
     <link rel="stylesheet" href="inicioo.css?v=10">
     <link rel="stylesheet" href="dark_ini.css?v=11">
+    <link rel="stylesheet" href="inicio_responsivo_foag.css?v=20261012-3">
     <link rel="stylesheet" href="../global/css/cursor.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1659,29 +1660,20 @@ $anotacoesImportantes =
 
 
 
-<!-- ===========================
-     RODAPÉ
-=========================== -->
-
-<footer>
-
+<!-- Rodapé FOAG padronizado -->
+<footer class="footer">
     <div class="footer-content">
-
-        <p>
-            &copy; 2025 FOAG.
-            Todos os direitos reservados.
-        </p>
-
-        <p>
-            Organize seu tempo,
-            conquiste seus objetivos
-        </p>
-
+        <div class="footer-left">
+            <span class="footer-brand">FOAG</span>
+            <nav class="footer-links" aria-label="Links do rodapé">
+                <a href="../sobre/sobre.php">Sobre</a>
+                <a href="../contato/contato.php">Contato</a>
+                <a href="../privacidade/privacidade.php">Privacidade</a>
+            </nav>
+        </div>
+        <span class="footer-copy">© <?= date('Y') ?> FOAG</span>
     </div>
-
 </footer>
-
-
 
 <script>
 window.INICIO_NOTE_SAVE_URL = 'salvar_anotacao.php';

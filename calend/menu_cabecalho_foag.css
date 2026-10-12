@@ -127,7 +127,7 @@ nav.menu .menu-foag-toggle {
     /* Aba contínua, integrada ao topo da área dos botões do menu */
     position: absolute;
     right: -13px;
-    top: 228px;
+    top: 250px;
     transform: translateY(-50%);
     z-index: 20;
     width: 14px;
@@ -153,16 +153,16 @@ nav.menu .menu-foag-toggle i { display: block; pointer-events: none; transition:
 nav.menu a { white-space: nowrap; overflow: hidden; transition: background-color .2s ease, transform .2s ease, padding .34s cubic-bezier(.22, 1, .36, 1); }
 nav.menu .menu-foag-label { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 170px; opacity: 1; transition: max-width .28s cubic-bezier(.22, 1, .36, 1), opacity .18s ease; }
 nav.menu a i { flex: 0 0 22px; }
-nav.menu.menu-foag-recolhido { width: 74px !important; min-width: 74px !important; padding: 18px 11px !important; }
-nav.menu.menu-foag-recolhido a { justify-content: center; padding-left: 8px; padding-right: 8px; }
-nav.menu.menu-foag-recolhido .menu-foag-label { max-width: 0; opacity: 0; }
-nav.menu.menu-foag-recolhido a { gap: 0; }
-nav.menu.menu-foag-recolhido a:hover { transform: none; }
+nav.menu.menu-foag-recolhido, html.foag-menu-inicial-recolhido nav.menu { width: 74px !important; min-width: 74px !important; padding: 18px 11px !important; }
+nav.menu.menu-foag-recolhido a, html.foag-menu-inicial-recolhido nav.menu a { justify-content: center; padding-left: 8px; padding-right: 8px; }
+nav.menu.menu-foag-recolhido .menu-foag-label, html.foag-menu-inicial-recolhido nav.menu .menu-foag-label { max-width: 0; opacity: 0; }
+nav.menu.menu-foag-recolhido a, html.foag-menu-inicial-recolhido nav.menu a { gap: 0; }
+nav.menu.menu-foag-recolhido a:hover, html.foag-menu-inicial-recolhido nav.menu a:hover { transform: none; }
 @media (max-width: 768px) {
     .container { min-height: 0; }
-    nav.menu:not(.menu-foag-recolhido) { width: 100% !important; min-width: 0 !important; align-self: stretch; min-height: auto; border-radius: 0; }
-    nav.menu.menu-foag-recolhido { width: 100% !important; min-width: 0 !important; align-self: stretch; min-height: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 10px !important; gap: 6px; border-radius: 0; }
-    nav.menu.menu-foag-recolhido a { width: 42px; min-height: 40px; }
+    html:not(.foag-menu-inicial-recolhido) nav.menu:not(.menu-foag-recolhido) { width: 100% !important; min-width: 0 !important; align-self: stretch; min-height: auto; border-radius: 0; }
+    nav.menu.menu-foag-recolhido, html.foag-menu-inicial-recolhido nav.menu { width: 100% !important; min-width: 0 !important; align-self: stretch; min-height: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 10px !important; gap: 6px; border-radius: 0; }
+    nav.menu.menu-foag-recolhido a, html.foag-menu-inicial-recolhido nav.menu a { width: 42px; min-height: 40px; }
     nav.menu .menu-foag-toggle { top: 18px; bottom: auto; right: -13px; transform: none; }
 }
 
