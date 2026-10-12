@@ -1,5 +1,5 @@
 {
-    "estrelas": 7030,
+    "estrelas": 7035,
     "historico": [
         {
             "id": "estrela_d63d0474bd6e",
@@ -540,6 +540,15 @@
             "data": "2026-10-11 20:11:35",
             "timestamp": 1791763895,
             "chave": "boletim_aprovado_0758c00e6ea0_avaliacao_3"
+        },
+        {
+            "id": "estrela_09ed38f6c4db",
+            "tipo": "flashcards",
+            "descricao": "Baralho “Maquiavel: poder e política” alcançou 15 cartões",
+            "estrelas": 5,
+            "data": "2026-10-12 01:41:17",
+            "timestamp": 1791783677,
+            "chave": "flashcards_baralho_15_BAR_BB484F42"
         }
     ],
     "controle": {
@@ -629,7 +638,8 @@
             "evolucao_nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3",
             "nota_mat_a0970ead927a_0758c00e6ea0_avaliacao_3",
             "boletim_completo_0758c00e6ea0_avaliacao_3",
-            "boletim_aprovado_0758c00e6ea0_avaliacao_3"
+            "boletim_aprovado_0758c00e6ea0_avaliacao_3",
+            "flashcards_baralho_15_BAR_BB484F42"
         ]
     }
 }

@@ -38,7 +38,7 @@
                 {
                     "id": "CARD_5BF11DB7",
                     "pergunta": "Qual é a fórmula de Bhaskara?",
-                    "resposta": "x = (-b ± √Δ)\/(2a), sendo Δ = b² - 4ac.",
+                    "resposta": "x = (-b ± √Δ)/(2a), sendo Δ = b² - 4ac.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -108,7 +108,7 @@
                 {
                     "id": "CARD_62103349",
                     "pergunta": "Qual é a fórmula da área de um triângulo?",
-                    "resposta": "A = (base × altura)\/2.",
+                    "resposta": "A = (base × altura)/2.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -617,8 +617,8 @@
                 },
                 {
                     "id": "CARD_F67332A3",
-                    "pergunta": "Como calcular concentração comum em g\/L?",
-                    "resposta": "Divida a massa do soluto em gramas pelo volume da solução em litros: C = m\/V.",
+                    "pergunta": "Como calcular concentração comum em g/L?",
+                    "resposta": "Divida a massa do soluto em gramas pelo volume da solução em litros: C = m/V.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -959,7 +959,7 @@
                 {
                     "id": "CARD_0F1DCD73",
                     "pergunta": "Como calcular velocidade média?",
-                    "resposta": "Divida a variação da posição pelo intervalo de tempo: vₘ = Δs\/Δt.",
+                    "resposta": "Divida a variação da posição pelo intervalo de tempo: vₘ = Δs/Δt.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -968,7 +968,7 @@
                 {
                     "id": "CARD_696A5EA7",
                     "pergunta": "Um corpo percorre 100 m em 20 s. Qual é sua velocidade média?",
-                    "resposta": "5 m\/s, pois 100 ÷ 20 = 5.",
+                    "resposta": "5 m/s, pois 100 ÷ 20 = 5.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -977,7 +977,7 @@
                 {
                     "id": "CARD_2FA0E0CB",
                     "pergunta": "O que é aceleração média?",
-                    "resposta": "Variação da velocidade dividida pelo intervalo de tempo: aₘ = Δv\/Δt.",
+                    "resposta": "Variação da velocidade dividida pelo intervalo de tempo: aₘ = Δv/Δt.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -1013,7 +1013,7 @@
                 {
                     "id": "CARD_862858E8",
                     "pergunta": "Qual é a unidade de força no SI?",
-                    "resposta": "Newton (N), equivalente a kg·m\/s².",
+                    "resposta": "Newton (N), equivalente a kg·m/s².",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -1038,7 +1038,7 @@
                 {
                     "id": "CARD_BA817079",
                     "pergunta": "Qual é a fórmula da energia cinética?",
-                    "resposta": "Eₖ = m v²\/2.",
+                    "resposta": "Eₖ = m v²/2.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -2056,7 +2056,7 @@
         },
         {
             "id": "BAR_377C3285",
-            "nome": "Revisão do Quiz - 12\/10\/2026 (2)",
+            "nome": "Revisão do Quiz - 12/10/2026 (2)",
             "materia": "Quimica",
             "descricao": "Flashcards criados automaticamente a partir das questões erradas no Quiz.",
             "cor": "#27dd5e",
@@ -2115,7 +2115,7 @@
                 {
                     "id": "CARD_650500E5",
                     "pergunta": "Uma solução contém 12 g de soluto em 3 L de solução. Aplicando a relação fornecida, qual é a concentração comum?",
-                    "resposta": "4 g\/L.",
+                    "resposta": "4 g/L.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -2132,91 +2132,280 @@
             "origem": "quiz"
         },
         {
-            "id": "BAR_2C286DF9",
-            "nome": "Revisão do Quiz - 12\/10\/2026",
+            "id": "BAR_BB484F42",
+            "nome": "Maquiavel: poder e política",
             "materia": "Filosofia",
-            "descricao": "Flashcards criados automaticamente a partir das questões erradas no Quiz.",
+            "descricao": "Revise as ideias centrais de Maquiavel, relacionando virtù, fortuna, poder, O príncipe e pensamento republicano.",
             "cor": "#fe86e8",
             "icone": "fa-book",
             "cartoes": [
                 {
-                    "id": "CARD_357C7E0A",
-                    "pergunta": "Qual comparação entre as Formas platônicas e as coisas sensíveis corresponde ao material?",
-                    "resposta": "As Formas são realidades inteligíveis e estáveis; as coisas sensíveis participam delas, embora sejam percebidas pelos sentidos.",
+                    "id": "CAR_E10EDB5F",
+                    "pergunta": "Quem foi Niccolò Maquiavel e que experiências influenciaram seu pensamento político?",
+                    "resposta": "Foi um pensador e funcionário público florentino do Renascimento (1469–1527). A experiência na política de Florença e o estudo da história antiga influenciaram suas reflexões sobre poder e governo.",
                     "acertos": 0,
-                    "erros": 0,
-                    "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "erros": 1,
+                    "revisoes": [
+                        {
+                            "ts": 1791783705152,
+                            "resultado": "erro"
+                        }
+                    ],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
                 },
                 {
-                    "id": "CARD_1FD14D44",
-                    "pergunta": "A passagem da opinião ao conhecimento na alegoria da caverna supõe que as aparências e o conhecimento são equivalentes, desde que ambos sejam aceitos por muitas pessoas.",
-                    "resposta": "Falso",
+                    "id": "CAR_46CA94C1",
+                    "pergunta": "Qual é a questão política central examinada em O príncipe?",
+                    "resposta": "A obra examina como um governante conquista e mantém o poder, considerando as condições concretas da política.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
                 },
                 {
-                    "id": "CARD_07E23598",
-                    "pergunta": "Qual situação distingue melhor a maiêutica de uma exposição que apenas transmite doutrinas?",
-                    "resposta": "O interlocutor é levado, por perguntas, a formular e examinar criticamente suas próprias ideias.",
+                    "id": "CAR_BBEBDAE2",
+                    "pergunta": "O que caracteriza o realismo político de Maquiavel?",
+                    "resposta": "Ele analisa a política a partir das ações, conflitos e consequências observáveis, em vez de se limitar a ideais sobre como as pessoas deveriam agir.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
                 },
                 {
-                    "id": "CARD_77D8AEFF",
-                    "pergunta": "Para Aristóteles, dizer que o ser humano é um animal político significa apenas que as pessoas costumam preferir companhia à solidão.",
-                    "resposta": "Falso",
+                    "id": "CAR_FAE86A25",
+                    "pergunta": "O que significa virtù no pensamento político de Maquiavel?",
+                    "resposta": "Virtù é a capacidade do governante de agir com energia, prudência e flexibilidade diante das circunstâncias; não significa simplesmente virtude moral no sentido tradicional.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
                 },
                 {
-                    "id": "CARD_F6FD66C3",
-                    "pergunta": "No método socrático, conduzir alguém a elaborar criticamente suas próprias ideias equivale a transmitir-lhe diretamente uma resposta pronta.",
-                    "resposta": "Falso",
+                    "id": "CAR_90E685F9",
+                    "pergunta": "O que representa a fortuna na análise política de Maquiavel?",
+                    "resposta": "Fortuna representa circunstâncias e acontecimentos que escapam ao controle do governante e podem alterar o curso da política.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
                 },
                 {
-                    "id": "CARD_19BC66AF",
-                    "pergunta": "Um argumento tem premissas falsas, mas não existe situação em que todas elas sejam verdadeiras e sua conclusão falsa. Como classificá-lo quanto à validade dedutiva?",
-                    "resposta": "É válido, pois validade depende da impossibilidade de premissas verdadeiras acompanharem uma conclusão falsa.",
+                    "id": "CAR_EB11EA73",
+                    "pergunta": "Como virtù e fortuna se relacionam na ação de um governante?",
+                    "resposta": "A virtù permite ao governante preparar-se e responder às mudanças da fortuna. Ela pode limitar seus efeitos, mas não eliminar o acaso ou o que está fora de seu controle.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
                 },
                 {
-                    "id": "CARD_61823B67",
-                    "pergunta": "Um argumento dedutivo é válido se, e somente se, sua conclusão for de fato verdadeira no mundo real.",
-                    "resposta": "Falso",
+                    "id": "CAR_7FC3FCDA",
+                    "pergunta": "Um governante prudente pode depender apenas da sorte para manter o poder? Por quê?",
+                    "resposta": "Não. A fortuna pode favorecer alguém por um período, mas a capacidade de adaptar-se às mudanças — a virtù — é importante para responder quando as circunstâncias se alteram.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
-                    "criado_em": "2026-10-12 07:10:55",
-                    "origem": "quiz"
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "id": "CAR_DA8690C3",
+                    "pergunta": "Por que a frase “os fins justificam os meios” é uma simplificação do pensamento de Maquiavel?",
+                    "resposta": "A frase não aparece literalmente em O príncipe e reduz uma análise mais complexa. Maquiavel considera a eficácia e os riscos políticos de certas ações, inclusive medidas duras, sem defender irrestritamente a crueldade.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "id": "CAR_EF644AAD",
+                    "pergunta": "Como Maquiavel avalia politicamente o uso de medidas duras por um governante?",
+                    "resposta": "Ele considera se essas medidas podem ser eficazes em determinadas circunstâncias, mas também analisa os riscos e as consequências que podem trazer.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "id": "CAR_07544396",
+                    "pergunta": "Qual é a diferença de foco entre O príncipe e Discursos sobre a primeira década de Tito Lívio?",
+                    "resposta": "O príncipe analisa principalmente a conquista e a manutenção do poder por um governante. Os Discursos voltam-se à república, às instituições e à participação política.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_E439F803",
+                    "pergunta": "Por que não se deve concluir que Maquiavel escreveu somente para aconselhar príncipes?",
+                    "resposta": "Além de O príncipe, ele escreveu os Discursos sobre a primeira década de Tito Lívio, obra dedicada a temas republicanos, como instituições e participação política.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_994B5A81",
+                    "pergunta": "Que debate existe sobre a relação entre O príncipe e os Discursos?",
+                    "resposta": "Estudiosos debatem como conciliar ou relacionar a análise do governo principesco em O príncipe com as posições republicanas presentes nos Discursos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_3650940C",
+                    "pergunta": "O que quer dizer “maquiavélico” no uso cotidiano e por que esse sentido é limitado?",
+                    "resposta": "No uso cotidiano, significa ardiloso ou inescrupuloso. Esse sentido não resume adequadamente a diversidade e a complexidade do pensamento de Maquiavel.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_F01DB3CC",
+                    "pergunta": "Como a experiência política de Maquiavel ajuda a contextualizar suas reflexões sobre o poder?",
+                    "resposta": "Como funcionário público florentino, ele conheceu de perto disputas e decisões políticas. Essa experiência, junto ao estudo da história antiga, contribuiu para sua análise prática do governo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "id": "CAR_B198E346",
+                    "pergunta": "Um governante enfrenta uma mudança inesperada que ameaça seu governo. Qual conceito de Maquiavel ajuda a explicar sua capacidade de reagir?",
+                    "resposta": "Virtù: a capacidade de agir com prudência, energia e adaptação diante das circunstâncias. A mudança inesperada, por sua vez, exemplifica a fortuna.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "id": "CAR_D34AE1B1",
+                    "pergunta": "Por que uma análise realista da política pode levar em conta consequências, e não apenas intenções?",
+                    "resposta": "Porque, para Maquiavel, compreender a política exige observar o que ações produzem em circunstâncias concretas, e não apenas compará-las a ideais abstratos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_F9272319",
+                    "pergunta": "O que se sabe sobre a publicação de O príncipe?",
+                    "resposta": "A obra foi escrita no início do século XVI e publicada postumamente, isto é, depois da morte de Maquiavel.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_3C07369D",
+                    "pergunta": "Fortuna significa que o governante não tem nenhuma influência sobre os acontecimentos? Explique.",
+                    "resposta": "Não. A fortuna designa o que escapa ao controle, mas a virtù permite ao governante responder às circunstâncias e influenciar os resultados, sem controlar tudo.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "plato.stanford.edu",
+                    "fonte_url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "id": "CAR_CF903464",
+                    "pergunta": "Qual cuidado interpretativo é importante ao estudar Maquiavel?",
+                    "resposta": "Evitar reduzi-lo ao estereótipo de defensor da astúcia ou da crueldade. Sua obra analisa diferentes formas de governo e continua sendo objeto de debate acadêmico.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "id": "CAR_FE16F40D",
+                    "pergunta": "Que combinação de fatores torna a análise política de Maquiavel distinta de um aconselhamento baseado apenas em ideais morais?",
+                    "resposta": "Ela considera as circunstâncias concretas, os conflitos e as consequências das ações, além das capacidades do governante para responder a acontecimentos fora de seu controle.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:41:17",
+                    "fonte_titulo": "iep.utm.edu",
+                    "fonte_url": "https://iep.utm.edu/machiave/"
                 }
             ],
             "estatisticas": {
                 "acertos": 0,
-                "erros": 0,
-                "revisoes": 0
+                "erros": 1,
+                "revisoes": 1
             },
-            "criado_em": "2026-10-12 07:10:55",
-            "origem": "quiz"
+            "gerado_por_ia": true,
+            "criado_em": "2026-10-12 07:41:17",
+            "fontes_ia": [
+                {
+                    "titulo": "iep.utm.edu",
+                    "url": "https://iep.utm.edu/machiave/"
+                },
+                {
+                    "titulo": "en.wikipedia.org",
+                    "url": "https://en.wikipedia.org/wiki/Discourses_on_Livy"
+                },
+                {
+                    "titulo": "plato.stanford.edu",
+                    "url": "https://plato.stanford.edu/archives/spr2017/entries/machiavelli/"
+                },
+                {
+                    "titulo": "plato.stanford.edu",
+                    "url": "https://plato.stanford.edu/archives/sum2022/entries/machiavelli/"
+                },
+                {
+                    "titulo": "academic.oup.com",
+                    "url": "https://academic.oup.com/reference/62402/reference-article-abstract/555454768"
+                },
+                {
+                    "titulo": "unvis.it",
+                    "url": "https://unvis.it/www.britannica.com/biography/Niccolo-Machiavelli"
+                },
+                {
+                    "titulo": "en.wikipedia.org",
+                    "url": "https://en.wikipedia.org/wiki/The_Prince"
+                },
+                {
+                    "titulo": "plato.stanford.edu",
+                    "url": "https://plato.stanford.edu/archives/spr2015/entries/machiavelli/"
+                }
+            ]
         }
     ]
 }

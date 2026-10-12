@@ -824,6 +824,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================
+  // INTEGRAÇÃO COM BARALHOS GERADOS POR IA
+  // ==========================================
+
+  window.foagFlashcardsAdicionarBaralho =
+    function (baralho) {
+
+      if (
+        !baralho ||
+        typeof baralho !== 'object'
+      ) {
+        return;
+      }
+
+      baralhos.push(
+        baralho
+      );
+
+      renderDecks();
+
+    };
+
+
+  window.foagFlashcardsToast =
+    function (message) {
+
+      showToast(
+        message
+      );
+
+    };
+
+
+  // ==========================================
   // ABRIR MODAL
   // ==========================================
 

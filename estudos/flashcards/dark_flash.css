@@ -867,3 +867,67 @@ body.dark-mode .modal-content .modal-actions .btn.secondary {
 body.dark-mode .modal-content .modal-actions .btn.secondary:hover {
   background: #475569 !important;
 }
+
+/* FLASHCARDS — GERAR BARALHO COM IA / MODO ESCURO */
+body.dark-mode .ai-deck-modal-content,
+body.dark-mode .ai-source-card,
+body.dark-mode .ai-note-item,
+body.dark-mode .ai-research-option,
+body.dark-mode .ai-preview-card,
+body.dark-mode .ai-research-sources {
+  background: #182431;
+  border-color: #2e4052;
+  color: #edf4fb;
+}
+
+body.dark-mode .ai-source-card:has(input:checked),
+body.dark-mode .ai-note-item:has(input:checked) {
+  background: rgba(56,165,255,.10);
+  border-color: #3a6686;
+}
+
+body.dark-mode .ai-source-label,
+body.dark-mode .ai-source-card strong,
+body.dark-mode .ai-note-item strong,
+body.dark-mode .ai-research-option strong,
+body.dark-mode .ai-preview-header strong,
+body.dark-mode .ai-deck-loading h4 {
+  color: #e7eef6;
+}
+
+body.dark-mode .ai-source-card small,
+body.dark-mode .ai-note-item p,
+body.dark-mode .ai-research-option small,
+body.dark-mode .ai-preview-header span,
+body.dark-mode .ai-deck-loading p,
+body.dark-mode .ai-notes-head small {
+  color: #99a8b7;
+}
+
+body.dark-mode .ai-source-icon,
+body.dark-mode .ai-modal-title-icon,
+body.dark-mode .ai-research-source {
+  color: #78c4ff;
+  background: rgba(56,165,255,.13);
+}
+
+body.dark-mode .ai-research-check {
+  background: #213141;
+  border-color: #395067;
+}
+
+body.dark-mode .ai-notes-empty,
+body.dark-mode .ai-loading-bar {
+  background: #1e2d3c;
+  border-color: #33495c;
+  color: #9eacbb;
+}
+
+body.dark-mode .ai-preview-remove {
+  color: #ff9aa5;
+  background: rgba(224,82,96,.13);
+}
+
+body.dark-mode .ai-research-sources-title {
+  color: #c9d5e1;
+}

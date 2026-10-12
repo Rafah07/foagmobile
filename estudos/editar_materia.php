@@ -3,6 +3,160 @@ session_start();
 
 header('Content-Type: application/json; charset=utf-8');
 
+// ==============================
+// PADRONIZAR NOME DA MATÉRIA
+// ==============================
+
+function foagPadronizarNomeMateria(
+    string $nome
+): string {
+
+    $nome =
+        trim(
+            preg_replace(
+                '/\s+/u',
+                ' ',
+                $nome
+            )
+            ?? $nome
+        );
+
+    if (
+        $nome === ''
+    ) {
+        return '';
+    }
+
+    $primeiraLetra =
+        mb_strtoupper(
+            mb_substr(
+                $nome,
+                0,
+                1,
+                'UTF-8'
+            ),
+            'UTF-8'
+        );
+
+    $restante =
+        mb_substr(
+            $nome,
+            1,
+            null,
+            'UTF-8'
+        );
+
+    return
+        $primeiraLetra
+        . $restante;
+}
+
+
+// ==============================
+// CHAVE DE ORDENAÇÃO A-Z
+// ==============================
+
+function foagChaveOrdenacaoMateria(
+    string $nome
+): string {
+
+    $nome =
+        mb_strtolower(
+            trim(
+                $nome
+            ),
+            'UTF-8'
+        );
+
+    if (
+        function_exists(
+            'iconv'
+        )
+    ) {
+
+        $semAcentos =
+            iconv(
+                'UTF-8',
+                'ASCII//TRANSLIT//IGNORE',
+                $nome
+            );
+
+        if (
+            is_string(
+                $semAcentos
+            )
+            &&
+            $semAcentos !== ''
+        ) {
+
+            $nome =
+                $semAcentos;
+        }
+    }
+
+    return $nome;
+}
+
+
+// ==============================
+// ORDENAR MATÉRIAS A-Z
+// ==============================
+
+function foagOrdenarMaterias(
+    array &$materias
+): void {
+
+    usort(
+        $materias,
+        function (
+            array $a,
+            array $b
+        ): int {
+
+            $nomeA =
+                foagChaveOrdenacaoMateria(
+                    (string) (
+                        $a['nome']
+                        ?? ''
+                    )
+                );
+
+            $nomeB =
+                foagChaveOrdenacaoMateria(
+                    (string) (
+                        $b['nome']
+                        ?? ''
+                    )
+                );
+
+            $comparacao =
+                strnatcasecmp(
+                    $nomeA,
+                    $nomeB
+                );
+
+            if (
+                $comparacao !== 0
+            ) {
+                return $comparacao;
+            }
+
+            return
+                strcmp(
+                    (string) (
+                        $a['id']
+                        ?? ''
+                    ),
+                    (string) (
+                        $b['id']
+                        ?? ''
+                    )
+                );
+        }
+    );
+}
+
+
 if (empty($_SESSION['codigo_usuario'])) {
     http_response_code(401);
 
@@ -73,7 +227,7 @@ $id =
     );
 
 $nome =
-    trim(
+    foagPadronizarNomeMateria(
         (string)(
             $entrada['nome'] ??
             ''
@@ -271,6 +425,10 @@ $materiaAtual['icone'] =
 $materiasData['materias']
 [$indiceEncontrado] =
     $materiaAtual;
+
+foagOrdenarMaterias(
+    $materiasData['materias']
+);
 
 $salvou =
     file_put_contents(

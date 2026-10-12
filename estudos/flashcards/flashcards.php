@@ -123,6 +123,270 @@ if (
 }
 
 
+// ======================================
+// CARREGAR ANOTAÇÕES DA AGENDA
+// ======================================
+
+$anotacoesData =
+    [];
+
+$arquivoAgenda =
+    $pastaUsuario . '/agenda.json';
+
+if (
+    file_exists(
+        $arquivoAgenda
+    )
+) {
+
+    $agendaData =
+        json_decode(
+            file_get_contents(
+                $arquivoAgenda
+            ),
+            true
+        );
+
+    if (
+        is_array(
+            $agendaData
+        )
+    ) {
+
+        $adicionarAnotacao =
+            function (
+                $item,
+                $chaveOrigem = ''
+            ) use (
+                &$anotacoesData
+            ) {
+
+                if (
+                    !is_array(
+                        $item
+                    )
+                ) {
+                    return;
+                }
+
+                $tipo =
+                    mb_strtolower(
+                        trim(
+                            (string) (
+                                $item['tipo']
+                                ?? $item['categoria']
+                                ?? ''
+                            )
+                        )
+                    );
+
+                $origem =
+                    mb_strtolower(
+                        (string) $chaveOrigem
+                    );
+
+                $pareceAnotacao =
+                    str_contains(
+                        $tipo,
+                        'anot'
+                    )
+                    ||
+                    str_contains(
+                        $origem,
+                        'anot'
+                    );
+
+                if (
+                    !$pareceAnotacao
+                ) {
+                    return;
+                }
+
+                $texto =
+                    trim(
+                        (string) (
+                            $item['texto']
+                            ?? $item['conteudo']
+                            ?? $item['nota']
+                            ?? ''
+                        )
+                    );
+
+                if (
+                    $texto === ''
+                ) {
+                    return;
+                }
+
+                $titulo =
+                    trim(
+                        (string) (
+                            $item['titulo']
+                            ?? $item['nome']
+                            ?? 'Anotação'
+                        )
+                    );
+
+                $materia =
+                    trim(
+                        (string) (
+                            $item['materia']
+                            ?? 'Geral'
+                        )
+                    );
+
+                $materiaId =
+                    trim(
+                        (string) (
+                            $item['materia_id']
+                            ?? ''
+                        )
+                    );
+
+                $id =
+                    trim(
+                        (string) (
+                            $item['id']
+                            ?? $item['codigo']
+                            ?? ''
+                        )
+                    );
+
+                if (
+                    $id === ''
+                ) {
+
+                    $id =
+                        'ANOT_'
+                        . substr(
+                            sha1(
+                                $titulo
+                                . '|'
+                                . $texto
+                            ),
+                            0,
+                            12
+                        );
+                }
+
+                $anotacoesData[] = [
+                    'id' =>
+                        $id,
+
+                    'titulo' =>
+                        mb_substr(
+                            $titulo,
+                            0,
+                            180
+                        ),
+
+                    'texto' =>
+                        mb_substr(
+                            $texto,
+                            0,
+                            12000
+                        ),
+
+                    'materia' =>
+                        $materia !== ''
+                            ? $materia
+                            : 'Geral',
+
+                    'materia_id' =>
+                        $materiaId
+                ];
+            };
+
+        if (
+            isset(
+                $agendaData['anotacoes']
+            )
+            &&
+            is_array(
+                $agendaData['anotacoes']
+            )
+        ) {
+
+            foreach (
+                $agendaData['anotacoes']
+                as $anotacao
+            ) {
+
+                $adicionarAnotacao(
+                    $anotacao,
+                    'anotacoes'
+                );
+            }
+
+        } else {
+
+            $percorrerAgenda =
+                function (
+                    $valor,
+                    $chavePai = ''
+                ) use (
+                    &$percorrerAgenda,
+                    $adicionarAnotacao
+                ) {
+
+                    if (
+                        !is_array(
+                            $valor
+                        )
+                    ) {
+                        return;
+                    }
+
+                    $associativo =
+                        array_keys(
+                            $valor
+                        )
+                        !==
+                        range(
+                            0,
+                            count(
+                                $valor
+                            ) - 1
+                        );
+
+                    if (
+                        $associativo
+                    ) {
+
+                        $adicionarAnotacao(
+                            $valor,
+                            $chavePai
+                        );
+                    }
+
+                    foreach (
+                        $valor
+                        as $chave =>
+                        $filho
+                    ) {
+
+                        if (
+                            is_array(
+                                $filho
+                            )
+                        ) {
+
+                            $percorrerAgenda(
+                                $filho,
+                                (string) $chave
+                            );
+                        }
+                    }
+                };
+
+            $percorrerAgenda(
+                $agendaData
+            );
+        }
+    }
+}
+
+
 $current = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
@@ -161,6 +425,19 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
                 JSON_UNESCAPED_UNICODE |
                 JSON_UNESCAPED_SLASHES
             ); ?>;
+
+        window.ANOTACOES_DATA =
+            <?= json_encode(
+                $anotacoesData,
+                JSON_UNESCAPED_UNICODE |
+                JSON_UNESCAPED_SLASHES
+            ); ?>;
+
+        window.FLASHCARDS_AI_GENERATE_URL =
+            'gerar_baralho_ia.php';
+
+        window.FLASHCARDS_AI_SAVE_URL =
+            'salvar_baralho_ia.php';
 
             window.CARTAO_SAVE_URL =
             'salvar_cartao.php';
@@ -467,16 +744,30 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
                     </div>
 
 
-                    <button
-                        class="btn"
-                        id="open-deck-modal"
-                    >
+                    <div class="deck-header-buttons">
 
-                        <i class="fa-solid fa-plus"></i>
+                        <button
+                            class="btn ai-deck-button"
+                            id="open-ai-deck-modal"
+                            type="button"
+                        >
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Gerar com IA
+                        </button>
 
-                        Novo baralho
+                        <button
+                            class="btn"
+                            id="open-deck-modal"
+                            type="button"
+                        >
 
-                    </button>
+                            <i class="fa-solid fa-plus"></i>
+
+                            Novo baralho
+
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -574,6 +865,370 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
 
     </div>
   </div>
+<!-- =====================================
+     MODAL GERAR BARALHO COM IA
+====================================== -->
+
+<div
+    id="ai-deck-modal"
+    class="modal ai-deck-modal"
+    aria-hidden="true"
+>
+    <div class="modal-content ai-deck-modal-content">
+
+        <button
+            type="button"
+            id="close-ai-deck-modal"
+            class="modal-close"
+            aria-label="Fechar"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-title ai-modal-title">
+            <div class="modal-title-icon ai-modal-title-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <div>
+                <h3>Gerar baralho com IA</h3>
+                <p>
+                    Escolha o conteúdo e revise os cartões antes de salvar.
+                </p>
+            </div>
+        </div>
+
+        <div
+            id="ai-deck-config-step"
+            class="ai-deck-step"
+        >
+            <div class="ai-form-grid">
+
+                <div class="field-group">
+                    <label
+                        class="lbl"
+                        for="ai-deck-subject"
+                    >
+                        Matéria
+                    </label>
+
+                    <select
+                        id="ai-deck-subject"
+                        class="select"
+                    ></select>
+                </div>
+
+                <div class="field-group">
+                    <label
+                        class="lbl"
+                        for="ai-deck-count"
+                    >
+                        Quantidade de cartões
+                    </label>
+
+                    <select
+                        id="ai-deck-count"
+                        class="select"
+                    >
+                        <option value="15" selected>15 cartões</option>
+                        <option value="20">20 cartões</option>
+                        <option value="30">30 cartões</option>
+                        <option value="40">40 cartões</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label
+                        class="lbl"
+                        for="ai-deck-difficulty"
+                    >
+                        Nível
+                    </label>
+
+                    <select
+                        id="ai-deck-difficulty"
+                        class="select"
+                    >
+                        <option value="easy">Básico</option>
+                        <option value="medium" selected>Médio</option>
+                        <option value="hard">Difícil</option>
+                        <option value="mixed">Misto</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="ai-source-label">
+                Como a IA deve montar o baralho?
+            </div>
+
+            <div class="ai-source-grid">
+
+                <label class="ai-source-card">
+                    <input
+                        type="radio"
+                        name="ai-deck-source"
+                        value="tema"
+                        checked
+                    >
+
+                    <span class="ai-source-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </span>
+
+                    <span>
+                        <strong>Tema específico</strong>
+                        <small>
+                            Escreva exatamente o conteúdo que deseja estudar.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="ai-source-card">
+                    <input
+                        type="radio"
+                        name="ai-deck-source"
+                        value="anotacoes"
+                    >
+
+                    <span class="ai-source-icon">
+                        <i class="fa-regular fa-note-sticky"></i>
+                    </span>
+
+                    <span>
+                        <strong>Minhas anotações</strong>
+                        <small>
+                            Transforme suas próprias anotações em flashcards.
+                        </small>
+                    </span>
+                </label>
+
+            </div>
+
+            <div
+                id="ai-topic-area"
+                class="ai-source-content"
+            >
+                <div class="field-group">
+                    <label
+                        class="lbl"
+                        for="ai-deck-topic"
+                    >
+                        Conteúdo específico
+                    </label>
+
+                    <textarea
+                        id="ai-deck-topic"
+                        class="input"
+                        maxlength="500"
+                        placeholder="Ex.: Mitose e meiose, com foco nas diferenças entre as fases e sua função."
+                    ></textarea>
+                </div>
+            </div>
+
+            <div
+                id="ai-notes-area"
+                class="ai-source-content"
+                hidden
+            >
+                <div class="ai-notes-head">
+                    <div>
+                        <strong>Anotações disponíveis</strong>
+                        <small>
+                            Selecione uma ou mais anotações desta matéria.
+                        </small>
+                    </div>
+
+                    <button
+                        id="ai-select-all-notes"
+                        class="ai-link-button"
+                        type="button"
+                    >
+                        Selecionar todas
+                    </button>
+                </div>
+
+                <div
+                    id="ai-notes-list"
+                    class="ai-notes-list"
+                ></div>
+
+                <div
+                    id="ai-notes-empty"
+                    class="ai-notes-empty"
+                    hidden
+                >
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <span>
+                        Nenhuma anotação encontrada para esta matéria.
+                    </span>
+                </div>
+            </div>
+
+            <label class="ai-research-option">
+                <input
+                    id="ai-deck-research"
+                    type="checkbox"
+                >
+
+                <span class="ai-research-check">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+
+                <span>
+                    <strong>Complementar com pesquisa na web</strong>
+                    <small>
+                        A IA pesquisa fontes confiáveis relacionadas ao tema antes de criar o baralho.
+                    </small>
+                </span>
+            </label>
+
+            <div class="ai-deck-actions">
+                <button
+                    id="cancel-ai-deck"
+                    class="btn secondary"
+                    type="button"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    id="generate-ai-deck"
+                    class="btn"
+                    type="button"
+                >
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Gerar baralho
+                </button>
+            </div>
+        </div>
+
+        <div
+            id="ai-deck-loading-step"
+            class="ai-deck-loading"
+            hidden
+        >
+            <div class="ai-loading-orb">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h4>Preparando seu baralho...</h4>
+
+            <p id="ai-deck-loading-text">
+                A IA está organizando os pontos mais importantes do conteúdo.
+            </p>
+
+            <div class="ai-loading-bar">
+                <span></span>
+            </div>
+        </div>
+
+        <div
+            id="ai-deck-preview-step"
+            class="ai-deck-step ai-preview-step"
+            hidden
+        >
+            <div class="ai-preview-top">
+
+                <div class="field-group">
+                    <label
+                        class="lbl"
+                        for="ai-preview-name"
+                    >
+                        Nome do baralho
+                    </label>
+
+                    <input
+                        id="ai-preview-name"
+                        class="input"
+                        maxlength="60"
+                        type="text"
+                    >
+                </div>
+
+                <div class="field-group">
+                    <label
+                        class="lbl"
+                        for="ai-preview-description"
+                    >
+                        Descrição
+                    </label>
+
+                    <textarea
+                        id="ai-preview-description"
+                        class="input ai-preview-description"
+                        maxlength="180"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="ai-preview-header">
+                <div>
+                    <strong>
+                        Revise os cartões antes de salvar
+                    </strong>
+
+                    <span id="ai-preview-count">
+                        0 cartões
+                    </span>
+                </div>
+
+                <button
+                    id="ai-regenerate-deck"
+                    class="btn secondary"
+                    type="button"
+                >
+                    <i class="fa-solid fa-rotate"></i>
+                    Gerar novamente
+                </button>
+            </div>
+
+            <div
+                id="ai-preview-cards"
+                class="ai-preview-cards"
+            ></div>
+
+            <div
+                id="ai-research-sources"
+                class="ai-research-sources"
+                hidden
+            >
+                <div class="ai-research-sources-title">
+                    <i class="fa-solid fa-globe"></i>
+                    Fontes consultadas
+                </div>
+
+                <div
+                    id="ai-research-sources-list"
+                    class="ai-research-sources-list"
+                ></div>
+            </div>
+
+            <div class="ai-deck-actions ai-preview-actions">
+                <button
+                    id="back-ai-deck"
+                    class="btn secondary"
+                    type="button"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar
+                </button>
+
+                <button
+                    id="save-ai-deck"
+                    class="btn"
+                    type="button"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Salvar baralho
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
 <!-- =====================================
      MODAL NOVO BARALHO
 ====================================== -->
@@ -773,6 +1428,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
 
 <script defer src="confirmacao.js?v=<?= time() ?>"></script>
 <script defer src="flashcards.js?v=<?= time() ?>"></script>
+<script defer src="flashcards_ai.js?v=<?= time() ?>"></script>
 
 <script src="../../configuracoes/aparencia.js?v=6"></script>
 <script src="../../configuracoes/acessibilidade.js?v=26" defer></script>
