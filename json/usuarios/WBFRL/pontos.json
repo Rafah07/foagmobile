@@ -1,5 +1,5 @@
 {
-    "estrelas": 7000,
+    "estrelas": 7030,
     "historico": [
         {
             "id": "estrela_d63d0474bd6e",
@@ -513,6 +513,33 @@
             "data": "2026-10-05 20:17:56",
             "timestamp": 1791245876,
             "chave": "compra_loja_cursor_fogo"
+        },
+        {
+            "id": "estrela_fd36fabd0e18",
+            "tipo": "nota",
+            "descricao": "Nota 8,00 em Artes — 3º Bimestre",
+            "estrelas": 5,
+            "data": "2026-10-11 20:11:26",
+            "timestamp": 1791763886,
+            "chave": "nota_mat_a0970ead927a_0758c00e6ea0_avaliacao_3"
+        },
+        {
+            "id": "estrela_67a1c9ebacfc",
+            "tipo": "boletim_completo",
+            "descricao": "3º Bimestre com todas as notas preenchidas",
+            "estrelas": 10,
+            "data": "2026-10-11 20:11:28",
+            "timestamp": 1791763888,
+            "chave": "boletim_completo_0758c00e6ea0_avaliacao_3"
+        },
+        {
+            "id": "estrela_722769547bf1",
+            "tipo": "boletim_aprovado",
+            "descricao": "3º Bimestre aprovado em todas as matérias",
+            "estrelas": 15,
+            "data": "2026-10-11 20:11:35",
+            "timestamp": 1791763895,
+            "chave": "boletim_aprovado_0758c00e6ea0_avaliacao_3"
         }
     ],
     "controle": {
@@ -557,7 +584,10 @@
                 "evolucao_nota_mat_10e8872c7f32_0758c00e6ea0_avaliacao_3",
                 "nota_mat_c17180db2e01_0758c00e6ea0_avaliacao_3",
                 "nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3",
-                "evolucao_nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3"
+                "evolucao_nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3",
+                "nota_mat_a0970ead927a_0758c00e6ea0_avaliacao_3",
+                "boletim_completo_0758c00e6ea0_avaliacao_3",
+                "boletim_aprovado_0758c00e6ea0_avaliacao_3"
             ]
         },
         "sequencia_estudo": {
@@ -596,7 +626,10 @@
             "evolucao_nota_mat_10e8872c7f32_0758c00e6ea0_avaliacao_3",
             "nota_mat_c17180db2e01_0758c00e6ea0_avaliacao_3",
             "nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3",
-            "evolucao_nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3"
+            "evolucao_nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3",
+            "nota_mat_a0970ead927a_0758c00e6ea0_avaliacao_3",
+            "boletim_completo_0758c00e6ea0_avaliacao_3",
+            "boletim_aprovado_0758c00e6ea0_avaliacao_3"
         ]
     }
 }

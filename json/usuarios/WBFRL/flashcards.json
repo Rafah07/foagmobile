@@ -1,31 +1,6 @@
 {
     "baralhos": [
         {
-            "id": "BAR_B7E25135",
-            "nome": "algebra linear",
-            "materia": "matematica",
-            "descricao": "",
-            "cor": "#38ffbd",
-            "icone": "fa-language",
-            "cartoes": [
-                {
-                    "id": "CARD_D42EF195",
-                    "pergunta": "exemplo exemplo",
-                    "resposta": "resposta",
-                    "acertos": 0,
-                    "erros": 0,
-                    "revisoes": [],
-                    "criado_em": "2026-10-12 01:35:29"
-                }
-            ],
-            "estatisticas": {
-                "acertos": 0,
-                "erros": 0,
-                "revisoes": 0
-            },
-            "criado_em": "2026-10-12 01:35:11"
-        },
-        {
             "id": "BAR_DF6C99C3",
             "nome": "Equações e funções",
             "materia": "matematica",
@@ -63,7 +38,7 @@
                 {
                     "id": "CARD_5BF11DB7",
                     "pergunta": "Qual é a fórmula de Bhaskara?",
-                    "resposta": "x = (-b ± √Δ)/(2a), sendo Δ = b² - 4ac.",
+                    "resposta": "x = (-b ± √Δ)\/(2a), sendo Δ = b² - 4ac.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -133,7 +108,7 @@
                 {
                     "id": "CARD_62103349",
                     "pergunta": "Qual é a fórmula da área de um triângulo?",
-                    "resposta": "A = (base × altura)/2.",
+                    "resposta": "A = (base × altura)\/2.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -642,8 +617,8 @@
                 },
                 {
                     "id": "CARD_F67332A3",
-                    "pergunta": "Como calcular concentração comum em g/L?",
-                    "resposta": "Divida a massa do soluto em gramas pelo volume da solução em litros: C = m/V.",
+                    "pergunta": "Como calcular concentração comum em g\/L?",
+                    "resposta": "Divida a massa do soluto em gramas pelo volume da solução em litros: C = m\/V.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -984,7 +959,7 @@
                 {
                     "id": "CARD_0F1DCD73",
                     "pergunta": "Como calcular velocidade média?",
-                    "resposta": "Divida a variação da posição pelo intervalo de tempo: vₘ = Δs/Δt.",
+                    "resposta": "Divida a variação da posição pelo intervalo de tempo: vₘ = Δs\/Δt.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -993,7 +968,7 @@
                 {
                     "id": "CARD_696A5EA7",
                     "pergunta": "Um corpo percorre 100 m em 20 s. Qual é sua velocidade média?",
-                    "resposta": "5 m/s, pois 100 ÷ 20 = 5.",
+                    "resposta": "5 m\/s, pois 100 ÷ 20 = 5.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -1002,7 +977,7 @@
                 {
                     "id": "CARD_2FA0E0CB",
                     "pergunta": "O que é aceleração média?",
-                    "resposta": "Variação da velocidade dividida pelo intervalo de tempo: aₘ = Δv/Δt.",
+                    "resposta": "Variação da velocidade dividida pelo intervalo de tempo: aₘ = Δv\/Δt.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -1038,7 +1013,7 @@
                 {
                     "id": "CARD_862858E8",
                     "pergunta": "Qual é a unidade de força no SI?",
-                    "resposta": "Newton (N), equivalente a kg·m/s².",
+                    "resposta": "Newton (N), equivalente a kg·m\/s².",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],
@@ -1063,7 +1038,7 @@
                 {
                     "id": "CARD_BA817079",
                     "pergunta": "Qual é a fórmula da energia cinética?",
-                    "resposta": "Eₖ = m v²/2.",
+                    "resposta": "Eₖ = m v²\/2.",
                     "acertos": 0,
                     "erros": 0,
                     "revisoes": [],

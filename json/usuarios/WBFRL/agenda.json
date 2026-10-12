@@ -1,14 +1,205 @@
 {
     "notas": [
         {
-            "id": 1791760727801,
-            "titulo": "algebra linear",
-            "texto": "materia e tals",
+            "id": 1791760728801,
+            "titulo": "Função do 1º grau",
+            "texto": "Uma função afim tem a forma f(x) = ax + b, com a ≠ 0. O coeficiente a indica a inclinação da reta: se a > 0, a função é crescente; se a < 0, é decrescente. O coeficiente b indica onde a reta cruza o eixo y. Para encontrar a raiz, resolva ax + b = 0. Exemplo: f(x) = 2x - 6 tem raiz x = 3.",
             "materia_id": "MAT_ADEFFDD5",
             "materia": "matematica",
-            "data": "11/10/2026, 19:18:47"
+            "data": "15/09/2026, 08:36:45"
+        },
+        {
+            "id": 1791760729801,
+            "titulo": "Porcentagem no cotidiano",
+            "texto": "Porcentagem representa uma razão sobre 100. Para calcular 15% de 200, multiplique 200 por 0,15: resultado 30. Para aumentar um valor em 20%, multiplique por 1,20; para diminuir em 20%, multiplique por 0,80. Atenção: aumentar 20% e depois diminuir 20% não devolve ao valor inicial.",
+            "materia_id": "MAT_ADEFFDD5",
+            "materia": "matematica",
+            "data": "17/09/2026, 19:06:42"
+        },
+        {
+            "id": 1791760730801,
+            "titulo": "Fotossíntese e respiração celular",
+            "texto": "Na fotossíntese, organismos como plantas e algas usam energia luminosa para produzir açúcares a partir de água e dióxido de carbono, liberando oxigênio. Na respiração celular aeróbica, células utilizam moléculas orgânicas e oxigênio para produzir ATP, liberando CO₂ e água. Os processos têm funções diferentes e podem ocorrer na mesma planta.",
+            "materia_id": "mat_d7201e4e39f9",
+            "materia": "biologia",
+            "data": "18/09/2026, 19:29:03"
+        },
+        {
+            "id": 1791760731801,
+            "titulo": "DNA, genes e cromossomos",
+            "texto": "O DNA contém informações genéticas. Um gene é um segmento de DNA associado à produção de um RNA funcional e, em muitos casos, de uma proteína. Cromossomos são estruturas formadas por DNA associado a proteínas. Nos seres humanos, a maioria das células somáticas possui 46 cromossomos, organizados em 23 pares.",
+            "materia_id": "mat_d7201e4e39f9",
+            "materia": "biologia",
+            "data": "20/09/2026, 20:18:12"
+        },
+        {
+            "id": 1791760732801,
+            "titulo": "Leis de Newton em resumo",
+            "texto": "1ª lei (inércia): sem força resultante, um corpo mantém seu estado de repouso ou movimento retilíneo uniforme. 2ª lei: a força resultante é igual à massa vezes a aceleração (F = m·a), em condições da mecânica clássica. 3ª lei: forças de ação e reação têm mesma intensidade e sentidos opostos, mas atuam em corpos diferentes.",
+            "materia_id": "mat_c17180db2e01",
+            "materia": "Fisica",
+            "data": "21/09/2026, 18:11:58"
+        },
+        {
+            "id": 1791760733801,
+            "titulo": "Velocidade média e unidades",
+            "texto": "Velocidade média vetorial é o deslocamento dividido pelo intervalo de tempo. Em exercícios de distância total percorrida, costuma-se calcular a rapidez média: distância total ÷ tempo total. Exemplo: 120 km em 2 h resulta em rapidez média de 60 km/h. Para converter km/h em m/s, divida por 3,6.",
+            "materia_id": "mat_c17180db2e01",
+            "materia": "Fisica",
+            "data": "23/09/2026, 18:52:48"
+        },
+        {
+            "id": 1791760734801,
+            "titulo": "Revolução Industrial",
+            "texto": "A Primeira Revolução Industrial começou na Grã-Bretanha, na segunda metade do século XVIII. A mecanização da produção, o uso do carvão e da máquina a vapor transformaram o trabalho e aceleraram a urbanização. Houve aumento de produtividade, mas também jornadas longas, trabalho infantil e condições precárias nas fábricas.",
+            "materia_id": "mat_68f00281c995",
+            "materia": "Historia",
+            "data": "24/09/2026, 08:38:31"
+        },
+        {
+            "id": 1791760735801,
+            "titulo": "Brasil: Abolição e República",
+            "texto": "A Lei Áurea aboliu legalmente a escravidão no Brasil em 13 de maio de 1888, mas não garantiu inclusão social ou reparação às pessoas libertas. Em 15 de novembro de 1889, ocorreu a Proclamação da República, encerrando a monarquia. Os dois acontecimentos estão próximos no tempo, mas representam processos históricos distintos.",
+            "materia_id": "mat_68f00281c995",
+            "materia": "Historia",
+            "data": "26/09/2026, 20:57:37"
+        },
+        {
+            "id": 1791760736801,
+            "titulo": "Crase: quando usar",
+            "texto": "A crase (`à`) indica a fusão da preposição a com o artigo feminino a (ou com certos pronomes). Exemplo: “Vou à escola” (vou a + a escola). Em geral, não ocorre antes de verbos: “Começou a estudar”. Dica: quando possível, troque a palavra feminina por uma masculina; se aparecer “ao”, há indício de crase no feminino.",
+            "materia_id": "mat_5319622704c4",
+            "materia": "Português",
+            "data": "27/09/2026, 16:16:20"
+        },
+        {
+            "id": 1791760737801,
+            "titulo": "Coesão e coerência textual",
+            "texto": "Coesão é a ligação linguística entre as partes do texto, feita por pronomes, conjunções, repetições controladas e outros recursos. Coerência é o sentido lógico e consistente das ideias. Um texto pode ter conectivos corretos e ainda ser incoerente se apresentar contradições. Na revisão, verifique a relação entre introdução, argumentos e conclusão.",
+            "materia_id": "mat_5319622704c4",
+            "materia": "Português",
+            "data": "29/09/2026, 14:39:38"
+        },
+        {
+            "id": 1791760738801,
+            "titulo": "Átomos e número atômico",
+            "texto": "O número atômico (Z) corresponde à quantidade de prótons no núcleo e identifica o elemento químico. O número de massa (A) é a soma de prótons e nêutrons. Em um átomo eletricamente neutro, o número de elétrons é igual ao de prótons. Exemplo: carbono-12 tem Z = 6, A = 12 e 6 nêutrons.",
+            "materia_id": "mat_47a8b822652c",
+            "materia": "Quimica",
+            "data": "30/09/2026, 09:59:43"
+        },
+        {
+            "id": 1791760739801,
+            "titulo": "Ligações químicas: principais tipos",
+            "texto": "Ligação iônica: ocorre pela atração eletrostática entre íons de cargas opostas, como no NaCl. Ligação covalente: envolve compartilhamento de pares de elétrons entre átomos, como na molécula de H₂O. Ligação metálica: pode ser explicada por elétrons deslocalizados em uma estrutura metálica, o que ajuda a entender a condução elétrica dos metais.",
+            "materia_id": "mat_47a8b822652c",
+            "materia": "Quimica",
+            "data": "02/10/2026, 08:38:43"
+        },
+        {
+            "id": 1791760740801,
+            "titulo": "Tempo atmosférico x clima",
+            "texto": "Tempo atmosférico é o estado momentâneo da atmosfera em um lugar, como chuva e temperatura de hoje. Clima descreve padrões e variações atmosféricas de uma região ao longo de períodos prolongados, geralmente analisados em séries de décadas. Uma frente fria isolada não define, sozinha, o clima da região.",
+            "materia_id": "mat_23a836c9da28",
+            "materia": "geografia",
+            "data": "03/10/2026, 14:25:34"
+        },
+        {
+            "id": 1791760741801,
+            "titulo": "Latitude, longitude e localização",
+            "texto": "Latitude é a distância angular em relação à Linha do Equador, variando de 0° a 90° norte ou sul. Longitude é a distância angular em relação ao meridiano de Greenwich, de 0° a 180° leste ou oeste. Juntas, permitem localizar pontos na superfície terrestre. Os fusos horários estão relacionados à longitude, mas seus limites oficiais seguem decisões políticas.",
+            "materia_id": "mat_23a836c9da28",
+            "materia": "geografia",
+            "data": "05/10/2026, 14:32:47"
+        },
+        {
+            "id": 1791760742801,
+            "titulo": "Variáveis e estruturas condicionais",
+            "texto": "Uma variável armazena um valor que pode ser utilizado ou alterado durante a execução do programa. Uma estrutura condicional (`if`, `else`) executa trechos de código dependendo de uma condição. Exemplo lógico: se a nota for maior ou igual a 6, mostrar “atingiu a média”; caso contrário, mostrar “abaixo da média”. Sempre confira tipos de dados e operadores.",
+            "materia_id": "MAT_40202A17",
+            "materia": "ADS",
+            "data": "06/10/2026, 18:26:08",
+            "alterado_em": "11/10/2026, 20:09:39"
+        },
+        {
+            "id": 1791760743801,
+            "titulo": "Front-end, back-end e JSON",
+            "texto": "Front-end é a parte da aplicação com a qual a pessoa interage; HTML estrutura, CSS estiliza e JavaScript adiciona comportamento. Back-end executa regras e processa dados no servidor, como pode ocorrer com PHP. JSON é um formato textual de troca/armazenamento de dados, com objetos e listas; não é um banco de dados por si só.",
+            "materia_id": "MAT_40202A17",
+            "materia": "ADS",
+            "data": "08/10/2026, 09:58:18"
         }
     ],
-    "tarefas": [],
-    "nao_esquecer": []
+    "tarefas": [
+        {
+            "texto": "Resolver 10 questões de funções do 1º grau",
+            "data": "2026-10-14",
+            "concluida": false
+        },
+        {
+            "texto": "Revisar as três Leis de Newton",
+            "data": "2026-10-16",
+            "concluida": false
+        },
+        {
+            "texto": "Produzir um resumo sobre a Revolução Industrial",
+            "data": "2026-10-19",
+            "concluida": false
+        },
+        {
+            "texto": "Fazer exercícios de ligações químicas",
+            "data": "2026-10-21",
+            "concluida": false
+        },
+        {
+            "texto": "Treinar interpretação de texto com questões",
+            "data": "2026-10-23",
+            "concluida": false
+        },
+        {
+            "texto": "Revisar genética: genes, DNA e cromossomos",
+            "data": "2026-10-27",
+            "concluida": false
+        },
+        {
+            "texto": "Praticar estruturas condicionais em JavaScript",
+            "data": "2026-10-30",
+            "concluida": false
+        },
+        {
+            "texto": "Resolver questões de porcentagem",
+            "data": "2026-11-03",
+            "concluida": false
+        }
+    ],
+    "nao_esquecer": [
+        {
+            "texto": "Separar o material para a revisão de Física",
+            "data": "2026-10-13"
+        },
+        {
+            "texto": "Levar o caderno de Matemática para estudar",
+            "data": "2026-10-15"
+        },
+        {
+            "texto": "Conferir as atividades pendentes da semana",
+            "data": "2026-10-18"
+        },
+        {
+            "texto": "Revisar os flashcards antes da sessão de estudos",
+            "data": "2026-10-20"
+        },
+        {
+            "texto": "Organizar os resumos de História e Geografia",
+            "data": "2026-10-24"
+        },
+        {
+            "texto": "Conferir o calendário e planejar a próxima semana",
+            "data": "2026-10-26"
+        },
+        {
+            "texto": "Atualizar as anotações de ADS",
+            "data": "2026-11-02"
+        }
+    ]
 }

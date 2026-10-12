@@ -3645,3 +3645,52 @@ body.dark-mode #btn-excluir-linha-horario.horario-btn-desativado {
         max-width: 100%;
     }
 }
+
+/* Expansão FOAG — tarefas, lembretes e anotações */
+.foag-expansao-fundo:not([hidden]) { position:fixed; inset:0; background:rgba(9,17,34,.68); backdrop-filter:blur(5px); z-index:99980; }
+body.foag-expansao-aberta { overflow:hidden !important; }
+#tarefas.foag-painel-em-modal, #lembretes.foag-painel-em-modal, #saved-notes.foag-painel-em-modal {
+ position:fixed !important; z-index:99981 !important; left:50% !important; top:50% !important;
+ transform:translate(-50%,-50%) !important; width:min(920px,calc(100vw - 28px)) !important;
+ max-width:calc(100vw - 28px) !important; max-height:min(85vh,850px) !important;
+ overflow-y:auto !important; overscroll-behavior:contain; border-radius:20px !important;
+ background:#fff !important; color:#19243a !important; padding:24px !important;
+ border:1px solid #e2e8f0 !important; box-shadow:0 28px 90px rgba(0,0,0,.35) !important;
+}
+#tarefas.foag-painel-em-modal .agenda-tabela-wrapper, #lembretes.foag-painel-em-modal .agenda-tabela-wrapper { max-height:none !important; overflow-x:auto !important; overflow-y:visible !important; }
+#saved-notes.foag-painel-em-modal .notas-container { max-height:none !important; overflow:visible !important; }
+.foag-item-oculto { display:none !important; }
+.foag-notas-cabecalho { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+.foag-notas-cabecalho h2 { margin:0; }
+body.dark-mode #tarefas.foag-painel-em-modal, body.dark-mode #lembretes.foag-painel-em-modal, body.dark-mode #saved-notes.foag-painel-em-modal {
+ background:#191e29 !important; color:#f1f5fa !important; border-color:#343b4b !important;
+}
+@media(max-width:600px) { #tarefas.foag-painel-em-modal, #lembretes.foag-painel-em-modal, #saved-notes.foag-painel-em-modal { padding:15px !important; max-height:90dvh !important; } }
+
+/* Filtros das anotações — seguem o tema FOAG. */
+.foag-notas-filtros { display:flex; align-items:end; flex-wrap:wrap; gap:12px; margin:12px 0 16px; }
+.foag-notas-filtros label { display:flex; flex-direction:column; gap:6px; min-width:180px; flex:1; max-width:300px; font-size:12px; font-weight:650; color:#475467; }
+.foag-notas-filtros select { width:100%; min-height:40px; padding:8px 32px 8px 12px; border:1px solid #d5dce6; border-radius:10px; background:#fff; color:#243244; font:inherit; font-size:13px; cursor:pointer; }
+.foag-notas-filtros select:focus-visible { outline:2px solid #38a5ff; outline-offset:2px; }
+body.dark-mode .foag-notas-filtros label { color:#c5d1e2; }
+body.dark-mode .foag-notas-filtros select { background:#1d293b; color:#f5f8ff; border-color:#40526d; }
+@media(max-width:600px) { .foag-notas-filtros label { min-width:130px; max-width:none; } }
+
+/* Agenda: Seu dia dividido até o último dia da semana atual */
+.agenda-semana-grupo { display: grid; gap: 8px; min-width: 0; }
+.agenda-semana-grupo + .agenda-semana-grupo { margin-top: 9px; }
+.agenda-semana-titulo { margin: 3px 0 2px; color: #344054; font-size: 13px; font-weight: 700; text-transform: capitalize; }
+.agenda-semana-vazio { padding: 9px 12px; border-radius: 10px; background: #f7f9fc; color: #8b96a8; font-size: 12px; }
+body.dark-mode .agenda-semana-titulo { color: #e1e8f5; }
+body.dark-mode .agenda-semana-vazio { background: rgba(255,255,255,.045); color: #a6b2c6; }
+
+/* Abas interativas para Hoje / Amanhã / Resto da semana */
+.agenda-dia-abas { display:flex; gap:8px; flex-wrap:wrap; margin: 14px 0; }
+.agenda-dia-aba { appearance:none; border:1px solid #d9e1ed; border-radius:11px; padding:10px 15px; background:#f7f9fd; color:#52627a; font:inherit; font-size:13px; font-weight:700; cursor:pointer; transition: background .15s, border-color .15s, color .15s; }
+.agenda-dia-aba:hover { border-color:#38a5ff; color:#187cca; }
+.agenda-dia-aba.ativo { background:#38a5ff; border-color:#38a5ff; color:#fff; }
+.agenda-dia-aba:focus-visible { outline: 2px solid #38a5ff; outline-offset: 3px; }
+body.dark-mode .agenda-dia-aba { background:#202c3f; border-color:#40516b; color:#e0e9f5; }
+body.dark-mode .agenda-dia-aba:hover { border-color:#38a5ff; }
+body.dark-mode .agenda-dia-aba.ativo { background:#38a5ff; color:#071a2c; border-color:#38a5ff; }
+@media(max-width:480px) { .agenda-dia-abas { gap:6px; } .agenda-dia-aba { flex:1; padding:10px 7px; font-size:12px; } }

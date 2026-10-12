@@ -992,34 +992,91 @@ document.addEventListener('DOMContentLoaded', function () {
         atualizarIndices(lista);
     }
 
-    const estadoExpandido = {
-        tarefas: false,
-        lembretes: false
-    };
+    // Uma única janela expandida por vez, com bloqueio do conteúdo atrás.
+    const estadoExpandido = { tarefas: false, lembretes: false, anotacoes: false };
+    let painelExpandidoAtual = null;
+    const fundoExpandido = document.createElement('div');
+    fundoExpandido.className = 'foag-expansao-fundo';
+    fundoExpandido.hidden = true;
+    document.body.appendChild(fundoExpandido);
+    const tituloExpandido = document.createElement('span');
+    tituloExpandido.className = 'sr-only';
+    tituloExpandido.id = 'foag-expansao-titulo';
+    document.body.appendChild(tituloExpandido);
+
+    function fecharExpansao() {
+        if (!painelExpandidoAtual) return;
+        const painel = painelExpandidoAtual;
+        painel.classList.remove('foag-painel-em-modal');
+        painel.removeAttribute('role');
+        painel.removeAttribute('aria-modal');
+        painel.removeAttribute('aria-labelledby');
+        painelExpandidoAtual = null;
+        fundoExpandido.hidden = true;
+        document.body.classList.remove('foag-expansao-aberta');
+        Object.keys(estadoExpandido).forEach(tipo => { estadoExpandido[tipo] = false; });
+        atualizarVisibilidadeLista('tarefas');
+        atualizarVisibilidadeLista('lembretes');
+        atualizarVisibilidadeAnotacoes();
+    }
+
+    function abrirExpansao(tipo) {
+        const painel = document.getElementById(tipo === 'anotacoes' ? 'saved-notes' : tipo);
+        if (!painel) return;
+        if (painelExpandidoAtual === painel) { fecharExpansao(); return; }
+        fecharExpansao();
+        painelExpandidoAtual = painel;
+        estadoExpandido[tipo] = true;
+        tituloExpandido.textContent = tipo === 'anotacoes' ? 'Anotações expandidas' : tipo === 'tarefas' ? 'Tarefas expandidas' : 'Lembretes expandidos';
+        painel.setAttribute('role', 'dialog');
+        painel.setAttribute('aria-modal', 'true');
+        painel.setAttribute('aria-labelledby', tituloExpandido.id);
+        painel.classList.add('foag-painel-em-modal');
+        fundoExpandido.hidden = false;
+        document.body.classList.add('foag-expansao-aberta');
+        atualizarVisibilidadeLista('tarefas');
+        atualizarVisibilidadeLista('lembretes');
+        atualizarVisibilidadeAnotacoes();
+        const botao = painel.querySelector('.agenda-expandir-toggle');
+        botao?.focus();
+    }
+    fundoExpandido.addEventListener('click', fecharExpansao);
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && painelExpandidoAtual) fecharExpansao();
+    });
+
+    function atualizarVisibilidadeAnotacoes() {
+        const botao = document.getElementById('expandir-anotacoes');
+        if (!noteList || !botao) return;
+        const notas = Array.from(noteList.querySelectorAll('.nota-item'));
+        const expandido = estadoExpandido.anotacoes;
+        botao.hidden = notas.length <= 6;
+        botao.setAttribute('aria-expanded', String(expandido));
+        botao.innerHTML = expandido
+            ? '<i class="fa-solid fa-down-left-and-up-right-to-center" aria-hidden="true"></i> Recolher'
+            : '<i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Expandir';
+        notas.forEach((nota, index) => nota.classList.toggle('foag-item-oculto', !expandido && index >= 6));
+        if (expandido && notas.length <= 6) fecharExpansao();
+    }
+    document.getElementById('expandir-anotacoes')?.addEventListener('click', () => abrirExpansao('anotacoes'));
 
     function atualizarVisibilidadeLista(tipo) {
         const lista = tipo === 'tarefas' ? listaTarefas : listaNaoEsquecer;
-        const painel = document.getElementById(tipo === 'tarefas' ? 'tarefas' : 'lembretes');
+        const painel = document.getElementById(tipo);
         const botao = document.getElementById(tipo === 'tarefas' ? 'expandir-tarefas' : 'expandir-lembretes');
         if (!lista || !painel || !botao) return;
-
         const linhas = Array.from(lista.rows);
         const emSelecao = painel.classList.contains('modo-selecao');
         const expandido = estadoExpandido[tipo] || emSelecao;
         const precisaExpandir = linhas.length > 3;
-
         botao.hidden = !precisaExpandir || emSelecao;
-        botao.setAttribute('aria-expanded', expandido ? 'true' : 'false');
-        botao.innerHTML = expandido
+        botao.setAttribute('aria-expanded', String(estadoExpandido[tipo]));
+        botao.innerHTML = estadoExpandido[tipo]
             ? '<i class="fa-solid fa-down-left-and-up-right-to-center" aria-hidden="true"></i> Recolher'
             : '<i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Expandir';
-
-        linhas.forEach((linha, index) => {
-            const ocultar = !expandido && index >= 3;
-            linha.classList.toggle('agenda-item-oculto', ocultar);
-        });
-
-        painel.classList.toggle('agenda-painel-expandido', expandido && precisaExpandir);
+        linhas.forEach((linha, index) => linha.classList.toggle('agenda-item-oculto', !expandido && index >= 3));
+        painel.classList.toggle('agenda-painel-expandido', estadoExpandido[tipo] && precisaExpandir);
+        if (estadoExpandido[tipo] && !precisaExpandir) fecharExpansao();
     }
 
     function atualizarListasAgenda() {
@@ -1028,6 +1085,22 @@ document.addEventListener('DOMContentLoaded', function () {
         atualizarVisibilidadeLista('tarefas');
         atualizarVisibilidadeLista('lembretes');
     }
+
+    // Mantém os botões Expandir sincronizados mesmo quando linhas são
+    // incluídas/removidas pelo carregamento, criação ou exclusão de itens.
+    // Observa somente childList: as classes aplicadas na atualização não
+    // provocam novas chamadas (evitando loop de MutationObserver).
+    [
+        [listaTarefas, 'tarefas'],
+        [listaNaoEsquecer, 'lembretes']
+    ].forEach(([lista, tipo]) => {
+        if (!lista) return;
+        const observador = new MutationObserver(() => {
+            atualizarContadoresAgenda();
+            atualizarVisibilidadeLista(tipo);
+        });
+        observador.observe(lista, { childList: true });
+    });
 
     function ordenarLinhasTarefas() {
         ordenarListaPorData(listaTarefas);
@@ -1714,6 +1787,39 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     }
 
+    const filtroMateriaAnotacoes = document.getElementById('filtro-materia-anotacoes');
+    const ordenarAnotacoes = document.getElementById('ordenar-anotacoes');
+
+    function atualizarOpcoesMateriaAnotacoes() {
+        if (!filtroMateriaAnotacoes) return;
+        const escolhido = filtroMateriaAnotacoes.value;
+        const materias = new Map();
+        materiasHorario.forEach(m => materias.set(String(m.id), m.nome));
+        (agendaData.notas || []).forEach(n => {
+            const m = normalizarMateriaNota(n.materia_id || n.materia || 'geral');
+            if (m.id !== 'geral' && !materias.has(String(m.id))) materias.set(String(m.id), m.nome);
+        });
+        filtroMateriaAnotacoes.replaceChildren(new Option('Todas as matérias', 'todas'), new Option('Geral', 'geral'));
+        Array.from(materias.entries()).sort((a,b) => a[1].localeCompare(b[1], 'pt-BR')).forEach(([id,nome]) => {
+            filtroMateriaAnotacoes.add(new Option(nome,id));
+        });
+        filtroMateriaAnotacoes.value = Array.from(filtroMateriaAnotacoes.options).some(o => o.value === escolhido) ? escolhido : 'todas';
+    }
+
+    function dataAnotacaoMs(valor, idFallback = 0) {
+        if (typeof valor === 'number') return valor;
+        const texto = String(valor || '').trim();
+        const m = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+        if (m) return new Date(Number(m[3]), Number(m[2])-1, Number(m[1]), Number(m[4]||0), Number(m[5]||0), Number(m[6]||0)).getTime();
+        const parsed = Date.parse(texto);
+        if (Number.isFinite(parsed)) return parsed;
+        const id = Number(idFallback);
+        return Number.isFinite(id) && id > 1000000000000 ? id : 0;
+    }
+
+    filtroMateriaAnotacoes?.addEventListener('change', carregarNotas);
+    ordenarAnotacoes?.addEventListener('change', carregarNotas);
+
     function carregarNotas() {
         if (
             !noteList
@@ -1724,24 +1830,26 @@ document.addEventListener('DOMContentLoaded', function () {
         noteList.innerHTML =
             '';
 
-        const notasOrdenadas =
-            [
-                ...agendaData.notas
-            ].sort(
-                function (
-                    notaA,
-                    notaB
-                ) {
-                    return (
-                        Number(
-                            notaB.id
-                        ) -
-                        Number(
-                            notaA.id
-                        )
-                    );
-                }
-            );
+        atualizarOpcoesMateriaAnotacoes();
+        const materiaSelecionada = filtroMateriaAnotacoes?.value || 'todas';
+        const modoOrdenacao = ordenarAnotacoes?.value || 'recentes';
+        const notasOrdenadas = [...(agendaData.notas || [])].filter(nota => {
+            if (materiaSelecionada === 'todas') return true;
+            return String(normalizarMateriaNota(nota.materia_id || nota.materia || 'geral').id) === materiaSelecionada;
+        }).sort((a,b) => {
+            const criadoA = dataAnotacaoMs(a.data, a.id);
+            const criadoB = dataAnotacaoMs(b.data, b.id);
+            const alteradoA = dataAnotacaoMs(a.alterado_em || a.data, a.id);
+            const alteradoB = dataAnotacaoMs(b.alterado_em || b.data, b.id);
+            if (modoOrdenacao === 'antigas') return criadoA - criadoB || Number(a.id) - Number(b.id);
+            if (modoOrdenacao === 'alteracao') return alteradoB - alteradoA || criadoB - criadoA;
+            if (modoOrdenacao === 'materia_az') {
+                const nomeA = normalizarMateriaNota(a.materia_id || a.materia || 'geral').nome;
+                const nomeB = normalizarMateriaNota(b.materia_id || b.materia || 'geral').nome;
+                return nomeA.localeCompare(nomeB, 'pt-BR') || String(a.titulo).localeCompare(String(b.titulo), 'pt-BR');
+            }
+            return criadoB - criadoA || Number(b.id) - Number(a.id);
+        });
 
         if (
             notasOrdenadas.length ===
@@ -1756,11 +1864,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 'sem-notas';
 
             semNotas.textContent =
-                'Nenhuma nota salva ainda.';
+                materiaSelecionada === 'todas' ? 'Nenhuma nota salva ainda.' : 'Nenhuma anotação encontrada nesta matéria.';
 
             noteList.appendChild(
                 semNotas
             );
+            atualizarVisibilidadeAnotacoes();
 
             return;
         }
@@ -1893,6 +2002,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 );
             }
         );
+        atualizarVisibilidadeAnotacoes();
     }
 
     function editarNota(
@@ -2122,11 +2232,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 materia:
                     materiaTratada.nome,
 
-                data:
-                    new Date()
-                        .toLocaleString(
-                            'pt-BR'
-                        )
+                alterado_em:
+                    new Date().toLocaleString('pt-BR')
             };
 
         } else {
@@ -2418,12 +2525,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const btnExpandirLembretes = document.getElementById('expandir-lembretes');
 
     btnExpandirTarefas?.addEventListener('click', () => {
-        estadoExpandido.tarefas = !estadoExpandido.tarefas;
-        atualizarVisibilidadeLista('tarefas');
+        abrirExpansao('tarefas');
     });
     btnExpandirLembretes?.addEventListener('click', () => {
-        estadoExpandido.lembretes = !estadoExpandido.lembretes;
-        atualizarVisibilidadeLista('lembretes');
+        abrirExpansao('lembretes');
     });
 
     btnExcluirTarefas?.addEventListener('click', () =>
@@ -4723,65 +4828,121 @@ document.addEventListener('DOMContentLoaded', function () {
         return Boolean(linha?.querySelector('.tarefa-checkbox')?.checked);
     }
 
-    function renderPainelHoje() {
-        const linhasTarefas = Array.from(document.querySelectorAll('#lista-tarefas tr'));
-        const linhasLembretes = Array.from(document.querySelectorAll('#lista-nao-esquecer tr'));
-
-        const pendentes = linhasTarefas.filter(l => !tarefaConcluida(l) && valorTextoDaLinha(l));
-        const atrasadas = pendentes.filter(l => {
-            const data = valorDataDaLinha(l);
-            return data && data < isoHoje;
+    let periodoSeuDia = 'hoje';
+    const abasSeuDia = Array.from(document.querySelectorAll('.agenda-dia-aba[data-periodo]'));
+    abasSeuDia.forEach(aba => aba.addEventListener('click', () => {
+        periodoSeuDia = aba.dataset.periodo;
+        abasSeuDia.forEach(botao => {
+            const ativo = botao === aba;
+            botao.classList.toggle('ativo', ativo);
+            botao.setAttribute('aria-pressed', String(ativo));
         });
-        const tarefasHoje = pendentes.filter(l => valorDataDaLinha(l) === isoHoje);
-        const lembretesHoje = linhasLembretes.filter(l => valorDataDaLinha(l) === isoHoje && valorTextoDaLinha(l));
+        renderPainelHoje();
+    }));
+
+    // Usa as linhas atuais da Agenda e, quando ainda não foram montadas,
+    // os dados carregados do JSON. Assim os filtros não dependem da visualização
+    // compacta/expandida das tabelas.
+    function obterCompromissos(tipo) {
+        const ehTarefa = tipo === 'tarefas';
+        const seletor = ehTarefa ? '#lista-tarefas tr' : '#lista-nao-esquecer tr';
+        const linhas = Array.from(document.querySelectorAll(seletor));
+        if (linhas.length) {
+            return linhas.map(linha => {
+                const dataISO = valorDataDaLinha(linha);
+                const partes = linha.querySelector('.agenda-date-fields');
+                const dia = partes?.querySelector('.agenda-date-day')?.value;
+                const mes = partes?.querySelector('.agenda-date-month')?.value;
+                const ano = partes?.querySelector('.agenda-date-year')?.value;
+                const dataVisivel = /^\d{4}-\d{2}-\d{2}$/.test(dataISO)
+                    ? dataISO
+                    : (/^\d{2}$/.test(dia || '') && /^\d{2}$/.test(mes || '') && /^\d{4}$/.test(ano || '')
+                        ? `${ano}-${mes}-${dia}` : '');
+                return {
+                    texto: valorTextoDaLinha(linha),
+                    data: dataVisivel,
+                    concluida: ehTarefa && tarefaConcluida(linha),
+                    tipo: ehTarefa ? 'Tarefa' : 'Lembrete',
+                    icone: ehTarefa ? 'fa-list-check' : 'fa-bell'
+                };
+            }).filter(item => item.texto);
+        }
+        const fonte = window._debugAgenda || window.AGENDA_DATA || {};
+        return (Array.isArray(fonte[tipo]) ? fonte[tipo] : []).map(item => ({
+            texto: String(item.texto || item.titulo || '').trim(),
+            data: String(item.data || item.date || '').slice(0, 10),
+            concluida: ehTarefa && Boolean(item.concluida),
+            tipo: ehTarefa ? 'Tarefa' : 'Lembrete',
+            icone: ehTarefa ? 'fa-list-check' : 'fa-bell'
+        })).filter(item => item.texto);
+    }
+
+    function renderPainelHoje() {
+        const tarefas = obterCompromissos('tarefas');
+        const lembretes = obterCompromissos('nao_esquecer');
+        const pendentes = tarefas.filter(item => !item.concluida);
+        const atrasadas = pendentes.filter(item => item.data && item.data < isoHoje);
+        const tarefasHoje = pendentes.filter(item => item.data === isoHoje);
+        const lembretesHoje = lembretes.filter(item => item.data === isoHoje);
 
         if (resumoPendentes) resumoPendentes.textContent = pendentes.length;
         if (resumoHoje) resumoHoje.textContent = tarefasHoje.length + lembretesHoje.length;
         if (resumoAtrasadas) resumoAtrasadas.textContent = atrasadas.length;
         if (resumoNotas) resumoNotas.textContent = document.querySelectorAll('#noteList .nota-item').length;
-
         if (!hojeLista) return;
-        hojeLista.innerHTML = '';
+        hojeLista.replaceChildren();
 
-        const itens = [
-            ...atrasadas.map(l => ({
-                tipo: 'atrasada',
-                texto: valorTextoDaLinha(l),
-                meta: 'Tarefa atrasada',
-                icone: 'fa-triangle-exclamation'
-            })),
-            ...tarefasHoje.map(l => ({
-                tipo: 'tarefa',
-                texto: valorTextoDaLinha(l),
-                meta: 'Tarefa de hoje',
-                icone: 'fa-list-check'
-            })),
-            ...lembretesHoje.map(l => ({
-                tipo: 'lembrete',
-                texto: valorTextoDaLinha(l),
-                meta: 'Lembrete de hoje',
-                icone: 'fa-bell'
-            }))
-        ].slice(0, 6);
+        const inicioHoje = new Date();
+        inicioHoje.setHours(0, 0, 0, 0);
+        const diasRestantes = 6 - inicioHoje.getDay(); // Semana: domingo (0) a sábado (6)
+        const formatarISO = data => [data.getFullYear(),
+            String(data.getMonth() + 1).padStart(2, '0'),
+            String(data.getDate()).padStart(2, '0')].join('-');
+        const deslocamentos = periodoSeuDia === 'hoje' ? [0]
+            : periodoSeuDia === 'amanha' ? [1]
+            : Array.from({ length: Math.max(0, diasRestantes - 1) }, (_, i) => i + 2);
 
-        if (!itens.length) {
-            hojeLista.innerHTML = '<div class="agenda-vazio">Nada para hoje. Aproveite para adiantar alguma coisa ✨</div>';
-            return;
-        }
-
-        itens.forEach(item => {
+        function adicionarItem(container, item) {
             const el = document.createElement('div');
             el.className = 'agenda-hoje-item';
-            el.innerHTML = `
-                <span class="agenda-hoje-icon"><i class="fa-solid ${item.icone}"></i></span>
-                <div>
-                    <strong></strong>
-                    <small>${item.meta}</small>
-                </div>
-            `;
+            el.innerHTML = `<span class="agenda-hoje-icon"><i class="fa-solid ${item.icone}"></i></span><div><strong></strong><small></small></div>`;
             el.querySelector('strong').textContent = item.texto;
-            hojeLista.appendChild(el);
-        });
+            el.querySelector('small').textContent = item.tipo;
+            container.appendChild(el);
+        }
+
+        if (!deslocamentos.length) {
+            const aviso = document.createElement('div');
+            aviso.className = 'agenda-semana-vazio';
+            aviso.textContent = 'Não há mais dias no restante desta semana (domingo a sábado).';
+            hojeLista.appendChild(aviso);
+        }
+        for (const deslocamento of deslocamentos) {
+            const dia = new Date(inicioHoje);
+            dia.setDate(inicioHoje.getDate() + deslocamento);
+            const chave = formatarISO(dia);
+            const itens = [
+                ...pendentes.filter(item => item.data === chave),
+                ...lembretes.filter(item => item.data === chave)
+            ];
+            const grupo = document.createElement('section');
+            grupo.className = 'agenda-semana-grupo';
+            const titulo = document.createElement('h3');
+            titulo.className = 'agenda-semana-titulo';
+            const nomeDia = deslocamento === 0 ? 'Hoje' : deslocamento === 1 ? 'Amanhã' :
+                dia.toLocaleDateString('pt-BR', { weekday: 'long' });
+            titulo.textContent = `${nomeDia} • ${dia.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`;
+            grupo.appendChild(titulo);
+            if (itens.length) {
+                itens.forEach(item => adicionarItem(grupo, item));
+            } else {
+                const vazio = document.createElement('div');
+                vazio.className = 'agenda-semana-vazio';
+                vazio.textContent = 'Nenhuma tarefa ou lembrete para este dia.';
+                grupo.appendChild(vazio);
+            }
+            hojeLista.appendChild(grupo);
+        }
     }
 
     function abrirEditorNota() {

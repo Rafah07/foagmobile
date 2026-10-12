@@ -548,9 +548,14 @@ if (file_exists($arquivoMaterias)) {
                 <div class="agenda-section-header">
                     <div>
                         <span class="agenda-eyebrow">Seu dia</span>
-                        <h2>Hoje</h2>
+                        <h2>Seus compromissos</h2>
                     </div>
                     <span class="agenda-hoje-data" id="agenda-hoje-data"></span>
+                </div>
+                <div class="agenda-dia-abas" role="group" aria-label="Escolher período dos compromissos">
+                    <button type="button" class="agenda-dia-aba ativo" data-periodo="hoje" aria-pressed="true">Hoje</button>
+                    <button type="button" class="agenda-dia-aba" data-periodo="amanha" aria-pressed="false">Amanhã</button>
+                    <button type="button" class="agenda-dia-aba" data-periodo="semana" aria-pressed="false">Resto da semana</button>
                 </div>
                 <div class="agenda-hoje-lista" id="agenda-hoje-lista">
                     <div class="agenda-vazio">Nada para hoje. Aproveite para adiantar alguma coisa ✨</div>
@@ -850,8 +855,22 @@ if (file_exists($arquivoMaterias)) {
                 </button>
                 </div>
 
+                <div class="foag-notas-filtros" aria-label="Filtros das anotações">
+                    <label for="filtro-materia-anotacoes">Matéria
+                        <select id="filtro-materia-anotacoes"><option value="todas">Todas as matérias</option></select>
+                    </label>
+                    <label for="ordenar-anotacoes">Ordenar por
+                        <select id="ordenar-anotacoes">
+                            <option value="recentes">Mais recentes</option>
+                            <option value="antigas">Mais antigas</option>
+                            <option value="alteracao">Última alteração</option>
+                            <option value="materia_az">Matéria (A–Z)</option>
+                        </select>
+                    </label>
+                </div>
                 <div id="saved-notes">
-                    <h2>Suas anotações</h2>
+                    <div class="foag-notas-cabecalho"><h2>Suas anotações</h2>
+                    <button type="button" class="agenda-expandir-toggle" id="expandir-anotacoes" hidden aria-expanded="false"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Expandir</button></div>
 
                     <div class="notas-container" id="noteList">
                         <!-- Notas inseridas pelo JavaScript -->
