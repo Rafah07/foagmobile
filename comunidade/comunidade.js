@@ -38,6 +38,52 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!Array.isArray(interacoes.curtidas)) interacoes.curtidas = [];
     if (!Array.isArray(interacoes.salvos)) interacoes.salvos = [];
 
+    const catalogoStickers = Array.isArray(window.FOAG_STICKERS) ? window.FOAG_STICKERS : [];
+    const meusStickers = new Set((window.FOAG_STICKERS_COMPRADOS || []).map(String));
+    const stickersPorId = new Map(catalogoStickers.map(s => [String(s.id), s]));
+    // O ID é persistido; a imagem sempre vem do catálogo, nunca da publicação.
+    function imagemSticker(id) {
+        const item = stickersPorId.get(String(id || ''));
+        if (!item) return '';
+        const caminho = String(item.imagem || '');
+        if (/^(javascript:|data:|\/\/)/i.test(caminho)) return '';
+        let src = caminho;
+        if (!/^(https:\/\/|\/|\.\.\/)/i.test(src)) src = '../loja/' + src.replace(/^\.\//, '');
+        return `<img class="foag-sticker-post" src="${escaparHtml(src)}" alt="${escaparHtml(item.nome || 'Sticker')}" loading="lazy">`;
+    }
+    function renderizarSeletorSticker() {
+        const lista = catalogoStickers.map(item => {
+            const comprado = meusStickers.has(String(item.id));
+            const imagem = imagemSticker(item.id);
+            return `<button type="button" class="foag-sticker-opcao ${comprado ? '' : 'bloqueado'}" data-sticker="${escaparHtml(String(item.id))}" ${comprado ? '' : 'disabled'} title="${escaparHtml(item.nome)}${comprado ? '' : ' — disponível na Loja'}">${imagem}${comprado ? '' : '<span>🔒</span>'}</button>`;
+        }).join('');
+        return `<div class="foag-sticker-controle"><button type="button" class="foag-sticker-abrir">☺ Stickers</button><span class="foag-sticker-escolhido"></span><button type="button" class="foag-sticker-limpar" hidden>Remover</button><div class="foag-sticker-painel" hidden><div class="foag-sticker-abas"><button type="button" class="ativo" data-filtro="meus">Meus Stickers</button><button type="button" data-filtro="todos">Todos</button></div><div class="foag-sticker-grade">${lista || '<p>Nenhum sticker no catálogo.</p>'}</div><a href="../loja/loja.php">Ir para a Loja</a></div></div>`;
+    }
+    function configurarSeletoresStickers(raiz = document) {
+        raiz.querySelectorAll('.foag-sticker-slot').forEach(slot => {
+            if (slot.dataset.pronto) return;
+            slot.dataset.pronto = '1';
+            slot.innerHTML = renderizarSeletorSticker();
+            const controle = slot.querySelector('.foag-sticker-controle');
+            const painel = controle.querySelector('.foag-sticker-painel');
+            controle.querySelector('.foag-sticker-abrir').onclick = () => { painel.hidden = !painel.hidden; };
+            controle.querySelector('.foag-sticker-limpar').onclick = () => { slot.dataset.stickerId = ''; controle.querySelector('.foag-sticker-escolhido').innerHTML = ''; controle.querySelector('.foag-sticker-limpar').hidden = true; };
+            controle.querySelectorAll('[data-sticker]').forEach(btn => btn.onclick = () => {
+                if (!meusStickers.has(String(btn.dataset.sticker))) return;
+                slot.dataset.stickerId = btn.dataset.sticker;
+                controle.querySelector('.foag-sticker-escolhido').innerHTML = imagemSticker(btn.dataset.sticker);
+                controle.querySelector('.foag-sticker-limpar').hidden = false;
+                painel.hidden = true;
+            });
+            controle.querySelectorAll('[data-filtro]').forEach(btn => btn.onclick = () => {
+                controle.querySelectorAll('[data-filtro]').forEach(x => x.classList.toggle('ativo', x === btn));
+                controle.querySelectorAll('[data-sticker]').forEach(x => { x.hidden = btn.dataset.filtro === 'meus' && !meusStickers.has(String(x.dataset.sticker)); });
+            });
+            controle.querySelector('[data-filtro="meus"]').click();
+        });
+    }
+    configurarSeletoresStickers();
+
     // =================================================
     // AUXILIARES
     // =================================================
@@ -599,6 +645,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     <div class="resposta-texto">
                         ${escaparHtml(texto)}
+                        ${imagemSticker(resposta.sticker_id)}
                     </div>
 
                 </div>
@@ -630,6 +677,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         rows="3"
                     ></textarea>
 
+                    <div class="foag-sticker-slot"></div>
                     <div class="resposta-form-actions">
 
                         <div
@@ -777,6 +825,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                         <div class="pergunta-texto">
                             ${escaparHtml(texto)}
+                            ${imagemSticker(pergunta.sticker_id)}
                         </div>
 
                         <div class="pergunta-rodape">
@@ -843,6 +892,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         adicionarEventosMinhasPerguntas();
         adicionarEventosRespostas();
+        configurarSeletoresStickers();
     }
 
     // =================================================
@@ -957,6 +1007,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                         <div class="pergunta-texto">
                             ${escaparHtml(texto)}
+                            ${imagemSticker(pergunta.sticker_id)}
                         </div>
 
                         <div class="pergunta-rodape">
@@ -1058,6 +1109,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         adicionarEventosExplorar();
         adicionarEventosRespostas();
+        configurarSeletoresStickers();
     }
 
     // =================================================
@@ -1185,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     textarea?.value.trim() ||
                     '';
 
-                if (!texto) {
+                if (!texto && !form?.querySelector('.foag-sticker-slot')?.dataset.stickerId) {
                     alert(
                         'Escreva sua resposta antes de enviar.'
                     );
@@ -1213,7 +1265,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             {
                                 acao: 'responder',
                                 pergunta_id: id,
-                                texto: texto
+                                texto: texto,
+                                sticker_id: form?.querySelector('.foag-sticker-slot')?.dataset.stickerId || ''
                             }
                         );
 
@@ -1661,7 +1714,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 perguntaTexto?.value.trim() ||
                 '';
 
-            if (!texto) {
+            if (!texto && !document.getElementById('sticker-seletor-publicacao')?.dataset.stickerId) {
 
                 alert(
                     'Escreva sua pergunta antes de publicar.'
@@ -1672,7 +1725,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            if (texto.length < 5) {
+            if (texto.length > 0 && texto.length < 5) {
 
                 alert(
                     'Sua pergunta é muito curta. Escreva mais detalhes.'
@@ -1710,7 +1763,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                 texto,
 
                             materia:
-                                materia
+                                materia,
+                            sticker_id: document.getElementById('sticker-seletor-publicacao')?.dataset.stickerId || ''
                         }
                     );
 
@@ -1746,6 +1800,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         ...novaPergunta
                     });
                 }
+
+                document.querySelector('#sticker-seletor-publicacao .foag-sticker-limpar')?.click();
 
                 if (perguntaTexto) {
 

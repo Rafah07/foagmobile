@@ -100,6 +100,9 @@ function normalizarAjusteMolduraComunidade($ajuste)
 $arquivoProdutosLoja = __DIR__ . '/../json/loja/produtos.json';
 $dadosProdutosLoja = lerJsonComunidade($arquivoProdutosLoja);
 
+require_once __DIR__ . '/stickers_helper.php';
+$catalogoStickers = foagCatalogoStickers();
+$stickersComprados = foagStickersUsuario((string)$codigoUsuario);
 $moldurasLojaPorId = [];
 
 $itensCatalogoLoja =
@@ -524,7 +527,7 @@ if ($filtroBusca !== '') {
 
     <title>Comunidade - FOAG</title>
 
-    <link rel="stylesheet" href="comunidade.css?v=4">
+    <link rel="stylesheet" href="comunidade.css?v=5">
     <link rel="stylesheet" href="../m.escuro/dark_basee.css">
     <link rel="stylesheet" href="dark_comu.css">
     <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-comunidade-padrao-completo">
@@ -547,6 +550,8 @@ if ($filtroBusca !== '') {
     <script src="../acessibilidade/acessibilidade.js?v=13" defer></script>
 
     <script>
+        window.FOAG_STICKERS = <?= json_encode(array_values($catalogoStickers), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+        window.FOAG_STICKERS_COMPRADOS = <?= json_encode($stickersComprados, JSON_HEX_TAG | JSON_HEX_AMP); ?>;
         window.CHAT_DATA = <?= json_encode(
             $chatDataExibicao,
             JSON_UNESCAPED_UNICODE |
@@ -762,6 +767,7 @@ if ($filtroBusca !== '') {
                         rows="3"
                     ></textarea>
 
+                    <div id="sticker-seletor-publicacao" class="foag-sticker-slot"></div>
                     <div class="form-actions">
                         <div class="left">
                             <select id="pergunta-materia">
@@ -950,7 +956,7 @@ if ($filtroBusca !== '') {
 </div>
 
 
-<script src="comunidade.js?v=4"></script>
+<script src="comunidade.js?v=5"></script>
 
 <script src="../configuracoes/aparencia.js?v=5"></script>
 <script src="../configuracoes/acessibilidade.js?v=25" defer></script>

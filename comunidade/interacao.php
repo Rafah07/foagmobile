@@ -70,6 +70,7 @@ if ($perguntaId === '') {
     ], 400);
 }
 
+require_once __DIR__ . '/stickers_helper.php';
 $baseJsonDir = __DIR__ . '/../json/usuarios';
 
 if (!is_dir($baseJsonDir)) {
@@ -225,7 +226,7 @@ foreach ($pastas as $pasta) {
     if ($acao === 'responder') {
         $texto = trim((string) ($dados['texto'] ?? ''));
 
-        if ($texto === '') {
+        if ($texto === '' && trim((string)($dados['sticker_id'] ?? '')) === '') {
             flock($fp, LOCK_UN);
             fclose($fp);
 
@@ -247,7 +248,9 @@ foreach ($pastas as $pasta) {
             ], 400);
         }
 
-        $novaResposta = [
+        try { $sticker = foagValidarSticker($dados['sticker_id'] ?? '', $codigoUsuario); }
+        catch (InvalidArgumentException $e) { flock($fp, LOCK_UN); fclose($fp); responderJson(['ok'=>false, 'mensagem'=>$e->getMessage()], 403); }
+        $novaResposta = ['sticker_id' => $sticker,
             'id' => gerarIdSeguro(),
             'usuario_id' => $codigoUsuario,
             'autor' => (string) $nomeUsuario,

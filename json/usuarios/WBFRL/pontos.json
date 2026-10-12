@@ -1,5 +1,5 @@
 {
-    "estrelas": 7035,
+    "estrelas": 6937,
     "historico": [
         {
             "id": "estrela_d63d0474bd6e",
@@ -549,6 +549,42 @@
             "data": "2026-10-12 01:41:17",
             "timestamp": 1791783677,
             "chave": "flashcards_baralho_15_BAR_BB484F42"
+        },
+        {
+            "id": "gasto_cc531de20b26",
+            "tipo": "compra_loja",
+            "descricao": "Compra na loja: Explodindo",
+            "estrelas": -15,
+            "data": "2026-10-12 01:58:17",
+            "timestamp": 1791784697,
+            "chave": "compra_loja_emoji_explode"
+        },
+        {
+            "id": "gasto_f8ca6c26cdbd",
+            "tipo": "compra_loja",
+            "descricao": "Compra na loja: Risonho",
+            "estrelas": -30,
+            "data": "2026-10-12 01:58:21",
+            "timestamp": 1791784701,
+            "chave": "compra_loja_emoji_risada"
+        },
+        {
+            "id": "gasto_cad5d9e2d50b",
+            "tipo": "compra_loja",
+            "descricao": "Compra na loja: Tome uma flor",
+            "estrelas": -28,
+            "data": "2026-10-12 01:58:23",
+            "timestamp": 1791784703,
+            "chave": "compra_loja_emoji_flor"
+        },
+        {
+            "id": "gasto_e2b8b123b6b5",
+            "tipo": "compra_loja",
+            "descricao": "Compra na loja: Eu sei a resposta",
+            "estrelas": -25,
+            "data": "2026-10-12 01:58:27",
+            "timestamp": 1791784707,
+            "chave": "compra_loja_emoji_nerd"
         }
     ],
     "controle": {

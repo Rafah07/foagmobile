@@ -13,7 +13,11 @@
         "cursor_serafim",
         "cursor_natureza",
         "cursor_neon",
-        "cursor_fogo"
+        "cursor_fogo",
+        "emoji_explode",
+        "emoji_risada",
+        "emoji_flor",
+        "emoji_nerd"
     ],
     "itens_ativos": {
         "tema": "tema_verde",
