@@ -267,3 +267,65 @@ body.dark-mode .content-expand-toolbar {
 body.dark-mode .content-expand-modal-card ::-webkit-scrollbar-thumb {
     background: #44586b;
 }
+
+
+/* QUIZ — DIAGNÓSTICO / MODO ESCURO */
+body.dark-mode .performance-analysis-loading,
+body.dark-mode .performance-analysis-grid article {
+    background: #1d2b3a;
+    border-color: #31465a;
+}
+
+body.dark-mode .performance-analysis-summary,
+body.dark-mode .performance-analysis-grid article > span {
+    color: #d5dee8;
+}
+
+body.dark-mode .performance-analysis-grid article p,
+body.dark-mode .performance-analysis-heading p,
+body.dark-mode .performance-analysis-loading {
+    color: #9eacbb;
+}
+
+body.dark-mode .performance-analysis-icon {
+    background: rgba(56,165,255,.12);
+    color: #78c4ff;
+}
+
+
+body.dark-mode .feedback-source {
+    color: #78c4ff;
+}
+
+
+/* QUIZ — ONDE ESTUDAR MAIS / MODO ESCURO */
+body.dark-mode .study-site-card {
+    background: #1d2b3a;
+    border-color: #31465a;
+}
+
+body.dark-mode .study-site-card:hover {
+    background: #203447;
+    border-color: #3d617e;
+}
+
+body.dark-mode .study-site-card strong {
+    color: #edf4fb;
+}
+
+body.dark-mode .study-site-card p,
+body.dark-mode .study-sites-heading p,
+body.dark-mode .study-sites-note,
+body.dark-mode .study-site-card small {
+    color: #9eacbb;
+}
+
+body.dark-mode .study-sites-icon,
+body.dark-mode .study-site-card-icon {
+    color: #78c4ff;
+    background: rgba(56,165,255,.12);
+}
+
+body.dark-mode .study-site-card-open {
+    color: #78c4ff;
+}

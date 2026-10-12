@@ -30,7 +30,8 @@
         locked: false,
         selectedNoteKeys: new Set(),
         selectedFlashcardKeys: new Set(),
-        expandedContentType: null
+        expandedContentType: null,
+        recommendedSites: []
     };
 
     const COLLAPSED_CONTENT_LIMIT = 3;
@@ -649,57 +650,101 @@
     }
 
     async function tryGenerateWithAI(config) {
-        try {
-            const payload = {
-                materia_selecionada:
-                    config.filterSubject === '__geral__'
-                        ? 'geral'
-                        : config.filterSubject,
-                quantidade: config.count,
-                dificuldade: config.difficulty,
-                tipo: config.type,
-                baralhos_selecionados: config.selectedDecks.map((deck) => ({
-                    id: deck.id,
-                    nome: deck.nome,
-                    materia: deck.materia,
-                    quantidade_cartoes: deck.quantidade
+        const payload = {
+            materia_selecionada:
+                config.filterSubject === '__geral__'
+                    ? 'geral'
+                    : config.filterSubject,
+            quantidade: config.count,
+            dificuldade: config.difficulty,
+            tipo: config.type,
+            baralhos_selecionados: config.selectedDecks.map((deck) => ({
+                id: deck.id,
+                nome: deck.nome,
+                materia: deck.materia,
+                quantidade_cartoes: deck.quantidade
+            })),
+            conteudos: [
+                ...config.selectedNotes.map((note) => ({
+                    tipo: 'anotacao',
+                    id: note.id,
+                    titulo: note.title,
+                    texto: note.text,
+                    data: note.date,
+                    materia_id: note.materiaId || null,
+                    materia: note.materia || 'Geral'
                 })),
-                conteudos: [
-                    ...config.selectedNotes.map((note) => ({
-                        tipo: 'anotacao',
-                        id: note.id,
-                        titulo: note.title,
-                        texto: note.text,
-                        data: note.date,
-                        materia_id: note.materiaId || null,
-                        materia: note.materia || 'Geral'
-                    })),
-                    ...config.selectedFlashcards.map((card) => ({
-                        tipo: 'flashcard',
-                        id: card.id,
-                        baralho_id: card.deckId,
-                        baralho: card.deckName,
-                        materia: card.materia,
-                        pergunta: card.pergunta,
-                        resposta: card.resposta
-                    }))
-                ]
-            };
+                ...config.selectedFlashcards.map((card) => ({
+                    tipo: 'flashcard',
+                    id: card.id,
+                    baralho_id: card.deckId,
+                    baralho: card.deckName,
+                    materia: card.materia,
+                    pergunta: card.pergunta,
+                    resposta: card.resposta
+                }))
+            ]
+        };
 
-            const response = await fetch(window.QUIZ_CONFIG.aiEndpoint, {
+        let response;
+
+        try {
+            response = await fetch(window.QUIZ_CONFIG.aiEndpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-
-            if (!response.ok) return null;
-
-            const data = await response.json();
-            if (!data?.sucesso || !Array.isArray(data?.questoes) || !data.questoes.length) return null;
-            return data.questoes;
         } catch {
-            return null;
+            throw new Error(
+                'Não foi possível conectar ao gerador do Quiz. Verifique sua conexão e tente novamente.'
+            );
         }
+
+        const data = await response
+            .json()
+            .catch(() => null);
+
+        if (
+            !response.ok ||
+            !data?.sucesso
+        ) {
+            throw new Error(
+                data?.mensagem ||
+                'A IA não conseguiu gerar o quiz agora.'
+            );
+        }
+
+        if (
+            !Array.isArray(data?.questoes) ||
+            !data.questoes.length
+        ) {
+            throw new Error(
+                'A IA não retornou questões válidas. Tente novamente.'
+            );
+        }
+
+        state.recommendedSites =
+            Array.isArray(
+                data?.sites_recomendados
+            )
+                ? data.sites_recomendados
+                    .filter(
+                        (site) =>
+                            site &&
+                            /^https?:\/\//i.test(
+                                String(
+                                    site.url ||
+                                    ''
+                                )
+                            )
+                    )
+                    .slice(
+                        0,
+                        4
+                    )
+                : [];
+
+        return data.questoes;
     }
 
     function createMultipleQuestion(card, pool, difficulty) {
@@ -765,40 +810,14 @@
     }
 
     async function generateQuestions(config) {
-        // Quando a API estiver ativa, ela recebe exatamente os itens marcados e pode usar
-        // anotações + flashcards, inclusive misturados.
+        // A API recebe somente as anotações e os baralhos marcados pelo aluno.
+        // O Quiz não usa automaticamente o restante da matéria.
         const aiQuestions = await tryGenerateWithAI(config);
-        if (aiQuestions?.length) return aiQuestions.slice(0, config.count);
 
-        // Sem API, não fingimos ter lido uma anotação: se alguma anotação foi escolhida,
-        // interrompemos e avisamos claramente.
-        if (config.selectedNotes.length) {
-            throw new Error(
-                'As anotações selecionadas já estão prontas para entrar no quiz, mas precisam da API de IA. Por enquanto, gere o quiz somente com os baralhos selecionados ou conecte a API.'
-            );
-        }
-
-        const pool = config.selectedFlashcards;
-        if (!pool.length) {
-            throw new Error('Selecione pelo menos um baralho com flashcards para gerar o quiz sem a API.');
-        }
-
-        const shuffled = shuffle(pool);
-        const questions = [];
-
-        for (let i = 0; i < config.count; i++) {
-            const card = shuffled[i % shuffled.length];
-            let targetType = config.type;
-            if (targetType === 'mixed') targetType = i % 2 === 0 ? 'multiple' : 'truefalse';
-
-            questions.push(
-                targetType === 'truefalse'
-                    ? createTrueFalseQuestion(card, pool, config.difficulty, i % 2 === 1)
-                    : createMultipleQuestion(card, pool, config.difficulty)
-            );
-        }
-
-        return questions;
+        return aiQuestions.slice(
+            0,
+            config.count
+        );
     }
 
     function normalizeQuestion(raw, index) {
@@ -826,7 +845,10 @@
             explanation: String(raw?.explanation ?? raw?.explicacao ?? `Resposta correta: ${options[correctIndex] ?? ''}`),
             topic: String(raw?.topic ?? raw?.topico ?? 'Conteúdo selecionado'),
             difficulty: raw?.difficulty ?? state.config?.difficulty ?? 'medium',
-            source: raw?.source ?? 'ai'
+            source: raw?.source ?? 'ai',
+            sourceType: String(raw?.sourceType ?? raw?.origem ?? 'material'),
+            sourceTitle: String(raw?.sourceTitle ?? raw?.fonte_titulo ?? ''),
+            sourceUrl: String(raw?.sourceUrl ?? raw?.fonte_url ?? '')
         };
     }
 
@@ -837,13 +859,21 @@
         const button = el('generate-quiz');
         const original = button.innerHTML;
         button.disabled = true;
-        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparando quiz...';
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Pesquisando e preparando quiz...';
 
         try {
             const generated = await generateQuestions(config);
 
             state.config = config;
-            state.questions = generated.map(normalizeQuestion).filter((q) => q.options.length >= 2);
+            state.questions = generated
+                .map(normalizeQuestion)
+                .filter((q) => {
+                    if (q.type === 'truefalse') {
+                        return q.options.length === 2;
+                    }
+
+                    return q.options.length === 4;
+                });
             state.current = 0;
             state.answers = [];
             state.selectedAnswer = null;
@@ -910,6 +940,19 @@
 
         el('answer-feedback').hidden = true;
         el('answer-feedback').className = 'answer-feedback';
+
+        const sourceLink =
+            el('feedback-source');
+
+        if (sourceLink) {
+            sourceLink.hidden =
+                true;
+
+            sourceLink.removeAttribute(
+                'href'
+            );
+        }
+
         el('next-question').disabled = true;
         el('next-question').innerHTML = currentNumber === total
             ? 'Ver resultado <i class="fa-solid fa-flag-checkered"></i>'
@@ -946,6 +989,41 @@
             : '<i class="fa-solid fa-xmark"></i>';
         el('feedback-title').textContent = correct ? 'Resposta correta!' : 'Quase! Essa não é a resposta correta.';
         el('feedback-text').textContent = question.explanation;
+
+        const sourceLink =
+            el('feedback-source');
+
+        const sourceText =
+            el('feedback-source-text');
+
+        if (
+            sourceLink &&
+            question.sourceUrl &&
+            /^https?:\/\//i.test(
+                question.sourceUrl
+            )
+        ) {
+            sourceLink.href =
+                question.sourceUrl;
+
+            sourceLink.hidden =
+                false;
+
+            if (sourceText) {
+                sourceText.textContent =
+                    question.sourceTitle
+                        ? `Fonte complementar: ${question.sourceTitle}`
+                        : 'Ver fonte complementar';
+            }
+        } else if (sourceLink) {
+            sourceLink.hidden =
+                true;
+
+            sourceLink.removeAttribute(
+                'href'
+            );
+        }
+
         el('next-question').disabled = false;
     }
 
@@ -958,6 +1036,365 @@
 
     function getWrongAnswers() {
         return state.answers.filter((answer) => answer && !answer.correct);
+    }
+
+    function buildLocalPerformanceAnalysis() {
+        const wrongAnswers = getWrongAnswers();
+        const total = state.questions.length;
+        const correct = state.answers.filter((answer) => answer?.correct).length;
+        const percent = total ? Math.round((correct / total) * 100) : 0;
+
+        const topicCounts = new Map();
+
+        wrongAnswers.forEach((answer) => {
+            const topic = String(
+                answer?.question?.topic ||
+                'Conteúdo selecionado'
+            ).trim();
+
+            topicCounts.set(
+                topic,
+                (topicCounts.get(topic) || 0) + 1
+            );
+        });
+
+        const rankedTopics = [...topicCounts.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([topic]) => topic);
+
+        if (!wrongAnswers.length) {
+            return {
+                resumo:
+                    'Você acertou todas as questões. Isso indica um bom domínio do recorte estudado neste quiz.',
+                erros:
+                    'Não apareceu um padrão de erro nesta tentativa. Ainda assim, vale revisar as explicações das questões mais difíceis para consolidar o conteúdo.',
+                melhorar:
+                    'Faça uma nova rodada com dificuldade maior ou usando outros conteúdos da mesma matéria para confirmar que o domínio se mantém.',
+                foco:
+                    'Consolidação e questões mais difíceis do conteúdo estudado.'
+            };
+        }
+
+        const focus = rankedTopics
+            .slice(0, 3)
+            .join(', ');
+
+        let resumo =
+            `Você acertou ${correct} de ${total} questões (${percent}%). `;
+
+        if (percent >= 70) {
+            resumo +=
+                'Seu desempenho é bom, mas alguns pontos específicos ainda estão causando erro.';
+        } else if (percent >= 50) {
+            resumo +=
+                'Você já tem uma base, mas ainda há conceitos que precisam ser reforçados antes de avançar.';
+        } else {
+            resumo +=
+                'Os erros estão concentrados o suficiente para indicar que vale revisar a base antes de aumentar a dificuldade.';
+        }
+
+        return {
+            resumo,
+            erros:
+                rankedTopics.length
+                    ? `Os erros apareceram principalmente em ${focus}.`
+                    : 'Os erros não ficaram concentrados em um único tópico.',
+            melhorar:
+                'Releia as explicações das questões erradas, tente explicar a resposta correta com suas próprias palavras e depois refaça somente os erros.',
+            foco:
+                focus ||
+                'Nos conceitos ligados às questões que você errou.'
+        };
+    }
+
+    function renderPerformanceAnalysis(analysis) {
+        el('performance-analysis-summary').textContent =
+            analysis?.resumo ||
+            'Confira os principais pontos da sua revisão.';
+
+        el('performance-analysis-errors').textContent =
+            analysis?.erros ||
+            'Não foi possível identificar um padrão específico de erro.';
+
+        el('performance-analysis-improve').textContent =
+            analysis?.melhorar ||
+            'Revise as explicações e refaça as questões erradas.';
+
+        el('performance-analysis-focus').textContent =
+            analysis?.foco ||
+            'Nos tópicos das questões que você errou.';
+    }
+
+    async function requestPerformanceAnalysis() {
+        const fallback =
+            buildLocalPerformanceAnalysis();
+
+        renderPerformanceAnalysis(
+            fallback
+        );
+
+        const wrongAnswers =
+            getWrongAnswers();
+
+        if (!wrongAnswers.length) {
+            const loadingNode =
+                el('performance-analysis-loading');
+
+            loadingNode.hidden =
+                true;
+
+            loadingNode.style.display =
+                'none';
+
+            el('performance-analysis-content').hidden =
+                false;
+
+            return;
+        }
+
+        const loading =
+            el('performance-analysis-loading');
+
+        const content =
+            el('performance-analysis-content');
+
+        loading.style.removeProperty(
+            'display'
+        );
+
+        loading.hidden =
+            false;
+
+        content.classList.add(
+            'is-loading'
+        );
+
+        const total =
+            state.questions.length;
+
+        const correct =
+            state.answers.filter(
+                (answer) =>
+                    answer?.correct
+            ).length;
+
+        const payload = {
+            total,
+            acertos: correct,
+            erros: wrongAnswers.map((answer) => ({
+                topico:
+                    answer.question?.topic ||
+                    'Conteúdo selecionado',
+                pergunta:
+                    answer.question?.question ||
+                    '',
+                resposta_marcada:
+                    answer.question?.options?.[
+                        answer.selectedIndex
+                    ] || '',
+                resposta_correta:
+                    answer.question?.options?.[
+                        answer.correctIndex
+                    ] || '',
+                explicacao:
+                    answer.question?.explanation ||
+                    ''
+            })),
+            acertos_por_topico:
+                state.answers
+                    .filter(
+                        (answer) =>
+                            answer?.correct
+                    )
+                    .map(
+                        (answer) =>
+                            answer.question?.topic ||
+                            'Conteúdo selecionado'
+                    )
+        };
+
+        try {
+            const response =
+                await fetch(
+                    window.QUIZ_CONFIG
+                        .analysisEndpoint,
+                    {
+                        method:
+                            'POST',
+                        headers: {
+                            'Content-Type':
+                                'application/json'
+                        },
+                        body:
+                            JSON.stringify(
+                                payload
+                            )
+                    }
+                );
+
+            const data =
+                await response
+                    .json()
+                    .catch(
+                        () => null
+                    );
+
+            if (
+                !response.ok ||
+                !data?.sucesso ||
+                !data?.analise
+            ) {
+                throw new Error(
+                    data?.mensagem ||
+                    'Não foi possível gerar a análise.'
+                );
+            }
+
+            renderPerformanceAnalysis(
+                data.analise
+            );
+
+        } catch {
+            // Mantém o diagnóstico local caso a análise por IA falhe.
+            renderPerformanceAnalysis(
+                fallback
+            );
+
+        } finally {
+            loading.hidden =
+                true;
+
+            loading.style.display =
+                'none';
+
+            content.classList.remove(
+                'is-loading'
+            );
+
+            content.hidden =
+                false;
+        }
+    }
+
+    function renderStudySites() {
+        const section =
+            el('study-sites-section');
+
+        const list =
+            el('study-sites-list');
+
+        if (
+            !section ||
+            !list
+        ) {
+            return;
+        }
+
+        const sites =
+            Array.isArray(
+                state.recommendedSites
+            )
+                ? state.recommendedSites
+                : [];
+
+        list.innerHTML =
+            '';
+
+        if (
+            !sites.length
+        ) {
+            section.hidden =
+                true;
+
+            return;
+        }
+
+        sites.forEach(
+            (site) => {
+                const url =
+                    String(
+                        site?.url ||
+                        ''
+                    );
+
+                if (
+                    !/^https?:\/\//i.test(
+                        url
+                    )
+                ) {
+                    return;
+                }
+
+                const card =
+                    document.createElement(
+                        'a'
+                    );
+
+                card.className =
+                    'study-site-card';
+
+                card.href =
+                    url;
+
+                card.target =
+                    '_blank';
+
+                card.rel =
+                    'noopener noreferrer';
+
+                const title =
+                    String(
+                        site?.titulo ||
+                        site?.dominio ||
+                        'Fonte de estudo'
+                    );
+
+                const domain =
+                    String(
+                        site?.dominio ||
+                        ''
+                    );
+
+                const reason =
+                    String(
+                        site?.motivo ||
+                        'Fonte útil para aprofundar o conteúdo estudado.'
+                    );
+
+                card.innerHTML = `
+                    <span class="study-site-card-icon">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </span>
+
+                    <span class="study-site-card-copy">
+                        <strong>
+                            ${escapeHtml(title)}
+                        </strong>
+
+                        ${
+                            domain
+                                ? `<small>${escapeHtml(domain)}</small>`
+                                : ''
+                        }
+
+                        <p>
+                            ${escapeHtml(reason)}
+                        </p>
+                    </span>
+
+                    <span class="study-site-card-open">
+                        Abrir site
+                    </span>
+                `;
+
+                list.appendChild(
+                    card
+                );
+            }
+        );
+
+        section.hidden =
+            list.children.length === 0;
     }
 
     function finishQuiz() {
@@ -1005,7 +1442,14 @@
 
         el('retry-wrong').disabled = wrongAnswers.length === 0;
         el('create-review-flashcards').disabled = wrongAnswers.length === 0;
+
+        el('performance-analysis-loading').hidden = false;
+        el('performance-analysis-content').hidden = false;
+
+        renderStudySites();
+
         showScreen('result');
+        requestPerformanceAnalysis();
     }
 
     function retryWrong() {
@@ -1033,7 +1477,15 @@
             tempId: `review_${index}_${Date.now()}`,
             pergunta: answer.question.question,
             resposta: answer.question.correctText || answer.question.options[answer.question.correctIndex] || '',
-            explicacao: answer.question.explanation || '',
+            explicacao:
+                [
+                    answer.question.explanation || '',
+                    answer.question.sourceUrl
+                        ? `Fonte complementar: ${answer.question.sourceUrl}`
+                        : ''
+                ]
+                    .filter(Boolean)
+                    .join('\n\n'),
             topico: answer.question.topic || 'Revisão do quiz'
         }));
     }
@@ -1149,6 +1601,50 @@
         state.selectedAnswer = null;
         state.locked = false;
         state.expandedContentType = null;
+        state.recommendedSites = [];
+
+        const studySitesSection =
+            el('study-sites-section');
+
+        const studySitesList =
+            el('study-sites-list');
+
+        if (studySitesSection) {
+            studySitesSection.hidden =
+                true;
+        }
+
+        if (studySitesList) {
+            studySitesList.innerHTML =
+                '';
+        }
+
+        const analysisLoading =
+            el('performance-analysis-loading');
+
+        const analysisContent =
+            el('performance-analysis-content');
+
+        if (analysisLoading) {
+            analysisLoading.hidden = true;
+        }
+
+        if (analysisContent) {
+            analysisContent.hidden = false;
+            analysisContent.classList.remove('is-loading');
+        }
+
+        if (el('performance-analysis-summary')) {
+            el('performance-analysis-summary').textContent =
+                'Termine o quiz para receber uma análise personalizada.';
+            el('performance-analysis-errors').textContent =
+                'Seus principais erros aparecerão aqui.';
+            el('performance-analysis-improve').textContent =
+                'O FOAG vai sugerir uma estratégia prática.';
+            el('performance-analysis-focus').textContent =
+                'Os conteúdos prioritários aparecerão aqui.';
+        }
+
         document.body.classList.remove('quiz-modal-open');
         el('content-expand-modal')?.classList.remove('open');
         el('content-expand-modal')?.setAttribute('aria-hidden', 'true');

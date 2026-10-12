@@ -93,7 +93,8 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
 
         window.QUIZ_CONFIG = {
             saveReviewUrl: 'salvar_flashcards_revisao.php',
-            aiEndpoint: 'gerar_quiz.php'
+            aiEndpoint: 'gerar_quiz.php',
+            analysisEndpoint: 'analisar_resultado.php'
         };
     </script>
 <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-3">
@@ -370,6 +371,20 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
                         <div>
                             <strong id="feedback-title"></strong>
                             <p id="feedback-text"></p>
+
+                            <a
+                                id="feedback-source"
+                                class="feedback-source"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                hidden
+                            >
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span id="feedback-source-text">
+                                    Ver fonte complementar
+                                </span>
+                            </a>
                         </div>
                     </div>
 
@@ -451,6 +466,108 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
                         <div id="wrong-topics" class="wrong-topics"></div>
                     </aside>
                 </div>
+
+                <section
+                    id="performance-analysis"
+                    class="panel performance-analysis"
+                >
+                    <div class="performance-analysis-heading">
+                        <span class="performance-analysis-icon">
+                            <i class="fa-solid fa-brain"></i>
+                        </span>
+
+                        <div>
+                            <span class="eyebrow">Diagnóstico da sua revisão</span>
+                            <h2>O que seus erros estão mostrando?</h2>
+                            <p>
+                                O FOAG analisa seu desempenho para indicar onde focar na próxima revisão.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        id="performance-analysis-loading"
+                        class="performance-analysis-loading"
+                        hidden
+                    >
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Analisando seu desempenho...
+                    </div>
+
+                    <div
+                        id="performance-analysis-content"
+                        class="performance-analysis-content"
+                    >
+                        <p
+                            id="performance-analysis-summary"
+                            class="performance-analysis-summary"
+                        >
+                            Termine o quiz para receber uma análise personalizada.
+                        </p>
+
+                        <div class="performance-analysis-grid">
+                            <article>
+                                <span>
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    O que está pegando
+                                </span>
+                                <p id="performance-analysis-errors">
+                                    Seus principais erros aparecerão aqui.
+                                </p>
+                            </article>
+
+                            <article>
+                                <span>
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    Como melhorar
+                                </span>
+                                <p id="performance-analysis-improve">
+                                    O FOAG vai sugerir uma estratégia prática.
+                                </p>
+                            </article>
+
+                            <article>
+                                <span>
+                                    <i class="fa-solid fa-crosshairs"></i>
+                                    Foque agora
+                                </span>
+                                <p id="performance-analysis-focus">
+                                    Os conteúdos prioritários aparecerão aqui.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    id="study-sites-section"
+                    class="panel study-sites-section"
+                    hidden
+                >
+                    <div class="study-sites-heading">
+                        <span class="study-sites-icon">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </span>
+
+                        <div>
+                            <span class="eyebrow">Continue estudando</span>
+                            <h2>Onde estudar mais</h2>
+                            <p>
+                                Fontes pesquisadas pela IA para aprofundar o tema deste Quiz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        id="study-sites-list"
+                        class="study-sites-list"
+                    ></div>
+
+                    <p class="study-sites-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Estes links são fontes externas consultadas durante a pesquisa do Quiz.
+                    </p>
+                </section>
 
                 <section id="review-cta" class="review-cta">
                     <div class="review-cta-icon">

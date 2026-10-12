@@ -2053,6 +2053,170 @@
                 "revisoes": 0
             },
             "criado_em": "2026-10-11 23:44:19"
+        },
+        {
+            "id": "BAR_377C3285",
+            "nome": "Revisão do Quiz - 12\/10\/2026 (2)",
+            "materia": "Quimica",
+            "descricao": "Flashcards criados automaticamente a partir das questões erradas no Quiz.",
+            "cor": "#27dd5e",
+            "icone": "fa-flask",
+            "cartoes": [
+                {
+                    "id": "CARD_F13D12FE",
+                    "pergunta": "Uma amostra tem átomos com 6 prótons, mas números diferentes de nêutrons. Qual conclusão é sustentada pelo material?",
+                    "resposta": "São isótopos do mesmo elemento, pois têm o mesmo número de prótons e diferentes números de nêutrons.",
+                    "acertos": 1,
+                    "erros": 0,
+                    "revisoes": [
+                        {
+                            "ts": 1791780508493,
+                            "resultado": "acerto"
+                        }
+                    ],
+                    "criado_em": "2026-10-12 06:48:07",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_A869CCDB",
+                    "pergunta": "Qual comparação entre as ligações descritas no material está correta?",
+                    "resposta": "Na ligação iônica há atração entre íons de cargas opostas; na covalente, compartilhamento de pares de elétrons; na metálica, elétrons deslocalizados.",
+                    "acertos": 0,
+                    "erros": 1,
+                    "revisoes": [
+                        {
+                            "ts": 1791780511748,
+                            "resultado": "erro"
+                        }
+                    ],
+                    "criado_em": "2026-10-12 06:48:07",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_1E5D9A90",
+                    "pergunta": "Uma substância aumenta a velocidade de uma reação e não é consumida no saldo final. Qual interpretação corresponde ao material?",
+                    "resposta": "É um catalisador, e sua descrição não altera a igualdade entre massa total dos reagentes e dos produtos em sistema fechado.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 06:48:07",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_3998B6F1",
+                    "pergunta": "Um átomo neutro tem número de massa 12 e 6 prótons. Qual combinação é compatível com as definições do material?",
+                    "resposta": "6 nêutrons e 6 elétrons.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 06:48:07",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_650500E5",
+                    "pergunta": "Uma solução contém 12 g de soluto em 3 L de solução. Aplicando a relação fornecida, qual é a concentração comum?",
+                    "resposta": "4 g\/L.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 06:48:07",
+                    "origem": "quiz"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 1,
+                "erros": 1,
+                "revisoes": 2
+            },
+            "criado_em": "2026-10-12 06:48:07",
+            "origem": "quiz"
+        },
+        {
+            "id": "BAR_2C286DF9",
+            "nome": "Revisão do Quiz - 12\/10\/2026",
+            "materia": "Filosofia",
+            "descricao": "Flashcards criados automaticamente a partir das questões erradas no Quiz.",
+            "cor": "#fe86e8",
+            "icone": "fa-book",
+            "cartoes": [
+                {
+                    "id": "CARD_357C7E0A",
+                    "pergunta": "Qual comparação entre as Formas platônicas e as coisas sensíveis corresponde ao material?",
+                    "resposta": "As Formas são realidades inteligíveis e estáveis; as coisas sensíveis participam delas, embora sejam percebidas pelos sentidos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_1FD14D44",
+                    "pergunta": "A passagem da opinião ao conhecimento na alegoria da caverna supõe que as aparências e o conhecimento são equivalentes, desde que ambos sejam aceitos por muitas pessoas.",
+                    "resposta": "Falso",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_07E23598",
+                    "pergunta": "Qual situação distingue melhor a maiêutica de uma exposição que apenas transmite doutrinas?",
+                    "resposta": "O interlocutor é levado, por perguntas, a formular e examinar criticamente suas próprias ideias.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_77D8AEFF",
+                    "pergunta": "Para Aristóteles, dizer que o ser humano é um animal político significa apenas que as pessoas costumam preferir companhia à solidão.",
+                    "resposta": "Falso",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_F6FD66C3",
+                    "pergunta": "No método socrático, conduzir alguém a elaborar criticamente suas próprias ideias equivale a transmitir-lhe diretamente uma resposta pronta.",
+                    "resposta": "Falso",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_19BC66AF",
+                    "pergunta": "Um argumento tem premissas falsas, mas não existe situação em que todas elas sejam verdadeiras e sua conclusão falsa. Como classificá-lo quanto à validade dedutiva?",
+                    "resposta": "É válido, pois validade depende da impossibilidade de premissas verdadeiras acompanharem uma conclusão falsa.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_61823B67",
+                    "pergunta": "Um argumento dedutivo é válido se, e somente se, sua conclusão for de fato verdadeira no mundo real.",
+                    "resposta": "Falso",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-12 07:10:55",
+                    "origem": "quiz"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-12 07:10:55",
+            "origem": "quiz"
         }
     ]
 }
