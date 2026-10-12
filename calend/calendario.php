@@ -474,6 +474,7 @@ function gerarCalendario(
     <link rel="stylesheet" href="../m.escuro/dark_basee.css">
     <link rel="stylesheet" href="dark_calendario.css">
     <link rel="stylesheet" href="calendario_dashboard.css">
+    <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-altura-total">
     <link rel="stylesheet" href="../estrelas/modal_estrelas.css?v=<?= time() ?>">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
@@ -668,35 +669,25 @@ function gerarCalendario(
     ======================================= -->
 
     <header class="cabecalho">
-
         FOAG
 
         <div class="header-icons">
 
-            <a
-                href="../configuracoes/configuracoes.php"
-                class="link-configuracoes"
-                title="Configurações"
-            >
-                <i class="fa-solid fa-gear"></i>
-            </a>
+  <i id="icon-configuracoes" class="fa-solid fa-gear" title="Configurações" role="link" tabindex="0"></i>
 
             <i
                 id="icon-perfil"
                 class="fa-regular fa-user"
-                title="Perfil"
-            ></i>
+                title="Perfil">
+            </i>
 
             <i
                 id="icon-sair"
                 class="fa-solid fa-right-from-bracket"
-                title="Sair"
-            ></i>
-
+                title="Sair">
+            </i>
         </div>
-
     </header>
-
 
     <div class="container">
 
@@ -704,38 +695,39 @@ function gerarCalendario(
              MENU
         ======================================= -->
 
-        <nav class="menu">
-            <a href="../inicioo/inicio.php" class="<?= $current === 'inicio.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-house"></i> Início
-            </a>
+        <nav class="menu" id="menu-foag">
+        <button type="button" class="menu-foag-toggle" id="menu-foag-toggle" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <a href="../inicioo/inicio.php" class="<?= $current === 'inicio.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-house"></i> <span class="menu-foag-label">Início</span>
+        </a>
 
-            <a href="../estudos/estudos.php" class="<?= $current === 'estudos.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-graduation-cap"></i> Estudos
-            </a>
+        <a href="../estudos/estudos.php" class="<?= $current === 'estudos.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-graduation-cap"></i> <span class="menu-foag-label">Estudos</span>
+        </a>
 
-            <a href="../bloco/agenda.php" class="<?= $current === 'agenda.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-book"></i> Agenda
-            </a>
+        <a href="../bloco/agenda.php" class="<?= $current === 'agenda.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-book"></i> <span class="menu-foag-label">Agenda</span>
+        </a>
 
-            <a href="../calend/calendario.php" class="<?= $current === 'calendario.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-calendar-days"></i> Calendário
-            </a>
+        <a href="../calend/calendario.php" class="<?= $current === 'calendario.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-calendar-days"></i> <span class="menu-foag-label">Calendário</span>
+        </a>
 
-            <a href="../notas/notas.php" class="<?= $current === 'notas.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-check-double"></i> Boletim
-            </a>
+        <a href="../notas/notas.php" class="<?= $current === 'notas.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-check-double"></i> <span class="menu-foag-label">Boletim</span>
+        </a>
 
-            <a href="../comunidade/comunidade.php" class="<?= $current === 'comunidade.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-comments"></i> Comunidade
-            </a>
+        <a href="../comunidade/comunidade.php" class="<?= $current === 'comunidade.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-comments"></i> <span class="menu-foag-label">Comunidade</span>
+        </a>
 
-            <a href="../rank/rank.php" class="<?= $current === 'rank.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-trophy"></i> Ranking
-            </a>
+        <a href="../rank/rank.php" class="<?= $current === 'rank.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-trophy"></i> <span class="menu-foag-label">Ranking</span>
+        </a>
 
-            <a href="../loja/loja.php" class="<?= $current === 'loja.php' ? 'active' : '' ?>">
-                <i class="fa-solid fa-store"></i> Loja
-            </a>
+        <a href="../loja/loja.php" class="<?= $current === 'loja.php' ? 'active' : '' ?>">
+            <i class="fa-solid fa-store"></i> <span class="menu-foag-label">Loja</span>
+        </a>
         </nav>
 
         <div class="page-area">
@@ -1321,6 +1313,31 @@ function gerarCalendario(
     <script src="../estrelas/modal_estrelas.js?v=1"></script>
 
     <script src="calend.js?v=<?= time() ?>"></script>
+    <script>
+    // Estado do menu exclusivo do Calendário; não interfere na lógica do calendário.
+    document.addEventListener('DOMContentLoaded', function () {
+        const menu = document.getElementById('menu-foag');
+        const toggle = document.getElementById('menu-foag-toggle');
+        if (!menu || !toggle) return;
+        const key = 'foag_calendario_menu_recolhido';
+        function atualizar(recolhido) {
+            menu.classList.toggle('menu-foag-recolhido', recolhido);
+            toggle.setAttribute('aria-expanded', String(!recolhido));
+            toggle.setAttribute('aria-label', recolhido ? 'Expandir menu' : 'Recolher menu');
+            toggle.title = recolhido ? 'Expandir menu' : 'Recolher menu';
+            toggle.querySelector('i').className = recolhido ? 'fa-solid fa-chevron-right' : 'fa-solid fa-chevron-left';
+        }
+        let recolhido = false;
+        try { recolhido = localStorage.getItem(key) === '1'; } catch (_) {}
+        atualizar(recolhido);
+        toggle.addEventListener('click', function () {
+            recolhido = !menu.classList.contains('menu-foag-recolhido');
+            atualizar(recolhido);
+            try { localStorage.setItem(key, recolhido ? '1' : '0'); } catch (_) {}
+        });
+    });
+    </script>
+
 
     <script>
         document.addEventListener(
@@ -1410,6 +1427,15 @@ function gerarCalendario(
 <script src="../configuracoes/acessibilidade.js?v=25" defer></script>
     <script src="../global/js/cursor.js?v=<?= time() ?>"></script>
 
+<script>
+    // O ícone mantém o visual da Agenda e a navegação já existente do Calendário.
+    document.getElementById('icon-configuracoes')?.addEventListener('click', () => {
+        window.location.href = '../configuracoes/configuracoes.php';
+    });
+    document.getElementById('icon-configuracoes')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = '../configuracoes/configuracoes.php'; }
+    });
+</script>
 </body>
 
 </html>

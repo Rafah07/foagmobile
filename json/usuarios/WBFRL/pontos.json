@@ -553,8 +553,8 @@
         "frequencia": {
             "meses_processados": [],
             "sequencia_presenca": {
-                "dias": 1,
-                "ultima_data": "2026-10-06",
+                "dias": 3,
+                "ultima_data": "2026-10-08",
                 "marcos_recebidos": {
                     "2026-08": 5,
                     "2026-10": 10

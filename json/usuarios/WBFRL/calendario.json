@@ -14,14 +14,15 @@
         "2026-09-01": "vermelho",
         "2026-09-07": "vermelho",
         "2026-10-05": "vermelho",
-        "2026-10-09": "sem-aula"
+        "2026-10-09": "sem-aula",
+        "2026-10-12": "sem-aula"
     },
     "metas": [],
     "configuracoes": {
         "2026": {
             "meta_anual": 75,
             "inicio_ano_letivo": "2026-02-02",
-            "fim_ano_letivo": "2026-12-09",
+            "fim_ano_letivo": "2026-12-18",
             "inicio_ferias_meio": "2026-07-06",
             "fim_ferias_meio": "2026-07-20"
         }
