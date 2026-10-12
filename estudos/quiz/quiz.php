@@ -96,7 +96,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
             aiEndpoint: 'gerar_quiz.php'
         };
     </script>
-<link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-2">
+<link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-3">
 </head>
 
 <body>

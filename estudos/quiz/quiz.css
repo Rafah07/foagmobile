@@ -2284,3 +2284,59 @@ body.quiz-modal-open {
         align-items: flex-start;
     }
 }
+
+/* FOAG: Quiz deve se ajustar à área restante ao lado do menu. */
+.container > .page-area {
+    min-width: 0;
+    width: 0;
+    flex: 1 1 0;
+}
+.page-area > main.conteudo,
+.quiz-shell,
+.quiz-shell .panel,
+.quiz-shell .setup-grid,
+.quiz-shell .screen,
+.quiz-shell .content-toolbar,
+.quiz-shell .content-source-grid {
+    min-width: 0;
+    max-width: 100%;
+}
+.page-area > main.conteudo { container-type: inline-size; }
+.quiz-shell input,
+.quiz-shell select,
+.quiz-shell textarea { max-width: 100%; min-width: 0; }
+.quiz-heading > div:last-child,
+.panel-heading > div,
+.content-source-head > div,
+.selection-summary > div { min-width: 0; }
+.quiz-heading p,
+.panel-heading p,
+.content-source-head h3,
+.selection-summary small { overflow-wrap: anywhere; }
+
+/* O espaço útil, e não a largura da janela, decide quando empilhar. */
+@container (max-width: 900px) {
+    .quiz-shell .setup-grid-content,
+    .quiz-shell .setup-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .quiz-shell .compact-preview-panel { display: none; }
+}
+@container (max-width: 680px) {
+    .quiz-shell .content-toolbar,
+    .quiz-shell .content-source-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .quiz-shell .content-source-card { min-width: 0; }
+    .quiz-shell .content-source-head { flex-wrap: wrap; }
+}
+@container (max-width: 480px) {
+    .quiz-shell .quiz-heading { min-width: 0; }
+    .quiz-shell .quiz-heading h1 { font-size: clamp(24px, 6vw, 32px); }
+    .quiz-shell .selection-summary { flex-wrap: wrap; }
+    .quiz-shell .panel { padding: 16px; }
+}
+@media (max-width: 768px) {
+    .container > .page-area { width: 100%; }
+    .page-area > main.conteudo { padding: 18px 12px; }
+}

@@ -190,3 +190,15 @@ body.dark-mode .container > .page-area > .footer { background:transparent !impor
 body.dark-mode nav.menu .menu-foag-toggle { background:#1e293b; }
 @media (min-width:769px) { .container {flex-direction:row;align-items:stretch;} nav.menu {flex-direction:column;flex-wrap:nowrap;} }
 @media (max-width:768px) { .container{flex-direction:column;min-height:0;} nav.menu {min-height:auto;} .container > .page-area > .footer .footer-content {flex-direction:column;gap:10px;padding:16px 18px;} .container > .page-area > .footer .footer-left{flex-direction:column;gap:8px;} .container > .page-area > .footer .footer-links{flex-wrap:wrap;justify-content:center;gap:14px 20px;} }
+
+/* Corrige a largura real da faixa ao recolher, incluindo o flex-basis. */
+nav.menu.menu-foag-recolhido,
+html.foag-menu-inicial-recolhido nav.menu {
+    flex: 0 0 74px !important;
+}
+@media (max-width: 768px) {
+    nav.menu.menu-foag-recolhido,
+    html.foag-menu-inicial-recolhido nav.menu {
+        flex: 0 0 auto !important;
+    }
+}
