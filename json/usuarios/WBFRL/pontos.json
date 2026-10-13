@@ -1,5 +1,5 @@
 {
-    "estrelas": 6937,
+    "estrelas": 6942,
     "historico": [
         {
             "id": "estrela_d63d0474bd6e",
@@ -585,6 +585,15 @@
             "data": "2026-10-12 01:58:27",
             "timestamp": 1791784707,
             "chave": "compra_loja_emoji_nerd"
+        },
+        {
+            "id": "estrela_9966a8f09ae0",
+            "tipo": "flashcards",
+            "descricao": "Baralho “Abelhas: biologia e ecologia” alcançou 15 cartões",
+            "estrelas": 5,
+            "data": "2026-10-12 23:10:11",
+            "timestamp": 1791861011,
+            "chave": "flashcards_baralho_15_BAR_05FD528C"
         }
     ],
     "controle": {
@@ -675,7 +684,8 @@
             "nota_mat_a0970ead927a_0758c00e6ea0_avaliacao_3",
             "boletim_completo_0758c00e6ea0_avaliacao_3",
             "boletim_aprovado_0758c00e6ea0_avaliacao_3",
-            "flashcards_baralho_15_BAR_BB484F42"
+            "flashcards_baralho_15_BAR_BB484F42",
+            "flashcards_baralho_15_BAR_05FD528C"
         ]
     }
 }

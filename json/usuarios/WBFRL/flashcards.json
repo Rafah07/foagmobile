@@ -2406,6 +2406,222 @@
                     "url": "https://plato.stanford.edu/archives/spr2015/entries/machiavelli/"
                 }
             ]
+        },
+        {
+            "id": "BAR_05FD528C",
+            "nome": "Abelhas: biologia e ecologia",
+            "materia": "Biologia",
+            "descricao": "Revise a diversidade das abelhas, sua organização social, alimentação e papel na polinização.",
+            "cor": "#0ea42c",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CAR_347A19C5",
+                    "pergunta": "Por que é incorreto usar “abelha” como sinônimo de abelha-do-mel?",
+                    "resposta": "Abelhas formam um grupo diverso, com mais de 20.500 espécies descritas. A abelha-do-mel ocidental (*Apis mellifera*) é apenas uma delas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.fs.usda.gov",
+                    "fonte_url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/BeeBasics.pdf"
+                },
+                {
+                    "id": "CAR_FEEA7B00",
+                    "pergunta": "Como o transporte de pólen por uma abelha pode contribuir para a reprodução de uma planta?",
+                    "resposta": "Ao visitar flores, a abelha pode levar pólen das anteras ao estigma. Essa transferência pode permitir a fecundação e contribuir para a formação de sementes e frutos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "gardens.si.edu",
+                    "fonte_url": "https://gardens.si.edu/gardens/pollinator-garden/why-what-when-where-who-how-pollination/"
+                },
+                {
+                    "id": "CAR_E960201A",
+                    "pergunta": "Qual é a principal diferença entre a organização social das abelhas-do-mel e a de muitas abelhas solitárias?",
+                    "resposta": "Abelhas-do-mel vivem em colônias organizadas, enquanto muitas abelhas solitárias têm fêmeas que constroem ninhos e cuidam da própria prole, sem uma colônia social.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.nal.usda.gov",
+                    "fonte_url": "https://www.nal.usda.gov/animal-health-and-welfare/beekeeping"
+                },
+                {
+                    "id": "CAR_A9C04E09",
+                    "pergunta": "Quais castas costumam compor uma colônia de abelhas-do-mel?",
+                    "resposta": "A colônia geralmente inclui uma rainha, operárias e machos. Esses grupos têm papéis distintos na reprodução e no funcionamento da colônia.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.nal.usda.gov",
+                    "fonte_url": "https://www.nal.usda.gov/animal-health-and-welfare/beekeeping"
+                },
+                {
+                    "id": "CAR_AC91676A",
+                    "pergunta": "Uma pessoa vê uma abelha visitando uma flor. Quais recursos alimentares ela pode estar buscando?",
+                    "resposta": "Abelhas adultas visitam flores para obter néctar e pólen. O néctar é uma fonte de energia, e o pólen fornece nutrientes, especialmente proteínas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "gardens.si.edu",
+                    "fonte_url": "https://gardens.si.edu/gardens/pollinator-garden/why-what-when-where-who-how-pollination/"
+                },
+                {
+                    "id": "CAR_6EF638AA",
+                    "pergunta": "Por que a presença de abelhas pode beneficiar tanto plantas silvestres quanto culturas agrícolas?",
+                    "resposta": "Ao transportar pólen entre flores, abelhas podem favorecer a reprodução de plantas silvestres e de espécies cultivadas. A polinização também pode contribuir para a produção de frutos e sementes.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.fs.usda.gov",
+                    "fonte_url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/BeeBasics.pdf"
+                },
+                {
+                    "id": "CAR_B9AC4A0D",
+                    "pergunta": "É correto afirmar que a abelha-do-mel é sempre a melhor polinizadora para qualquer planta?",
+                    "resposta": "Não. Espécies diferentes podem polinizar plantas de maneiras distintas; a eficiência depende das características da planta e do polinizador. Outras espécies de abelhas e outros animais também polinizam.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.fs.usda.gov",
+                    "fonte_url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/BeeBasics.pdf"
+                },
+                {
+                    "id": "CAR_3F45897D",
+                    "pergunta": "Que característica distingue muitas espécies de abelhas selvagens da abelha-do-mel?",
+                    "resposta": "Muitas abelhas selvagens são solitárias: cada fêmea constrói ou utiliza um ninho e cuida da própria prole. Nem todas vivem em colmeias ou produzem mel.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.nal.usda.gov",
+                    "fonte_url": "https://www.nal.usda.gov/animal-health-and-welfare/beekeeping"
+                },
+                {
+                    "id": "CAR_286563B0",
+                    "pergunta": "Como os abelhões, também chamados de mamangavas, se comparam às abelhas-do-mel quanto à vida social?",
+                    "resposta": "Abelhões também formam colônias, mas elas costumam ser menores que as colônias de abelhas-do-mel.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "apps.extension.umn.edu",
+                    "fonte_url": "https://apps.extension.umn.edu/environment/citizen-science/bee-atlas/bumble-bees/docs/bumblebee_manual_2020.pdf"
+                },
+                {
+                    "id": "CAR_3277A83D",
+                    "pergunta": "Se uma abelha visita várias flores, que etapa da polinização pode ocorrer durante esse percurso?",
+                    "resposta": "Ela pode transportar grãos de pólen de uma flor para outra. Se o pólen alcançar o estigma de uma flor compatível, pode ocorrer polinização.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "gardens.si.edu",
+                    "fonte_url": "https://gardens.si.edu/gardens/pollinator-garden/why-what-when-where-who-how-pollination/"
+                },
+                {
+                    "id": "CAR_95449E31",
+                    "pergunta": "Por que encontrar um ninho de abelhas não significa necessariamente que ele produzirá mel?",
+                    "resposta": "A produção de mel ocorre em certos grupos de abelhas, não em todas as espécies. Muitas abelhas selvagens são solitárias e não produzem mel em quantidade armazenada como as abelhas-do-mel.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.nal.usda.gov",
+                    "fonte_url": "https://www.nal.usda.gov/animal-health-and-welfare/beekeeping"
+                },
+                {
+                    "id": "CAR_13F9A31B",
+                    "pergunta": "Qual é a relação entre polinização e formação de sementes?",
+                    "resposta": "A polinização leva pólen ao estigma e pode possibilitar a fecundação dos óvulos da planta. Após a fecundação, podem se desenvolver sementes e, em muitas espécies, frutos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "gardens.si.edu",
+                    "fonte_url": "https://gardens.si.edu/gardens/pollinator-garden/why-what-when-where-who-how-pollination/"
+                },
+                {
+                    "id": "CAR_7A821B9D",
+                    "pergunta": "Por que a diversidade de espécies de abelhas é importante para compreender a polinização?",
+                    "resposta": "As espécies diferem em comportamento e características, podendo visitar e polinizar plantas distintas. Por isso, a polinização não depende necessariamente de uma única espécie, como a abelha-do-mel.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.fs.usda.gov",
+                    "fonte_url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/BeeBasics.pdf"
+                },
+                {
+                    "id": "CAR_D37401C7",
+                    "pergunta": "Uma pessoa observa uma fêmea solitária construindo um ninho. Isso contradiz o fato de algumas abelhas serem sociais?",
+                    "resposta": "Não. A vida social varia entre as espécies: algumas, como as abelhas-do-mel, formam colônias; muitas outras têm hábitos solitários.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.nal.usda.gov",
+                    "fonte_url": "https://www.nal.usda.gov/animal-health-and-welfare/beekeeping"
+                },
+                {
+                    "id": "CAR_BE39857A",
+                    "pergunta": "Além de obter alimento, que consequência ecológica pode resultar da visita de abelhas às flores?",
+                    "resposta": "A visita pode transferir pólen entre flores e favorecer a reprodução das plantas. Esse processo sustenta populações vegetais e também beneficia culturas agrícolas.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-13 05:10:11",
+                    "fonte_titulo": "www.fs.usda.gov",
+                    "fonte_url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/BeeBasics.pdf"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "gerado_por_ia": true,
+            "criado_em": "2026-10-13 05:10:11",
+            "fontes_ia": [
+                {
+                    "titulo": "apps.extension.umn.edu",
+                    "url": "https://apps.extension.umn.edu/environment/citizen-science/bee-atlas/bumble-bees/docs/bumblebee_manual_2020.pdf"
+                },
+                {
+                    "titulo": "gardens.si.edu",
+                    "url": "https://gardens.si.edu/learn/for-educators/pollination-investigation/"
+                },
+                {
+                    "titulo": "www.fs.usda.gov",
+                    "url": "https://www.fs.usda.gov/wildflowers/pollinators/documents/BeeBasics.pdf"
+                },
+                {
+                    "titulo": "gardens.si.edu",
+                    "url": "https://gardens.si.edu/gardens/pollinator-garden/why-what-when-where-who-how-pollination/"
+                },
+                {
+                    "titulo": "www.nal.usda.gov",
+                    "url": "https://www.nal.usda.gov/animal-health-and-welfare/beekeeping"
+                },
+                {
+                    "titulo": "efotg.sc.egov.usda.gov",
+                    "url": "https://efotg.sc.egov.usda.gov/references/public/SC/Native_Pollinators.pdf"
+                },
+                {
+                    "titulo": "naturalhistory.si.edu",
+                    "url": "https://naturalhistory.si.edu/education/teaching-resources/paleontology/plant-insect-relationships-through-time"
+                },
+                {
+                    "titulo": "naturalhistory.si.edu",
+                    "url": "https://naturalhistory.si.edu/events/festivals-and-event-series/pollinators-plants"
+                }
+            ]
         }
     ]
 }
