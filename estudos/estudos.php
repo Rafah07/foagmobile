@@ -431,8 +431,9 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
       <section class="content-section methods-section">
         <div class="section-heading">
           <div><h2>Métodos de estudo</h2><p>Escolha uma ferramenta e comece sem perder tempo.</p></div>
+          <div class="methods-controls"><button type="button" class="methods-arrow" id="methods-prev" aria-label="Método anterior"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="methods-arrow" id="methods-next" aria-label="Próximo método"><i class="fa-solid fa-chevron-right"></i></button></div>
         </div>
-        <div class="methods-grid">
+        <div class="methods-grid" id="methods-carousel" tabindex="0" aria-label="Carrossel de métodos de estudo">
           <a class="method-card" href="flashcards/flashcards.php">
             <div class="method-icon"><i class="fa-solid fa-layer-group"></i></div>
             <div class="method-info"><h3>Flashcards</h3><p id="method-flashcards-info">Revise conteúdos com cartões.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
@@ -450,9 +451,9 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
             <div class="method-info"><h3>Redação</h3><p>Escreva e revise sua redação pelas competências do ENEM.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
           </a>
 
-          <a class="method-card coming-soon" href="#" data-coming-soon="Revisão">
-            <span class="soon-badge">Em breve</span><div class="method-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
-            <div class="method-info"><h3>Revisão</h3><p>Retome conteúdos importantes.</p><span class="method-link">Conhecer <i class="fa-solid fa-arrow-right"></i></span></div>
+          <a class="method-card" href="mapa_mental/mapa_mental.php">
+            <div class="method-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <div class="method-info"><h3>Mapa mental</h3><p>Visualize tópicos e conexões dos seus conteúdos.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
           </a>
         </div>
       </section>
@@ -623,6 +624,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="../global/js/cursor.js?v=<?= time() ?>"></script>
 <script defer src="estudos.js?v=<?= time() ?>"></script>
+<script src="metodos_carrossel.js?v=<?= time() ?>" defer></script>
 <script src="../configuracoes/aparencia.js?v=5"></script>
 <script src="../configuracoes/acessibilidade.js?v=25" defer></script>
 <script>

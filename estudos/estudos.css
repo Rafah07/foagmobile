@@ -2038,3 +2038,15 @@ nav.menu a:hover {
     }
 }
 
+
+/* FOAG: carrossel horizontal dos métodos */
+.methods-section .section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.methods-controls{display:flex;gap:8px;flex-shrink:0}
+.methods-arrow{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;border:1px solid #dfe9f4;background:#fff;color:#258edc;cursor:pointer;transition:.2s}
+.methods-arrow:hover:not(:disabled){background:#eaf6ff;border-color:#38a5ff}
+.methods-arrow:disabled{opacity:.35;cursor:default}
+.methods-section .methods-grid{display:flex!important;overflow-x:auto;overflow-y:hidden;gap:16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:3px 3px 12px;grid-template-columns:none!important}
+.methods-section .methods-grid::-webkit-scrollbar{display:none}
+.methods-section .method-card{flex:0 0 clamp(215px,29%,280px);min-width:0;scroll-snap-align:start}
+@media(max-width:650px){.methods-section .method-card{flex-basis:82%}.methods-arrow{width:32px;height:32px}}
+body.dark-mode .methods-arrow,html.dark-mode .methods-arrow{background:#202c3a;color:#78c7ff;border-color:#405064}

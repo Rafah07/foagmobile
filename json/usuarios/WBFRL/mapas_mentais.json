@@ -1,0 +1,193 @@
+{
+    "mapas": [
+        {
+            "id": "28ba4e4364929a374ed83594",
+            "title": "Segunda Guerra Mundial",
+            "knowledge": "A Segunda Guerra Mundial, ocorrida entre 1939 e 1945, foi o conflito mais abrangente e devastador da história da humanidade. O estopim da guerra foi a invasão da Polônia pela Alemanha nazista de Adolf Hitler, o que forçou o Reino Unido e a França a declararem guerra aos alemães. A partir daí, o confronto se espalhou pelo planeta e dividiu as nações em dois blocos principais: o Eixo, composto por Alemanha, Itália e Japão, e os Aliados, liderados pelos britânicos, pela União Soviética e, posteriormente, pelos Estados Unidos. Após anos de batalhas sangrentas em várias partes do mundo e episódios trágicos como o Holocausto, o conflito chegou ao fim em 1945 com a rendição incondicional do Eixo, consolidada após a queda de Berlim e o lançamento das bombas atômicas americanas sobre as cidades japonesas de Hiroshima e Nagasaki. Como saldo de suas atrocidades, a guerra deixou entre 60 e 80 milhões de mortos, redesenhou as fronteiras globais, resultou na criação da Organização das Nações Unidas para a manutenção da paz e deu início à divisão geopolítica da Guerra Fria.",
+            "layout": "radial",
+            "depth": "balanced",
+            "branches": 7,
+            "palette": "blue",
+            "include": "only",
+            "nodes": [
+                {
+                    "id": "nmv65if2d605osj",
+                    "parent": null,
+                    "title": "Segunda Guerra Mundial",
+                    "detail": "",
+                    "x": 800,
+                    "y": 690
+                },
+                {
+                    "id": "nmv65if2dwk2jp1",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Período e dimensão",
+                    "detail": "Ocorreu entre 1939 e 1945 e foi o conflito mais abrangente e devastador da história da humanidade.",
+                    "x": 815,
+                    "y": 348
+                },
+                {
+                    "id": "nmv65if2dubvg9z",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Estopim",
+                    "detail": "A invasão da Polônia pela Alemanha nazista de Adolf Hitler levou Reino Unido e França a declararem guerra aos alemães.",
+                    "x": 1112.0959633378513,
+                    "y": 472.24836538661793
+                },
+                {
+                    "id": "nmv65if2d58s4nc",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Expansão do conflito",
+                    "detail": "Após o início da guerra, o confronto se espalhou pelo planeta.",
+                    "x": 1185.472606629093,
+                    "y": 751.4319082055838
+                },
+                {
+                    "id": "nmv65if2ekjarf1",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Blocos em conflito",
+                    "detail": "As nações se dividiram em dois blocos principais.",
+                    "x": 979.875820864672,
+                    "y": 975.3197264077983
+                },
+                {
+                    "id": "nmv65if2ex2knnt",
+                    "parent": "nmv65if2ekjarf1",
+                    "title": "Eixo",
+                    "detail": "Composto por Alemanha, Itália e Japão.",
+                    "x": 1186,
+                    "y": 1232
+                },
+                {
+                    "id": "nmv65if2ej6t64j",
+                    "parent": "nmv65if2ekjarf1",
+                    "title": "Aliados",
+                    "detail": "Liderados pelos britânicos, pela União Soviética e, posteriormente, pelos Estados Unidos.",
+                    "x": 1016,
+                    "y": 1308
+                },
+                {
+                    "id": "nmv65if2eti00co",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Batalhas e atrocidades",
+                    "detail": "Anos de batalhas sangrentas em várias partes do mundo incluíram episódios trágicos como o Holocausto.",
+                    "x": 650.124179135328,
+                    "y": 975.3197264077983
+                },
+                {
+                    "id": "nmv65if2e0t6k9q",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Fim da guerra",
+                    "detail": "Em 1945, o conflito terminou com a rendição incondicional do Eixo, consolidada após a queda de Berlim e o lançamento de bombas atômicas sobre Hiroshima e Nagasaki.",
+                    "x": 444.527393370907,
+                    "y": 751.4319082055838
+                },
+                {
+                    "id": "nmv65if2e7hjg8v",
+                    "parent": "nmv65if2d605osj",
+                    "title": "Consequências",
+                    "detail": "A guerra deixou entre 60 e 80 milhões de mortos, redesenhou fronteiras, levou à criação da ONU e iniciou a divisão geopolítica da Guerra Fria.",
+                    "x": 517.9040366621487,
+                    "y": 472.248365386618
+                }
+            ],
+            "updated_at": "2026-10-13T03:59:12+00:00",
+            "created_at": "2026-10-13T03:59:12+00:00"
+        },
+        {
+            "id": "946d555f360638dc3249a963",
+            "title": "Segunda guerra mundial",
+            "mode": "ai",
+            "knowledge": "A Segunda Guerra Mundial, ocorrida entre 1939 e 1945, foi o conflito mais abrangente e devastador da história da humanidade. O estopim da guerra foi a invasão da Polônia pela Alemanha nazista de Adolf Hitler, o que forçou o Reino Unido e a França a declararem guerra aos alemães. A partir daí, o confronto se espalhou pelo planeta e dividiu as nações em dois blocos principais: o Eixo, composto por Alemanha, Itália e Japão, e os Aliados, liderados pelos britânicos, pela União Soviética e, posteriormente, pelos Estados Unidos. Após anos de batalhas sangrentas em várias partes do mundo e episódios trágicos como o Holocausto, o conflito chegou ao fim em 1945 com a rendição incondicional do Eixo, consolidada após a queda de Berlim e o lançamento das bombas atômicas americanas sobre as cidades japonesas de Hiroshima e Nagasaki. Como saldo de suas atrocidades, a guerra deixou entre 60 e 80 milhões de mortos, redesenhou as fronteiras globais, resultou na criação da Organização das Nações Unidas para a manutenção da paz e deu início à divisão geopolítica da Guerra Fria.",
+            "layout": "radial",
+            "depth": "balanced",
+            "branches": 7,
+            "palette": "multi",
+            "include": "only",
+            "nodes": [
+                {
+                    "id": "nmv65udnpp67wv6",
+                    "parent": null,
+                    "title": "Segunda Guerra Mundial",
+                    "detail": "",
+                    "x": 800,
+                    "y": 690
+                },
+                {
+                    "id": "nmv65udnpul6f1c",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Período e dimensão",
+                    "detail": "Conflito ocorrido entre 1939 e 1945, considerado o mais abrangente e devastador da história da humanidade.",
+                    "x": 815,
+                    "y": 348
+                },
+                {
+                    "id": "nmv65udnpb38klf",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Estopim",
+                    "detail": "A invasão da Polônia pela Alemanha nazista de Adolf Hitler levou Reino Unido e França a declararem guerra aos alemães.",
+                    "x": 1112.0959633378513,
+                    "y": 472.24836538661793
+                },
+                {
+                    "id": "nmv65udnpqovgd8",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Expansão do conflito",
+                    "detail": "Após o início, a guerra se espalhou pelo planeta e envolveu batalhas sangrentas em várias partes do mundo.",
+                    "x": 1185.472606629093,
+                    "y": 751.4319082055838
+                },
+                {
+                    "id": "nmv65udnptudytx",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Eixo",
+                    "detail": "Bloco composto por Alemanha, Itália e Japão.",
+                    "x": 979.875820864672,
+                    "y": 975.3197264077983
+                },
+                {
+                    "id": "nmv65udnp8sj0jt",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Aliados",
+                    "detail": "Bloco liderado pelos britânicos e pela União Soviética, com a participação posterior dos Estados Unidos.",
+                    "x": 650.124179135328,
+                    "y": 975.3197264077983
+                },
+                {
+                    "id": "nmv65udnpkcfgps",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Fim da guerra",
+                    "detail": "Em 1945, a rendição incondicional do Eixo foi consolidada após a queda de Berlim e o lançamento de bombas atômicas americanas sobre Hiroshima e Nagasaki.",
+                    "x": 444.527393370907,
+                    "y": 751.4319082055838
+                },
+                {
+                    "id": "nmv65udnpylzfgd",
+                    "parent": "nmv65udnpp67wv6",
+                    "title": "Consequências",
+                    "detail": "A guerra deixou entre 60 e 80 milhões de mortos, redesenhou fronteiras, levou à criação da ONU e iniciou a divisão geopolítica da Guerra Fria.",
+                    "x": 517.9040366621487,
+                    "y": 472.248365386618
+                },
+                {
+                    "id": "nmv65udnpulw5rg",
+                    "parent": "nmv65udnpylzfgd",
+                    "title": "Atrocidades",
+                    "detail": "O Holocausto foi um dos episódios trágicos do conflito.",
+                    "x": 199,
+                    "y": 357
+                },
+                {
+                    "id": "nmv65udnpv6rswl",
+                    "parent": "nmv65udnpylzfgd",
+                    "title": "Organização das Nações Unidas",
+                    "detail": "Criada para a manutenção da paz.",
+                    "x": 316,
+                    "y": 220
+                }
+            ],
+            "updated_at": "2026-10-13T04:08:21+00:00",
+            "created_at": "2026-10-13T04:08:21+00:00"
+        }
+    ]
+}
