@@ -455,6 +455,10 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
             <div class="method-icon"><i class="fa-solid fa-diagram-project"></i></div>
             <div class="method-info"><h3>Mapa mental</h3><p>Visualize tópicos e conexões dos seus conteúdos.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
           </a>
+          <a class="method-card" href="pesquisas/pesquisas.php">
+            <div class="method-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="method-info"><h3>Pesquisas</h3><p>Encontre sites, livros, artigos e videoaulas com IA.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
+          </a>
         </div>
       </section>
 
