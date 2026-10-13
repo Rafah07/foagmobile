@@ -871,3 +871,69 @@ body.dark-mode nav.menu a i {
     color: inherit !important;
 }
 
+/* ==========================================================
+   CORREÇÃO REAL — CARDS DO BOLETIM NO DARK MODE
+   Precisa vencer ".main-content > .resumo-hero > .resumo-kpi"
+   ========================================================== */
+
+body.dark-mode .main-content > .resumo-hero > .resumo-kpi,
+body.dark-mode .main-content > .resumo-hero > .resumo-kpi:hover {
+  background: #172231 !important;
+  background-color: #172231 !important;
+  border-color: #263547 !important;
+  box-shadow: none !important;
+}
+
+/* Texto dentro dos cards */
+body.dark-mode .main-content > .resumo-hero > .resumo-kpi .resumo-valor,
+body.dark-mode .main-content > .resumo-hero > .resumo-kpi .resumo-valor * {
+  color: #edf3f9 !important;
+  -webkit-text-fill-color: #edf3f9 !important;
+}
+
+body.dark-mode .main-content > .resumo-hero > .resumo-kpi .resumo-label,
+body.dark-mode .main-content > .resumo-hero > .resumo-kpi small {
+  color: #91a0b2 !important;
+  -webkit-text-fill-color: #91a0b2 !important;
+}
+
+/* ==========================================================
+   SELETOR DE PERÍODO NO DARK MODE
+   ========================================================== */
+
+body.dark-mode .main-content > .boletim-topo .periodo-rapido {
+  background: #172231 !important;
+  background-color: #172231 !important;
+  border-color: #29394d !important;
+  box-shadow: none !important;
+}
+
+/* Label "Período" */
+body.dark-mode .main-content > .boletim-topo .periodo-rapido label {
+  color: #91a0b2 !important;
+  -webkit-text-fill-color: #91a0b2 !important;
+}
+
+body.dark-mode .main-content > .boletim-topo .periodo-rapido label i {
+  color: #4bb4ff !important;
+}
+
+/* O <select> em si */
+body.dark-mode .main-content > .boletim-topo .periodo-rapido select {
+  background-color: #111c29 !important;
+  color: #dfe8f2 !important;
+  -webkit-text-fill-color: #dfe8f2 !important;
+  border-color: #29394d !important;
+}
+
+body.dark-mode .main-content > .boletim-topo .periodo-rapido select:focus {
+  border-color: #5aaef0 !important;
+  box-shadow: 0 0 0 3px rgba(90, 174, 240, .15) !important;
+  outline: none !important;
+}
+
+/* Opções do dropdown (quando abre) */
+body.dark-mode .main-content > .boletim-topo .periodo-rapido select option {
+  background-color: #111c29 !important;
+  color: #dfe8f2 !important;
+}
