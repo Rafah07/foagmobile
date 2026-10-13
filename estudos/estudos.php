@@ -156,6 +156,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
     <link rel="stylesheet" href="dark_estudos.css?v=20261011-padrao-bloco">
     <link rel="stylesheet" href="../m.escuro/dark_basee.css">
     <link rel="stylesheet" href="padrao_bloco.css?v=20261011">
+    <link rel="stylesheet" href="metodos_carrossel.css?v=20261013-loop1">
     <link rel="stylesheet" href="../global/css/cursor.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -428,37 +429,52 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
         </article>
       </section>
 
-      <section class="content-section methods-section">
-        <div class="section-heading">
-          <div><h2>Métodos de estudo</h2><p>Escolha uma ferramenta e comece sem perder tempo.</p></div>
-          <div class="methods-controls"><button type="button" class="methods-arrow" id="methods-prev" aria-label="Método anterior"><i class="fa-solid fa-chevron-left"></i></button><button type="button" class="methods-arrow" id="methods-next" aria-label="Próximo método"><i class="fa-solid fa-chevron-right"></i></button></div>
+      <section class="content-section methods-section" aria-labelledby="methods-heading-title">
+        <div class="section-heading methods-heading">
+          <div class="methods-heading-copy">
+            <span class="methods-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> Ferramentas para você</span>
+            <h2 id="methods-heading-title">Métodos de estudo</h2>
+            <p>Do primeiro contato com o conteúdo até a prática: escolha por onde começar.</p>
+          </div>
+          <div class="methods-heading-actions">
+            <span class="methods-position" id="methods-position" aria-live="off">01 de 06</span>
+            <div class="methods-controls" aria-label="Navegar pelos métodos de estudo">
+              <button type="button" class="methods-arrow" id="methods-prev" aria-label="Voltar nos métodos de estudo" aria-controls="methods-carousel"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+              <button type="button" class="methods-arrow" id="methods-next" aria-label="Avançar nos métodos de estudo" aria-controls="methods-carousel"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
         </div>
-        <div class="methods-grid" id="methods-carousel" tabindex="0" aria-label="Carrossel de métodos de estudo">
-          <a class="method-card" href="flashcards/flashcards.php">
-            <div class="method-icon"><i class="fa-solid fa-layer-group"></i></div>
-            <div class="method-info"><h3>Flashcards</h3><p id="method-flashcards-info">Revise conteúdos com cartões.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
-          </a>
-          <a class="method-card" href="pomodoro/pomodoro.php">
-            <div class="method-icon"><i class="fa-solid fa-stopwatch"></i></div>
-            <div class="method-info"><h3>Pomodoro</h3><p id="method-pomodoro-info">Organize seus períodos de foco.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
-          </a>
-          <a class="method-card" href="quiz/quiz.php">
-            <div class="method-icon"><i class="fa-solid fa-circle-question"></i></div>
-            <div class="method-info"><h3>Quiz</h3><p>Revise conteúdos específicos das suas anotações e flashcards.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
-          </a>
-          <a class="method-card" href="redacao/redacao.php">
-            <div class="method-icon"><i class="fa-solid fa-pen-nib"></i></div>
-            <div class="method-info"><h3>Redação</h3><p>Escreva e revise sua redação pelas competências do ENEM.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
-          </a>
 
-          <a class="method-card" href="mapa_mental/mapa_mental.php">
-            <div class="method-icon"><i class="fa-solid fa-diagram-project"></i></div>
-            <div class="method-info"><h3>Mapa mental</h3><p>Visualize tópicos e conexões dos seus conteúdos.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
+        <div class="methods-grid" id="methods-carousel" role="region" aria-roledescription="carrossel" tabindex="0" aria-label="Ferramentas de estudo, em ordem de relevância">
+          <a class="method-card method-card--flashcards" href="flashcards/flashcards.php">
+            <div class="method-topline"><div class="method-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><span class="method-category">Memorizar</span></div>
+            <div class="method-info"><h3>Flashcards</h3><p id="method-flashcards-info">Memorize conteúdos com cartões e revisões.</p><span class="method-link">Estudar com cartões <span class="method-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span></div>
           </a>
-          <a class="method-card" href="pesquisas/pesquisas.php">
-            <div class="method-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-            <div class="method-info"><h3>Pesquisas</h3><p>Encontre sites, livros, artigos e videoaulas com IA.</p><span class="method-link">Abrir <i class="fa-solid fa-arrow-right"></i></span></div>
+          <a class="method-card method-card--quiz" href="quiz/quiz.php">
+            <div class="method-topline"><div class="method-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></div><span class="method-category">Praticar</span></div>
+            <div class="method-info"><h3>Quiz</h3><p>Teste seus conhecimentos com questões criadas a partir dos seus conteúdos.</p><span class="method-link">Fazer um quiz <span class="method-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span></div>
           </a>
+          <a class="method-card method-card--pomodoro" href="pomodoro/pomodoro.php">
+            <div class="method-topline"><div class="method-icon"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></div><span class="method-category">Concentrar</span></div>
+            <div class="method-info"><h3>Pomodoro</h3><p id="method-pomodoro-info">Organize períodos de foco e acompanhe suas sessões.</p><span class="method-link">Iniciar foco <span class="method-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span></div>
+          </a>
+          <a class="method-card method-card--pesquisas" href="pesquisas/pesquisas.php">
+            <div class="method-topline"><div class="method-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div><span class="method-category">Descobrir</span></div>
+            <div class="method-info"><h3>Pesquisas</h3><p>Encontre sites, artigos, livros e videoaulas sobre qualquer tema.</p><span class="method-link">Pesquisar um tema <span class="method-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span></div>
+          </a>
+          <a class="method-card method-card--mapa" href="mapa_mental/mapa_mental.php">
+            <div class="method-topline"><div class="method-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><span class="method-category">Organizar</span></div>
+            <div class="method-info"><h3>Mapa mental</h3><p>Conecte ideias em um mapa criado por você ou com ajuda da IA.</p><span class="method-link">Criar um mapa <span class="method-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span></div>
+          </a>
+          <a class="method-card method-card--redacao" href="redacao/redacao.php">
+            <div class="method-topline"><div class="method-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div><span class="method-category">Desenvolver</span></div>
+            <div class="method-info"><h3>Redação</h3><p>Pratique sua escrita e receba uma correção pelas competências do ENEM.</p><span class="method-link">Escrever redação <span class="method-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></span></div>
+          </a>
+        </div>
+
+        <div class="methods-bottom">
+          <span class="methods-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Deslize ou use as setas — navegação sem fim</span>
+          <div class="methods-progress" aria-hidden="true"><span id="methods-progress-fill"></span></div>
         </div>
       </section>
 
@@ -628,7 +644,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="../global/js/cursor.js?v=<?= time() ?>"></script>
 <script defer src="estudos.js?v=<?= time() ?>"></script>
-<script src="metodos_carrossel.js?v=<?= time() ?>" defer></script>
+<script src="metodos_carrossel.js?v=20261013-loop1" defer></script>
 <script src="../configuracoes/aparencia.js?v=5"></script>
 <script src="../configuracoes/acessibilidade.js?v=25" defer></script>
 <script>
