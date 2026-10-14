@@ -8,27 +8,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') respond(405,['sucesso'=>false,'mensag
 $raw = file_get_contents('php://input');
 if (!is_string($raw) || strlen($raw)>160000) respond(413,['sucesso'=>false,'mensagem'=>'O mapa excedeu o tamanho permitido.']);
 $req = json_decode($raw,true);
-if (!is_array($req) || !hash_equals($_SESSION['foag_mm_csrf'] ?? '',(string)($req['csrf'] ?? ''))) respond(403,['sucesso'=>false,'mensagem'=>'Sessão expirada. Recarregue a página.']);
+if (!is_array($req) || empty($_SESSION['foag_mm_csrf']) || !hash_equals((string)$_SESSION['foag_mm_csrf'],(string)($req['csrf'] ?? ''))) respond(403,['sucesso'=>false,'mensagem'=>'Sessão expirada. Recarregue a página.']);
 $action = $req['action'] ?? '';
 if (!in_array($action,['list','get','save','delete'],true)) respond(422,['sucesso'=>false,'mensagem'=>'Ação desconhecida.']);
 $user = (string) $_SESSION['codigo_usuario'];
-// Cada usuário acessa exclusivamente o próprio diretório, nunca um diretório enviado pelo navegador.
-if (!preg_match('/^[a-zA-Z0-9_-]{1,100}$/', $user)) respond(403,['sucesso'=>false,'mensagem'=>'Identificador de usuário inválido.']);
-$dir = __DIR__.'/../../json/usuarios/'.$user;
-if (!is_dir($dir)) respond(404,['sucesso'=>false,'mensagem'=>'Pasta do usuário não encontrada.']);
-$path = $dir.'/mapas_mentais.json';
-$f = fopen($path,'c+');
-if (!$f || !flock($f,LOCK_EX)) respond(500,['sucesso'=>false,'mensagem'=>'Não foi possível abrir o arquivo dos mapas.']);
-$contents = stream_get_contents($f);
-$db = json_decode($contents ?: '{"mapas":[]}',true);
-if (!is_array($db) || !is_array($db['mapas'] ?? null)) $db=['mapas'=>[]];
-$maps = $db['mapas'];
-$saveFile = static function(array $maps) use ($f): void {
- $data = json_encode(['mapas'=>array_values($maps)],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT);
- if ($data === false) respond(500,['sucesso'=>false,'mensagem'=>'Dados inválidos.']);
- rewind($f);
- if (!ftruncate($f,0) || fwrite($f,$data) !== strlen($data) || !fflush($f)) respond(500,['sucesso'=>false,'mensagem'=>'Erro ao salvar arquivo.']);
-};
+// Banco de dados = fonte principal, JSON espelho temporario das outras paginas.
+if (!preg_match('/^[A-Za-z0-9]{5}$/D',$user)) respond(403,['sucesso'=>false,'mensagem'=>'Usuario invalido.']);
+require_once __DIR__.'/../../includes/foag_mapa_pesquisa_mysql.php';
+$dir=__DIR__.'/../../json/usuarios/'.$user;
+if (!is_dir($dir)) respond(404,['sucesso'=>false,'mensagem'=>'Pasta do usuario nao encontrada.']);
+$path=$dir.'/mapas_mentais.json';
+try { $maps=foag6e_listar('mapas',$user); }
+catch (Throwable $e) { error_log('FOAG mapas DB leitura: '.$e->getMessage());respond(503,['sucesso'=>false,'mensagem'=>'Mapas indisponiveis no momento.']); }
 if ($action==='list') {
  $list = array_map(static fn($m)=>['id'=>$m['id'],'title'=>$m['title'],'updated_at'=>$m['updated_at'],'nodes'=>count($m['nodes'] ?? []),'mode'=>($m['mode'] ?? 'ai')],$maps);
  usort($list,static fn($a,$b)=>strcmp($b['updated_at'],$a['updated_at']));
@@ -44,8 +35,8 @@ if ($action==='get') {
 }
 if ($action==='delete') {
  if ($index===null) respond(404,['sucesso'=>false,'mensagem'=>'Mapa não encontrado.']);
- array_splice($maps,$index,1);
- $saveFile($maps);
+ try { foag6e_excluir('mapas',$user,$path,$id); }
+ catch(Throwable $e){error_log('FOAG mapas excluir: '.$e->getMessage()); respond(500,['sucesso'=>false,'mensagem'=>'Falha ao excluir o mapa.']);}
  respond(200,['sucesso'=>true]);
 }
 $data = $req['map'] ?? null;
@@ -90,5 +81,7 @@ elseif ($index===null) respond(404,['sucesso'=>false,'mensagem'=>'Mapa não enco
 $now=gmdate('c');
 $map=[ 'id'=>$id,'title'=>$title,'mode'=>($data['mode'] ?? 'ai'),'knowledge'=>$knowledge,'layout'=>$data['layout'],'depth'=>$data['depth'],'branches'=>$branches,'palette'=>$data['palette'],'include'=>$data['include'],'nodes'=>$nodes,'updated_at'=>$now,'created_at'=>$index!==null ? $maps[$index]['created_at'] : $now ];
 if ($index!==null) $maps[$index]=$map; else $maps[]=$map;
-$saveFile($maps);
-respond(200,['sucesso'=>true,'id'=>$id,'updated_at'=>$now]);
+try { $saved=foag6e_salvar_mapa($user,$path,$map); }
+catch(DomainException $e){respond(422,['sucesso'=>false,'mensagem'=>$e->getMessage()]);}
+catch(Throwable $e){error_log('FOAG mapas salvar: '.$e->getMessage()); respond(500,['sucesso'=>false,'mensagem'=>'Nao foi possivel salvar o mapa.']);}
+respond(200,['sucesso'=>true,'id'=>$saved['id'],'updated_at'=>$saved['updated_at']]);

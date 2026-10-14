@@ -170,22 +170,25 @@ $missing=array_values(array_diff($sources,$foundTypes));
 $description=mb_substr(trim((string)($organized['description']??'')),0,240);
 if($description==='') $description='Seleção de materiais encontrados na web para aprofundar o estudo.';
 $user=(string)$_SESSION['codigo_usuario'];
-if (preg_match('/^[a-zA-Z0-9_-]{1,100}$/',$user)) {
-  $dir=__DIR__.'/../../json/usuarios/'.$user;
-  if (is_dir($dir)) {
-    $path=$dir.'/pesquisas.json';
-    $fp=@fopen($path,'c+');
-    if($fp && flock($fp,LOCK_EX)){
-      $contents=stream_get_contents($fp);
-      $store=json_decode($contents?:'{}',true);
-      $history=is_array($store['pesquisas']??null)?$store['pesquisas']:[];
-      $history[]=['id'=>bin2hex(random_bytes(12)),'topic'=>$topic,'focus'=>$focus,'sources'=>$sources,'language'=>$language,'created_at'=>gmdate('c'),'description'=>$description,'results'=>$results,'missing'=>$missing];
-      $history=array_slice($history,-20);
-      $json=json_encode(['pesquisas'=>$history],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT|JSON_INVALID_UTF8_SUBSTITUTE);
-      if(is_string($json)){rewind($fp);ftruncate($fp,0);fwrite($fp,$json);fflush($fp);}
-      flock($fp,LOCK_UN);fclose($fp);
-    } elseif($fp)fclose($fp);
-  }
+$historySaved=false;
+try {
+    require_once __DIR__.'/../../includes/foag_mapa_pesquisa_mysql.php';
+    $user=foag6e_codigo($user);
+    $dir=__DIR__.'/../../json/usuarios/'.$user;
+    $entry=[
+        'id'=>bin2hex(random_bytes(12)), 'topic'=>$topic, 'focus'=>$focus,
+        'sources'=>$sources, 'language'=>$language, 'created_at'=>gmdate('c'),
+        'description'=>$description, 'results'=>$results, 'missing'=>$missing
+    ];
+    foag6e_salvar_pesquisa($user,$dir.'/pesquisas.json',$entry);
+    $historySaved=true;
+} catch(Throwable $e) {
+    // Nunca oculta os links ja produzidos pela IA em caso de falha ao salvar historico.
+    error_log('FOAG pesquisa MySQL salvamento: '.$e->getMessage());
 }
 $_SESSION['foag_research_last']=time();
-reply(200,['sucesso'=>true,'topic'=>$topic,'description'=>$description,'results'=>$results,'missing'=>$missing]);
+reply(200,[
+    'sucesso'=>true, 'topic'=>$topic, 'description'=>$description,
+    'results'=>$results, 'missing'=>$missing, 'historico_salvo'=>$historySaved,
+    'aviso'=>$historySaved ? '' : 'A pesquisa foi concluída, mas não foi salva no histórico. Copie os links antes de sair.'
+]);

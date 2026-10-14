@@ -123,6 +123,7 @@
     try{
       const data=await request('pesquisar.php',{topic,focus,sources,language:form.querySelector('input[name="language"]:checked').value,limit:Number($('rs-limit').value)});
       showResearch(data);
+      if(data.historico_salvo===false) info(data.aviso || 'Pesquisa concluída, mas histórico não salvo.',true);
     }catch(error){loading.hidden=true;if(current){results.hidden=false}else{empty.hidden=false};info(error.message || 'Ocorreu um erro na pesquisa.',true);}
     finally{toggleBusy(false)}
   });
