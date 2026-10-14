@@ -1,5 +1,8 @@
 <?php
 session_start();
+// FOAG MySQL - Estudos 6A (mantem JSON como espelho temporario).
+require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
+
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -309,7 +312,7 @@ $materiasData = [
 if (file_exists($arquivoMaterias)) {
     $dados =
         json_decode(
-            file_get_contents($arquivoMaterias),
+            foag_est_ler_texto($codigoUsuario, 'materias', $arquivoMaterias),
             true
         );
 
@@ -431,8 +434,7 @@ foagOrdenarMaterias(
 );
 
 $salvou =
-    file_put_contents(
-        $arquivoMaterias,
+    foag_est_salvar_texto($codigoUsuario, 'materias', $arquivoMaterias,
         json_encode(
             $materiasData,
             JSON_PRETTY_PRINT |
@@ -474,9 +476,7 @@ if (
 
         $pomodoro =
             json_decode(
-                file_get_contents(
-                    $arquivoPomodoro
-                ),
+                foag_est_ler_texto($codigoUsuario, 'pomodoro', $arquivoPomodoro),
                 true
             );
 
@@ -522,8 +522,7 @@ if (
 
             unset($sessao);
 
-            file_put_contents(
-                $arquivoPomodoro,
+            foag_est_salvar_texto($codigoUsuario, 'pomodoro', $arquivoPomodoro,
                 json_encode(
                     $pomodoro,
                     JSON_PRETTY_PRINT |

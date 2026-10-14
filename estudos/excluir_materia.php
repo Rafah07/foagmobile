@@ -1,6 +1,9 @@
 <?php
 
 session_start();
+// FOAG MySQL - Estudos 6A (mantem JSON como espelho temporario).
+require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
+
 
 header(
     'Content-Type: application/json; charset=utf-8'
@@ -850,6 +853,14 @@ fclose(
     $handleMaterias
 );
 
+
+// FOAG Estudos 6A: exclusao usa fopen/flock legado. Atualiza MySQL
+// apenas apos a gravacao ter sido concluida no arquivo.
+if (!foag_est_sincronizar_legado($codigoUsuario, 'materias', $arquivoMaterias)) {
+    http_response_code(500);
+    echo json_encode(['sucesso'=>false,'mensagem'=>'Nao foi possivel sincronizar a exclusao no MySQL.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 // ======================================
 // RESPOSTA

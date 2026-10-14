@@ -1,19 +1,19 @@
 {
     "disciplines": [
         "Geral",
-        "matematica",
-        "biologia",
-        "geografia",
-        "Quimica",
-        "Filosofia",
-        "Ed. fisica",
-        "Fisica",
-        "Português",
-        "Sociologia",
+        "ADS",
         "Artes",
-        "Inglês",
+        "Biologia",
+        "Ed. fisica",
+        "Filosofia",
+        "Fisica",
+        "Geografia",
         "Historia",
-        "ADS"
+        "Inglês",
+        "Matematica",
+        "Português",
+        "Quimica",
+        "Sociologia"
     ],
     "sessions": [
         {
@@ -103,6 +103,14 @@
             "mode": "focus",
             "source": "cronometro",
             "discipline": "Quimica"
+        },
+        {
+            "id": "f5346ef1-84da-4c88-a786-cea3dbb8b5a4",
+            "ts": 1791951975086,
+            "minutes": 1,
+            "mode": "focus",
+            "source": "cronometro",
+            "discipline": "Artes"
         }
     ],
     "goals": {
