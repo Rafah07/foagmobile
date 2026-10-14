@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 
 session_start();
 
@@ -835,6 +837,8 @@ if (
 }
 
 
+$flashcardsData = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
+
 $flashcardsData[
     'baralhos'
 ][] =
@@ -863,11 +867,7 @@ if (
 }
 
 if (
-    file_put_contents(
-        $arquivoFlashcards,
-        $json,
-        LOCK_EX
-    ) === false
+    foag_flash_salvar($codigoUsuario, $arquivoFlashcards, $json) === false
 ) {
 
     foagResponder(

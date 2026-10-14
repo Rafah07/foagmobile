@@ -91,9 +91,14 @@
                     "id": "CARD_1EAE1A29",
                     "pergunta": "Como calcular a área de um retângulo?",
                     "resposta": "Multiplique base pela altura: A = b × h.",
-                    "acertos": 0,
+                    "acertos": 1,
                     "erros": 0,
-                    "revisoes": [],
+                    "revisoes": [
+                        {
+                            "ts": 1791953074150,
+                            "resultado": "acerto"
+                        }
+                    ],
                     "criado_em": "2026-10-11 23:44:19"
                 },
                 {
@@ -101,17 +106,27 @@
                     "pergunta": "Como calcular o perímetro de um quadrado de lado 5 cm?",
                     "resposta": "P = 4 × 5 = 20 cm.",
                     "acertos": 0,
-                    "erros": 0,
-                    "revisoes": [],
+                    "erros": 1,
+                    "revisoes": [
+                        {
+                            "ts": 1791953075900,
+                            "resultado": "erro"
+                        }
+                    ],
                     "criado_em": "2026-10-11 23:44:19"
                 },
                 {
                     "id": "CARD_62103349",
                     "pergunta": "Qual é a fórmula da área de um triângulo?",
                     "resposta": "A = (base × altura)/2.",
-                    "acertos": 0,
+                    "acertos": 1,
                     "erros": 0,
-                    "revisoes": [],
+                    "revisoes": [
+                        {
+                            "ts": 1791953077674,
+                            "resultado": "acerto"
+                        }
+                    ],
                     "criado_em": "2026-10-11 23:44:19"
                 },
                 {
@@ -119,8 +134,13 @@
                     "pergunta": "O que diz o teorema de Pitágoras?",
                     "resposta": "Em um triângulo retângulo, a² + b² = c², com c sendo a hipotenusa.",
                     "acertos": 0,
-                    "erros": 0,
-                    "revisoes": [],
+                    "erros": 1,
+                    "revisoes": [
+                        {
+                            "ts": 1791953079585,
+                            "resultado": "erro"
+                        }
+                    ],
                     "criado_em": "2026-10-11 23:44:19"
                 },
                 {
@@ -152,9 +172,9 @@
                 }
             ],
             "estatisticas": {
-                "acertos": 0,
-                "erros": 0,
-                "revisoes": 0
+                "acertos": 2,
+                "erros": 2,
+                "revisoes": 4
             },
             "criado_em": "2026-10-11 23:44:19"
         },
@@ -2622,6 +2642,237 @@
                     "url": "https://naturalhistory.si.edu/events/festivals-and-event-series/pollinators-plants"
                 }
             ]
+        },
+        {
+            "id": "BAR_89DBA048",
+            "nome": "Mitose: etapas e funções",
+            "materia": "Biologia",
+            "descricao": "Revise as etapas da mitose, o destino dos cromossomos e seu papel no ciclo celular e nos tecidos.",
+            "cor": "#0ea42c",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CAR_05E2A001",
+                    "pergunta": "O que a mitose divide diretamente em uma célula eucariótica?",
+                    "resposta": "A mitose divide o núcleo, distribuindo os cromossomos duplicados em dois núcleos-filhos. A divisão do citoplasma ocorre na citocinese.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "www.genome.gov",
+                    "fonte_url": "https://www.genome.gov/es/genetics-glossary/Mitosis"
+                },
+                {
+                    "id": "CAR_67B07B49",
+                    "pergunta": "Em que fase do ciclo celular o DNA é duplicado antes da mitose?",
+                    "resposta": "Na fase S da interfase. A duplicação do DNA ocorre antes da mitose, não durante ela.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_A084E396",
+                    "pergunta": "Qual mudança característica ocorre com os cromossomos na prófase?",
+                    "resposta": "Eles se condensam e ficam mais visíveis; ao mesmo tempo, o fuso mitótico começa a se organizar.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_857646A6",
+                    "pergunta": "O que acontece na prometáfase que permite a movimentação dos cromossomos?",
+                    "resposta": "O envoltório nuclear se desorganiza e as fibras do fuso se ligam aos cromossomos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_38EA5055",
+                    "pergunta": "Qual é a posição dos cromossomos durante a metáfase?",
+                    "resposta": "Eles se alinham no centro da célula, formando a placa metafásica.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_A34D8973",
+                    "pergunta": "Que evento da anáfase garante que as cromátides-irmãs sigam para lados opostos?",
+                    "resposta": "As cromátides-irmãs se separam e são puxadas pelas fibras do fuso em direção a polos opostos da célula.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_C1ED4E7F",
+                    "pergunta": "O que ocorre com os núcleos e os cromossomos durante a telófase?",
+                    "resposta": "Formam-se novamente dois núcleos, e os cromossomos começam a se descondensar.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_F9D9434E",
+                    "pergunta": "Qual é a diferença entre mitose e citocinese?",
+                    "resposta": "A mitose separa os cromossomos em dois núcleos; a citocinese divide o citoplasma e completa a separação das células.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "www.genome.gov",
+                    "fonte_url": "https://www.genome.gov/es/genetics-glossary/Mitosis"
+                },
+                {
+                    "id": "CAR_53FDFB4C",
+                    "pergunta": "Por que alguns materiais apresentam quatro etapas da mitose e outros apresentam cinco?",
+                    "resposta": "Alguns materiais agrupam a prometáfase com a prófase. Quando ela é contada separadamente, as etapas são prófase, prometáfase, metáfase, anáfase e telófase.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_AA738084",
+                    "pergunta": "Após a mitose e a citocinese, como o número de cromossomos das células-filhas costuma se comparar ao da célula inicial?",
+                    "resposta": "Cada célula-filha costuma ter um conjunto de cromossomos equivalente ao da célula inicial.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_88FD2073",
+                    "pergunta": "Por que a mitose é importante para a renovação de um tecido?",
+                    "resposta": "Ela permite produzir novas células que substituem células desgastadas ou perdidas, contribuindo para a renovação e o reparo dos tecidos.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_962324CC",
+                    "pergunta": "Uma célula está com cromossomos alinhados no centro e cromátides-irmãs ainda unidas. Em que etapa está?",
+                    "resposta": "Na metáfase: os cromossomos estão alinhados no centro e as cromátides-irmãs ainda não se separaram.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_1C80018F",
+                    "pergunta": "Uma célula apresenta dois núcleos em formação, mas o citoplasma ainda não se dividiu. Qual etapa nuclear ocorreu e o que falta?",
+                    "resposta": "Ocorreu a telófase; falta a citocinese, que dividirá o citoplasma e completará a separação celular.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "www.genome.gov",
+                    "fonte_url": "https://www.genome.gov/es/genetics-glossary/Mitosis"
+                },
+                {
+                    "id": "CAR_F4301403",
+                    "pergunta": "Em que aspecto a mitose difere da meiose quanto ao número de cromossomos nas células resultantes?",
+                    "resposta": "A mitose geralmente conserva nas células-filhas o número de cromossomos da célula inicial; a meiose produz células com metade desse número.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+                },
+                {
+                    "id": "CAR_0A358CB2",
+                    "pergunta": "A afirmação “as células-filhas da mitose são sempre geneticamente idênticas” é totalmente precisa?",
+                    "resposta": "Não. Elas costumam ser geneticamente equivalentes, mas erros de replicação ou outras alterações genéticas podem gerar diferenças.",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 06:40:20",
+                    "fonte_titulo": "openstax.org",
+                    "fonte_url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "gerado_por_ia": true,
+            "criado_em": "2026-10-14 06:40:20",
+            "fontes_ia": [
+                {
+                    "titulo": "openstax.org",
+                    "url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+                },
+                {
+                    "titulo": "openstax.org",
+                    "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+                },
+                {
+                    "titulo": "www.genome.gov",
+                    "url": "https://www.genome.gov/es/genetics-glossary/Mitosis"
+                },
+                {
+                    "titulo": "www.genome.gov",
+                    "url": "https://www.genome.gov/genetics-glossary/Mitosis"
+                },
+                {
+                    "titulo": "openstax.org",
+                    "url": "https://openstax.org/books/biology-ap-courses/pages/10-2-the-cell-cycle"
+                },
+                {
+                    "titulo": "openstax.org",
+                    "url": "https://openstax.org/books/anatomy-and-physiology/pages/3-5-cell-growth-and-division"
+                },
+                {
+                    "titulo": "openstax.org",
+                    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-5-cell-growth-and-division"
+                },
+                {
+                    "titulo": "www.genome.gov",
+                    "url": "https://www.genome.gov/es/genetics-glossary/Ciclo-celular"
+                }
+            ]
+        },
+        {
+            "id": "BAR_B0D6F6A7",
+            "nome": "zzzzzzzzz",
+            "materia": "ADS",
+            "descricao": "z",
+            "cor": "#38a5ff",
+            "icone": "fa-laptop-code",
+            "cartoes": [],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-14 06:49:04"
         }
     ]
 }

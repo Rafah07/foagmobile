@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/foag_flashcards_documento.php';
+
 
 session_start();
 // FOAG MySQL - Estudos 6A (mantem JSON como espelho temporario).
@@ -859,6 +861,13 @@ fclose(
 if (!foag_est_sincronizar_legado($codigoUsuario, 'materias', $arquivoMaterias)) {
     http_response_code(500);
     echo json_encode(['sucesso'=>false,'mensagem'=>'Nao foi possivel sincronizar a exclusao no MySQL.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// FOAG 6B: materia removida, preservar sincronizacao dos baralhos tambem.
+if (is_file($arquivoFlashcards) && !foag_flash_sincronizar_legado($codigoUsuario,$arquivoFlashcards)) {
+    http_response_code(500);
+    echo json_encode(['sucesso'=>false,'mensagem'=>'Matéria removida, mas a sincronização dos Flashcards falhou. Não repita a exclusão; restaure do backup ou solicite correção.'],JSON_UNESCAPED_UNICODE);
     exit;
 }
 

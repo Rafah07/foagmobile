@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/foag_flashcards_documento.php';
+
 session_start();
 // FOAG MySQL - Estudos 6A (mantem JSON como espelho temporario).
 require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
@@ -143,6 +145,9 @@ if (
         [];
 
 }
+
+// FOAG 6B: Flashcards vêm do MySQL.
+$flashcardsData = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">

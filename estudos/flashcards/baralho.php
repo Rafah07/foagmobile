@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 
 session_start();
 
@@ -111,6 +113,9 @@ if (
 
 
 // ======================================
+// FOAG 6B: usa dados atuais do MySQL
+$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
+
 // ENCONTRAR BARALHO
 // ======================================
 

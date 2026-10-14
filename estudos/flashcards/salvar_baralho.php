@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 
 session_start();
 
@@ -372,6 +374,9 @@ if (
 
 
 // ======================================
+// Dados mais recentes do MySQL
+$flashcardsData = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
+
 // VERIFICAR BARALHO DUPLICADO
 // ======================================
 
@@ -534,11 +539,7 @@ if ($json === false) {
 // ======================================
 
 $resultado =
-    file_put_contents(
-        $arquivoFlashcards,
-        $json,
-        LOCK_EX
-    );
+    foag_flash_salvar($codigoUsuario, $arquivoFlashcards, $json);
 
 
 if ($resultado === false) {

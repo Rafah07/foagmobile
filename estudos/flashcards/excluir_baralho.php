@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 function resposta($codigo, $mensagem, $sucesso = false) {
@@ -16,7 +18,7 @@ if (!is_file($arquivo)) resposta(404, 'Dados de flashcards não encontrados.');
 $handle = fopen($arquivo, 'r+');
 if (!$handle) resposta(500, 'Não foi possível abrir os dados.');
 if (!flock($handle, LOCK_EX)) { fclose($handle); resposta(500, 'Não foi possível bloquear os dados.'); }
-$dados = json_decode(stream_get_contents($handle), true);
+$dados = foag_flash_ler((string) $_SESSION['codigo_usuario'], $arquivo);
 if (!is_array($dados) || !isset($dados['baralhos']) || !is_array($dados['baralhos'])) {
     flock($handle, LOCK_UN); fclose($handle); resposta(500, 'Arquivo de flashcards inválido.');
 }
@@ -28,7 +30,7 @@ if ($indice === null) { flock($handle, LOCK_UN); fclose($handle); resposta(404, 
 array_splice($dados['baralhos'], $indice, 1);
 $json = json_encode($dados, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 rewind($handle);
-$ok = $json !== false && fwrite($handle, $json) === strlen($json) && ftruncate($handle, strlen($json));
+$ok = is_string($json) && foag_flash_salvar_bloqueado((string) $_SESSION['codigo_usuario'], $handle, $json);
 fflush($handle);
 flock($handle, LOCK_UN);
 fclose($handle);

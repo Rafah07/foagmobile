@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 
 session_start();
 
@@ -275,6 +277,8 @@ $flashcardsData =
         true
     );
 
+$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
+
 
 if (
     !is_array($flashcardsData) ||
@@ -493,28 +497,8 @@ if ($json === false) {
 // SALVAR
 // ======================================
 
-rewind($handle);
-
-ftruncate(
-    $handle,
-    0
-);
-
-
-$resultado =
-    fwrite(
-        $handle,
-        $json
-    );
-
-
-fflush($handle);
-
-flock(
-    $handle,
-    LOCK_UN
-);
-
+$resultado = foag_flash_salvar_bloqueado($codigoUsuario,$handle,$json);
+flock($handle, LOCK_UN);
 fclose($handle);
 
 

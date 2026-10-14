@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 
 session_start();
 
@@ -121,6 +123,9 @@ if (
         [];
 
 }
+// FOAG 6B: MySQL e a fonte principal dos baralhos.
+$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
+
 
 
 // ======================================

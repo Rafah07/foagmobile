@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 session_start();
 
 if (empty($_SESSION['codigo_usuario'])) {
@@ -30,10 +32,7 @@ $materiasData = carregarJsonQuiz(
     ['materias' => []]
 );
 
-$flashcardsData = carregarJsonQuiz(
-    $pastaUsuario . '/flashcards.json',
-    ['baralhos' => []]
-);
+$flashcardsData = foag_flash_ler($codigoUsuario, $pastaUsuario . '/flashcards.json');
 
 $agendaData = carregarJsonQuiz(
     $pastaUsuario . '/agenda.json',

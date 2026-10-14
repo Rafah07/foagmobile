@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+
 session_start();
 
 header('Content-Type: application/json; charset=utf-8');
@@ -115,9 +117,7 @@ if (!$materiaEncontrada) {
     exit;
 }
 
-$flashcardsData = file_exists($arquivoFlashcards)
-    ? json_decode(file_get_contents($arquivoFlashcards), true)
-    : ['baralhos' => []];
+$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
 
 if (!is_array($flashcardsData)) {
     $flashcardsData = ['baralhos' => []];
@@ -241,11 +241,7 @@ if ($json === false) {
 }
 
 if (
-    file_put_contents(
-        $arquivoFlashcards,
-        $json,
-        LOCK_EX
-    ) === false
+    foag_flash_salvar($codigoUsuario, $arquivoFlashcards, $json) === false
 ) {
     http_response_code(500);
     echo json_encode([

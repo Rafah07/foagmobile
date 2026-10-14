@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/foag_flashcards_documento.php';
+
 session_start();
 // FOAG MySQL - Estudos 6A (mantem JSON como espelho temporario).
 require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
@@ -546,13 +548,7 @@ if (
 
     if (file_exists($arquivoFlashcards)) {
 
-        $flashcards =
-            json_decode(
-                file_get_contents(
-                    $arquivoFlashcards
-                ),
-                true
-            );
+        $flashcards = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
 
         if (
             is_array($flashcards) &&
@@ -585,16 +581,14 @@ if (
 
             unset($baralho);
 
-            file_put_contents(
-                $arquivoFlashcards,
-                json_encode(
-                    $flashcards,
-                    JSON_PRETTY_PRINT |
-                    JSON_UNESCAPED_UNICODE |
-                    JSON_UNESCAPED_SLASHES
-                ),
-                LOCK_EX
-            );
+            if (!foag_flash_salvar($codigoUsuario,$arquivoFlashcards,foag_est_json($flashcards))) {
+                http_response_code(500);
+                echo json_encode([
+                    'sucesso' => false,
+                    'mensagem' => 'A materia foi atualizada, mas os baralhos nao foram sincronizados. Nao repita a operacao antes de conferir os dados.'
+                ], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
 
         }
 
