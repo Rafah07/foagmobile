@@ -18,26 +18,16 @@ if (!is_dir($pastaUsuario)) {
     exit('Pasta do usuário não encontrada.');
 }
 
-function carregarJsonQuiz($arquivo, $padrao) {
-    if (!file_exists($arquivo)) {
-        return $padrao;
-    }
-
-    $dados = json_decode(file_get_contents($arquivo), true);
-    return is_array($dados) ? $dados : $padrao;
-}
-
-$materiasData = carregarJsonQuiz(
-    $pastaUsuario . '/materias.json',
-    ['materias' => []]
-);
-
+// Etapa 6C: ler dados das fontes MySQL, mantendo os espelhos JSON legados.
+require_once __DIR__ . '/../../includes/foag_documentos.php';
+$materiasData = foag_est_ler($codigoUsuario, 'materias', $pastaUsuario . '/materias.json');
 $flashcardsData = foag_flash_ler($codigoUsuario, $pastaUsuario . '/flashcards.json');
+$agendaData = foag_doc_carregar($codigoUsuario, 'agenda', $pastaUsuario . '/agenda.json');
 
-$agendaData = carregarJsonQuiz(
-    $pastaUsuario . '/agenda.json',
-    ['notas' => []]
-);
+// Token vinculado à sessão para impedir gravações por sites externos.
+if (empty($_SESSION['foag_quiz_csrf'])) {
+    $_SESSION['foag_quiz_csrf'] = bin2hex(random_bytes(32));
+}
 
 if (!isset($materiasData['materias']) || !is_array($materiasData['materias'])) {
     $materiasData['materias'] = [];
@@ -93,7 +83,9 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
         window.QUIZ_CONFIG = {
             saveReviewUrl: 'salvar_flashcards_revisao.php',
             aiEndpoint: 'gerar_quiz.php',
-            analysisEndpoint: 'analisar_resultado.php'
+            analysisEndpoint: 'analisar_resultado.php',
+            saveAttemptUrl: 'salvar_tentativa.php',
+            csrfToken: <?= json_encode($_SESSION['foag_quiz_csrf'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
         };
     </script>
 <link rel="stylesheet" href="menu_cabecalho_foag.css?v=20261012-3">
@@ -413,6 +405,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
                             <p id="result-description">
                                 Veja seu desempenho e transforme seus erros em uma nova revisão.
                             </p>
+                            <p id="quiz-save-status" class="inline-alert" role="status" aria-live="polite" hidden></p>
                         </div>
 
                         <div class="result-stats">

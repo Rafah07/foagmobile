@@ -2873,6 +2873,43 @@
                 "revisoes": 0
             },
             "criado_em": "2026-10-14 06:49:04"
+        },
+        {
+            "id": "BAR_136883D6",
+            "nome": "Revisão do Quiz - 14/10/2026",
+            "materia": "Biologia",
+            "descricao": "Flashcards criados automaticamente a partir das questões erradas no Quiz.",
+            "cor": "#0ea42c",
+            "icone": "fa-dna",
+            "cartoes": [
+                {
+                    "id": "CARD_7A999953",
+                    "pergunta": "Qual é a principal função dos ribossomos?",
+                    "resposta": "Sintetizar proteínas usando informações do RNA mensageiro",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 07:03:16",
+                    "origem": "quiz"
+                },
+                {
+                    "id": "CARD_419ACC36",
+                    "pergunta": "Em que estrutura ocorre a fotossíntese nas células vegetais que realizam esse processo?",
+                    "resposta": "Nos cloroplastos",
+                    "acertos": 0,
+                    "erros": 0,
+                    "revisoes": [],
+                    "criado_em": "2026-10-14 07:03:16",
+                    "origem": "quiz"
+                }
+            ],
+            "estatisticas": {
+                "acertos": 0,
+                "erros": 0,
+                "revisoes": 0
+            },
+            "criado_em": "2026-10-14 07:03:16",
+            "origem": "quiz"
         }
     ]
 }

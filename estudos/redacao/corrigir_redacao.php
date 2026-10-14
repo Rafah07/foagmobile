@@ -2013,39 +2013,36 @@ $calibracao = [
 // SAÍDA
 // =========================================================
 
-foagResponder(
-    200,
-    [
-        'sucesso' =>
-            true,
-
-        'correcao' => [
-            'nota_total' =>
-                $notaTotal,
-
-            'titulo_resultado' =>
-                $tituloResultado,
-
-            'resumo' =>
-                $resumo,
-
-            'competencias' =>
-                $competenciasFinais,
-
-            'pontos_fortes' =>
-                $pontosFortes,
-
-            'melhorias' =>
-                $melhorias,
-
-            'observacoes' =>
-                $observacoes,
-
-            'situacao' =>
-                $situacaoFinal,
-
-            'calibracao' =>
-                $calibracao
-        ]
-    ]
-);
+// HISTORICO MYSQL: copia imutavel de texto + avaliacao.
+// Mesmo se o banco estiver indisponivel, devolvemos o resultado ja calculado
+// pela IA para nao obrigar o estudante a pagar por uma nova correcao.
+$correcaoFinal = [
+    'nota_total' => $notaTotal,
+    'titulo_resultado' => $tituloResultado,
+    'resumo' => $resumo,
+    'competencias' => $competenciasFinais,
+    'pontos_fortes' => $pontosFortes,
+    'melhorias' => $melhorias,
+    'observacoes' => $observacoes,
+    'situacao' => $situacaoFinal,
+    'calibracao' => $calibracao
+];
+$historicoSalvo = false;
+try {
+    require_once __DIR__ . '/../../includes/foag_redacao_mysql.php';
+    foag_red_salvar_correcao((string)$_SESSION['codigo_usuario'],[
+        'id'=>(string)($dados['id']??''),
+        'tema'=>$tema,
+        'titulo'=>$titulo,
+        'texto'=>$texto
+    ],$correcaoFinal);
+    $historicoSalvo=true;
+} catch (Throwable $e) {
+    error_log('FOAG Redacao: historico da correcao nao foi salvo: '.$e->getMessage());
+}
+foagResponder(200,[
+    'sucesso'=>true,
+    'correcao'=>$correcaoFinal,
+    'historico_salvo'=>$historicoSalvo,
+    'aviso'=>$historicoSalvo?null:'Correção concluída, mas não foi possível salvar no histórico do banco.'
+]);

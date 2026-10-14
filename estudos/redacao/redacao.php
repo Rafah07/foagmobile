@@ -16,43 +16,15 @@ if (!is_dir($pastaUsuario)) {
     exit('Pasta do usuário não encontrada.');
 }
 
-$arquivoRedacoes = $pastaUsuario . '/redacoes.json';
-
-$redacoesData = [
-    'rascunhos' => []
-];
-
-if (file_exists($arquivoRedacoes)) {
-    $dados = json_decode(
-        file_get_contents($arquivoRedacoes),
-        true
-    );
-
-    if (is_array($dados)) {
-        $redacoesData = $dados;
-    }
+// A importacao dos rascunhos em SQL deve ser executada ANTES de instalar este PHP.
+require_once __DIR__ . '/../../includes/foag_redacao_mysql.php';
+try {
+    $ultimoRascunho = foag_red_ultimo((string)$codigoUsuario);
+} catch (Throwable $e) {
+    error_log('FOAG Redacao leitura MySQL: ' . $e->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar seus rascunhos agora. Tente novamente mais tarde.');
 }
-
-if (
-    !isset($redacoesData['rascunhos']) ||
-    !is_array($redacoesData['rascunhos'])
-) {
-    $redacoesData['rascunhos'] = [];
-}
-
-usort(
-    $redacoesData['rascunhos'],
-    function ($a, $b) {
-        return strcmp(
-            (string)($b['atualizado_em'] ?? ''),
-            (string)($a['atualizado_em'] ?? '')
-        );
-    }
-);
-
-$ultimoRascunho =
-    $redacoesData['rascunhos'][0]
-    ?? null;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">

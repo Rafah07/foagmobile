@@ -31,8 +31,72 @@
         selectedNoteKeys: new Set(),
         selectedFlashcardKeys: new Set(),
         expandedContentType: null,
-        recommendedSites: []
+        recommendedSites: [],
+        tentativaId: null,
+        finalizarPromise: null,
+        terminando: false
     };
+
+    // Persistência de tentativas no MySQL; nenhum ponto/estrela é concedido aqui.
+    async function registrarQuiz(acao, dados) {
+        const resposta = await fetch(window.QUIZ_CONFIG.saveAttemptUrl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-FOAG-CSRF': window.QUIZ_CONFIG.csrfToken
+            },
+            body: JSON.stringify({ acao, ...dados })
+        });
+        const corpo = await resposta.json().catch(() => null);
+        if (!resposta.ok || !corpo?.sucesso) {
+            throw new Error(corpo?.mensagem || 'Não foi possível gravar o Quiz no banco.');
+        }
+        return corpo;
+    }
+
+    function dadosQuestaoParaBanco(questao) {
+        return {
+            id: String(questao.id),
+            type: questao.type,
+            question: questao.question,
+            options: questao.options,
+            correctIndex: questao.correctIndex,
+            correctText: questao.correctText,
+            explanation: questao.explanation,
+            topic: questao.topic,
+            difficulty: questao.difficulty,
+            source: questao.source,
+            sourceType: questao.sourceType,
+            sourceTitle: questao.sourceTitle,
+            sourceUrl: questao.sourceUrl
+        };
+    }
+
+    async function iniciarTentativaNoBanco(config, questoes, origem = 'normal') {
+        const retorno = await registrarQuiz('iniciar', {
+            configuracao: {
+                materia: config.subjectLabel,
+                dificuldade: config.difficulty,
+                formato: config.type,
+                origem
+            },
+            questoes: questoes.map(dadosQuestaoParaBanco)
+        });
+        return retorno.id;
+    }
+
+    async function registrarDiagnostico(analise, tentativaId, gravacaoConclusao) {
+        if (!tentativaId) return;
+        // O diagnóstico só deve ser gravado depois das respostas.
+        if (!(await gravacaoConclusao)) return;
+        try {
+            await registrarQuiz('diagnostico', { id: tentativaId, diagnostico: analise });
+        } catch (erro) {
+            console.error('FOAG Quiz - falha ao salvar diagnóstico:', erro);
+            toast('O diagnóstico foi exibido, mas não foi salvo no histórico.', 'error');
+        }
+    }
 
     const COLLAPSED_CONTENT_LIMIT = 3;
 
@@ -880,6 +944,11 @@
             state.locked = false;
 
             if (!state.questions.length) throw new Error('Não foi possível criar questões com os conteúdos selecionados.');
+            // Não iniciar um Quiz sem registro persistido no servidor.
+            const tentativaId = await iniciarTentativaNoBanco(config, state.questions);
+            state.tentativaId = tentativaId;
+            state.finalizarPromise = null;
+            state.terminando = false;
 
             el('quiz-subject-badge').textContent =
                 config.subjectLabel;
@@ -1028,7 +1097,7 @@
     }
 
     function nextQuestion() {
-        if (!state.locked) return;
+        if (!state.locked || state.terminando) return;
         state.current += 1;
         if (state.current >= state.questions.length) finishQuiz();
         else renderQuestion();
@@ -1125,9 +1194,10 @@
             'Nos tópicos das questões que você errou.';
     }
 
-    async function requestPerformanceAnalysis() {
+    async function requestPerformanceAnalysis(tentativaId, gravacaoConclusao) {
         const fallback =
             buildLocalPerformanceAnalysis();
+        let analiseFinal = fallback;
 
         renderPerformanceAnalysis(
             fallback
@@ -1149,6 +1219,7 @@
             el('performance-analysis-content').hidden =
                 false;
 
+            void registrarDiagnostico(fallback, tentativaId, gravacaoConclusao);
             return;
         }
 
@@ -1253,6 +1324,7 @@
             renderPerformanceAnalysis(
                 data.analise
             );
+            analiseFinal = data.analise;
 
         } catch {
             // Mantém o diagnóstico local caso a análise por IA falhe.
@@ -1261,6 +1333,7 @@
             );
 
         } finally {
+            void registrarDiagnostico(analiseFinal, tentativaId, gravacaoConclusao);
             loading.hidden =
                 true;
 
@@ -1398,6 +1471,26 @@
     }
 
     function finishQuiz() {
+        if (state.terminando) return;
+        state.terminando = true;
+        el('next-question').disabled = true;
+        const tentativaId = state.tentativaId;
+        const indicesRespondidos = state.answers.map((resposta) => resposta.selectedIndex);
+        setAlert(el('quiz-save-status'), 'Salvando resultado no banco de dados...');
+        const gravacaoConclusao = registrarQuiz('concluir', {
+            id: tentativaId,
+            respostas: indicesRespondidos
+        }).then((retorno) => {
+            setAlert(el('quiz-save-status'), 'Resultado salvo no MySQL.', 'success');
+            return retorno;
+        }).catch((erro) => {
+            console.error('FOAG Quiz - falha na gravação:', erro);
+            setAlert(el('quiz-save-status'), 'Não foi possível salvar este resultado. Verifique a conexão antes de sair.', 'error');
+            toast('Resultado exibido, mas não salvo no MySQL. Verifique a conexão.', 'error');
+            return null;
+        });
+        state.finalizarPromise = gravacaoConclusao;
+
         const total = state.questions.length;
         const correct = state.answers.filter((answer) => answer?.correct).length;
         const wrong = total - correct;
@@ -1449,27 +1542,40 @@
         renderStudySites();
 
         showScreen('result');
-        requestPerformanceAnalysis();
+        void requestPerformanceAnalysis(tentativaId, gravacaoConclusao);
     }
 
-    function retryWrong() {
+    async function retryWrong() {
         const wrong = getWrongAnswers();
         if (!wrong.length) {
             toast('Você não tem questões erradas para refazer.', 'success');
             return;
         }
 
-        state.questions = wrong.map((answer) => ({
+        const novasQuestoes = wrong.map((answer) => ({
             ...answer.question,
             id: `retry_${answer.question.id}_${Date.now()}`
         }));
-        state.current = 0;
-        state.answers = [];
-        state.selectedAnswer = null;
-        state.locked = false;
-        el('quiz-title').textContent = 'Revisão dos erros';
-        showScreen('quiz');
-        renderQuestion();
+        const botao = el('retry-wrong');
+        botao.disabled = true;
+        try {
+            const tentativaId = await iniciarTentativaNoBanco(state.config, novasQuestoes, 'revisao_erros');
+            state.questions = novasQuestoes;
+            state.tentativaId = tentativaId;
+            state.finalizarPromise = null;
+            state.terminando = false;
+            state.current = 0;
+            state.answers = [];
+            state.selectedAnswer = null;
+            state.locked = false;
+            el('quiz-title').textContent = 'Revisão dos erros';
+            showScreen('quiz');
+            renderQuestion();
+        } catch (erro) {
+            toast(erro?.message || 'Não foi possível registrar a revisão.', 'error');
+        } finally {
+            botao.disabled = false;
+        }
     }
 
     function buildReviewCards() {
@@ -1602,6 +1708,9 @@
         state.locked = false;
         state.expandedContentType = null;
         state.recommendedSites = [];
+        state.tentativaId = null;
+        state.finalizarPromise = null;
+        state.terminando = false;
 
         const studySitesSection =
             el('study-sites-section');

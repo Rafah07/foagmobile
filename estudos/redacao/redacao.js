@@ -810,6 +810,10 @@
                 );
             }
 
+            if (result.historico_salvo === false) {
+                toast(result.aviso || 'Correção exibida, mas histórico não foi salvo.', 'error');
+            }
+
             state.lastCorrection =
                 result.correcao;
 
