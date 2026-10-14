@@ -664,3 +664,46 @@ body.dark-mode .rank-full-item .posicao .numero {
     background: #0f1b2d !important;
     color: #d9e6f2 !important;
 }
+
+/* =====================================================
+   CORREÇÃO — CARD "SUAS ESTRELAS" NO DARK MODE
+===================================================== */
+
+body.dark-mode .ranking-header-estrelas,
+body.dark-mode .ranking-header .ranking-header-estrelas {
+    background: #122033 !important;
+    background-color: #122033 !important;
+    background-image: none !important;
+    border: 1px solid #283b50 !important;
+    box-shadow: none !important;
+}
+
+/* Label "SUAS ESTRELAS" */
+body.dark-mode .ranking-header-estrelas .header-estrelas-label {
+    color: #94a7b8 !important;
+    -webkit-text-fill-color: #94a7b8 !important;
+}
+
+/* Valor (o 2000) */
+body.dark-mode .ranking-header-estrelas .header-estrelas-valor {
+    color: #e6eef7 !important;
+    -webkit-text-fill-color: #e6eef7 !important;
+}
+
+/* ÍCONE DA ESTRELA — força o dourado e remove qualquer override */
+body.dark-mode .ranking-header-estrelas .header-estrelas-valor i,
+body.dark-mode .ranking-header-estrelas .header-estrelas-valor i::before,
+body.dark-mode .ranking-header-estrelas .header-estrelas-valor i.fa-star,
+body.dark-mode .ranking-header-estrelas .header-estrelas-valor i.fa-solid,
+body.dark-mode #headerResumoIcone {
+    color: #f3bd18 !important;
+    -webkit-text-fill-color: #f3bd18 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Linha "Estrelas • Nacional" */
+body.dark-mode .ranking-header-estrelas small {
+    color: #94a7b8 !important;
+    -webkit-text-fill-color: #94a7b8 !important;
+}
