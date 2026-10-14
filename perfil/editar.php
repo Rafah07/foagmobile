@@ -12,7 +12,8 @@ if (empty($_SESSION['codigo_usuario'])) {
     exit;
 }
 
-$codigoUsuario = $_SESSION['codigo_usuario'];
+$codigoUsuario = (string) $_SESSION['codigo_usuario'];
+require_once __DIR__ . '/mysql_perfil.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -199,7 +200,9 @@ function criarNomeArquivoUsuario($nome)
         '_'
     );
 
-    if ($nome === '') {
+    if ($mensagem_erro !== '') {
+        // Token de formulario invalido: nao salvar dados.
+    } elseif ($nome === '') {
         return 'Usuario';
     }
 
@@ -332,46 +335,16 @@ $opcoes_cidades = carregarLista(
 
 /*
 |--------------------------------------------------------------------------
-| Verificar pasta e perfil
+| Carregar campos de perfil pelo MySQL, com dados legados adicionais em JSON
 |--------------------------------------------------------------------------
 */
-
-if (!is_dir($pastaUsuario)) {
-
-    exit(
-        'Pasta do usuário não encontrada.'
-    );
-}
-
-if (!file_exists($caminhoPerfil)) {
-
-    exit(
-        'Perfil do usuário não encontrado.'
-    );
-}
-
-$conteudoPerfil =
-    file_get_contents(
-        $caminhoPerfil
-    );
-
-if ($conteudoPerfil === false) {
-
-    exit(
-        'Não foi possível carregar o perfil.'
-    );
-}
-
-$usuario = json_decode(
-    $conteudoPerfil,
-    true
-);
-
-if (!is_array($usuario)) {
-
-    exit(
-        'Os dados do perfil estão inválidos.'
-    );
+try {
+    $pdoPerfil = foagPerfilConectar();
+    $usuario = foagPerfilCarregar($pdoPerfil, $codigoUsuario, $caminhoPerfil);
+} catch (Throwable $erro) {
+    error_log('[FOAG editar perfil leitura] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar o perfil. Confira a conexão com o banco e tente novamente.');
 }
 
 /*
@@ -419,6 +392,9 @@ if (
 }
 
 $mensagem_erro = '';
+if (empty($_SESSION['foag_csrf_perfil'])) {
+    $_SESSION['foag_csrf_perfil'] = bin2hex(random_bytes(32));
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -427,6 +403,10 @@ $mensagem_erro = '';
 */
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['foag_csrf_perfil']) || !is_string($_POST['foag_csrf_perfil'])
+        || !hash_equals($_SESSION['foag_csrf_perfil'], $_POST['foag_csrf_perfil'])) {
+        $mensagem_erro = 'A sessão do formulário expirou. Atualize a página e tente novamente.';
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -552,6 +532,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $foto_salva =
         $usuario['foto']
         ?? $foto_padrao;
+    $fotoAntigaSalva = $foto_salva;
+    $fotoNovaCriada = null;
 
     /*
     |--------------------------------------------------------------------------
@@ -671,34 +653,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     )
                 ) {
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | Apagar foto antiga
-                    |--------------------------------------------------------------------------
-                    */
-
-                    $foto_antiga =
-                        basename(
-                            $foto_salva
-                        );
-
-                    $caminho_antigo =
-                        $pasta_fotos
-                        . $foto_antiga;
-
-                    if (
-                        $foto_antiga
-                        !== $foto_padrao
-                        &&
-                        is_file(
-                            $caminho_antigo
-                        )
-                    ) {
-
-                        unlink(
-                            $caminho_antigo
-                        );
-                    }
+                    // A foto antiga so sera removida apos MySQL e JSON
+                    // confirmarem a alteracao com sucesso.
+                    $fotoNovaCriada = $destino;
 
                     $foto_salva =
                         $novo_nome;
@@ -767,58 +724,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         /*
         |--------------------------------------------------------------------------
-        | Salvar JSON
+        | MySQL (fonte principal) + espelho JSON para paginas legadas
         |--------------------------------------------------------------------------
         */
+        try {
+            foagPerfilSalvar($pdoPerfil, $codigoUsuario, $usuario, $caminhoPerfil, $pastaLogin);
 
-        if (
-            !salvarJson(
-                $caminhoPerfil,
-                $usuario
-            )
-        ) {
+            $_SESSION['user_nome'] = $nome;
+            $_SESSION['usuario'] = $nome;
 
-            $mensagem_erro =
-                'Não foi possível salvar as alterações.';
-
-        } else {
-
-            /*
-            |--------------------------------------------------------------------------
-            | Atualizar sessão
-            |--------------------------------------------------------------------------
-            */
-
-            $_SESSION['user_nome'] =
-                $nome;
-
-            $_SESSION['usuario'] =
-                $nome;
-
-            /*
-            |--------------------------------------------------------------------------
-            | Atualizar arquivo de login
-            |--------------------------------------------------------------------------
-            */
-
-            atualizarArquivoLogin(
-                $pastaLogin,
-                $codigoUsuario,
-                $nome
-            );
-
-            /*
-            |--------------------------------------------------------------------------
-            | Voltar para perfil
-            |--------------------------------------------------------------------------
-            */
-
-            header(
-                'Location: perfil.php'
-            );
-
+            // A nova foto agora ja esta referenciada nos dois armazenamentos.
+            if ($fotoNovaCriada !== null) {
+                $arquivoAntigo = basename((string)$fotoAntigaSalva);
+                if ($arquivoAntigo !== $foto_padrao
+                    && str_starts_with($arquivoAntigo, 'perfil_' . $codigoUsuario . '_')
+                    && is_file($pasta_fotos . $arquivoAntigo)) {
+                    @unlink($pasta_fotos . $arquivoAntigo);
+                }
+            }
+            header('Location: perfil.php');
             exit;
+        } catch (Throwable $erro) {
+            error_log('[FOAG editar perfil gravacao] ' . $erro->getMessage());
+            $mensagem_erro = 'Não foi possível salvar o perfil. Tente novamente.';
         }
+    }
+
+    // Falha na validacao/gravação: evita arquivos de foto órfãos.
+    if ($mensagem_erro !== '' && $fotoNovaCriada !== null && is_file($fotoNovaCriada)) {
+        @unlink($fotoNovaCriada);
+        $usuario['foto'] = $fotoAntigaSalva;
     }
 
     /*
@@ -951,6 +886,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
                 <?php endif; ?>
 
                 <form method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="foag_csrf_perfil" value="<?= htmlspecialchars($_SESSION['foag_csrf_perfil'], ENT_QUOTES, 'UTF-8') ?>">
                     <section class="foto-card">
 <!-- NO EDITAR.PHP - Substitua o .foto-area -->
 <div class="foto-area">

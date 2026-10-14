@@ -5,7 +5,7 @@
             "titulo": "Função do 1º grau",
             "texto": "Uma função afim tem a forma f(x) = ax + b, com a ≠ 0. O coeficiente a indica a inclinação da reta: se a > 0, a função é crescente; se a < 0, é decrescente. O coeficiente b indica onde a reta cruza o eixo y. Para encontrar a raiz, resolva ax + b = 0. Exemplo: f(x) = 2x - 6 tem raiz x = 3.",
             "materia_id": "MAT_ADEFFDD5",
-            "materia": "matematica",
+            "materia": "Matematica",
             "data": "15/09/2026, 08:36:45"
         },
         {
@@ -13,7 +13,7 @@
             "titulo": "Porcentagem no cotidiano",
             "texto": "Porcentagem representa uma razão sobre 100. Para calcular 15% de 200, multiplique 200 por 0,15: resultado 30. Para aumentar um valor em 20%, multiplique por 1,20; para diminuir em 20%, multiplique por 0,80. Atenção: aumentar 20% e depois diminuir 20% não devolve ao valor inicial.",
             "materia_id": "MAT_ADEFFDD5",
-            "materia": "matematica",
+            "materia": "Matematica",
             "data": "17/09/2026, 19:06:42"
         },
         {
@@ -21,7 +21,7 @@
             "titulo": "Fotossíntese e respiração celular",
             "texto": "Na fotossíntese, organismos como plantas e algas usam energia luminosa para produzir açúcares a partir de água e dióxido de carbono, liberando oxigênio. Na respiração celular aeróbica, células utilizam moléculas orgânicas e oxigênio para produzir ATP, liberando CO₂ e água. Os processos têm funções diferentes e podem ocorrer na mesma planta.",
             "materia_id": "mat_d7201e4e39f9",
-            "materia": "biologia",
+            "materia": "Biologia",
             "data": "18/09/2026, 19:29:03"
         },
         {
@@ -29,7 +29,7 @@
             "titulo": "DNA, genes e cromossomos",
             "texto": "O DNA contém informações genéticas. Um gene é um segmento de DNA associado à produção de um RNA funcional e, em muitos casos, de uma proteína. Cromossomos são estruturas formadas por DNA associado a proteínas. Nos seres humanos, a maioria das células somáticas possui 46 cromossomos, organizados em 23 pares.",
             "materia_id": "mat_d7201e4e39f9",
-            "materia": "biologia",
+            "materia": "Biologia",
             "data": "20/09/2026, 20:18:12"
         },
         {
@@ -101,7 +101,7 @@
             "titulo": "Tempo atmosférico x clima",
             "texto": "Tempo atmosférico é o estado momentâneo da atmosfera em um lugar, como chuva e temperatura de hoje. Clima descreve padrões e variações atmosféricas de uma região ao longo de períodos prolongados, geralmente analisados em séries de décadas. Uma frente fria isolada não define, sozinha, o clima da região.",
             "materia_id": "mat_23a836c9da28",
-            "materia": "geografia",
+            "materia": "Geografia",
             "data": "03/10/2026, 14:25:34"
         },
         {
@@ -109,7 +109,7 @@
             "titulo": "Latitude, longitude e localização",
             "texto": "Latitude é a distância angular em relação à Linha do Equador, variando de 0° a 90° norte ou sul. Longitude é a distância angular em relação ao meridiano de Greenwich, de 0° a 180° leste ou oeste. Juntas, permitem localizar pontos na superfície terrestre. Os fusos horários estão relacionados à longitude, mas seus limites oficiais seguem decisões políticas.",
             "materia_id": "mat_23a836c9da28",
-            "materia": "geografia",
+            "materia": "Geografia",
             "data": "05/10/2026, 14:32:47"
         },
         {
@@ -170,6 +170,11 @@
             "texto": "Resolver questões de porcentagem",
             "data": "2026-11-03",
             "concluida": false
+        },
+        {
+            "concluida": false,
+            "texto": "zz",
+            "data": ""
         }
     ],
     "nao_esquecer": [
@@ -200,6 +205,10 @@
         {
             "texto": "Atualizar as anotações de ADS",
             "data": "2026-11-02"
+        },
+        {
+            "texto": "zz",
+            "data": ""
         }
     ]
 }

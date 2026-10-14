@@ -1,6 +1,7 @@
 <?php
 
 session_start();
+require_once __DIR__ . '/../includes/foag_documentos.php';
 
 header(
     'Content-Type: application/json; charset=utf-8'
@@ -675,34 +676,14 @@ if (
 // SALVAR CALENDÁRIO
 // ==========================================
 
-$resultado =
-    file_put_contents(
-        $arquivoCalendario,
-        $json,
-        LOCK_EX
-    );
-
-
-if (
-    $resultado === false
-) {
-
-    http_response_code(
-        500
-    );
-
-
-    echo json_encode(
-        [
-            'sucesso' => false,
-
-            'mensagem' =>
-                'Não foi possível salvar o calendário.'
-        ],
-        JSON_UNESCAPED_UNICODE
-    );
-
-
+try {
+    foag_doc_atualizar((string)$codigoUsuario, 'calendario', $arquivoCalendario,
+        static function (array $anterior) use ($dadosSalvar): array { return $dadosSalvar; });
+} catch (Throwable $erro) {
+    error_log('FOAG salvar calendario: ' . $erro->getMessage());
+    http_response_code(500);
+    echo json_encode(['sucesso' => false,
+        'mensagem' => 'Nao foi possivel salvar o calendario.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

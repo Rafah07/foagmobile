@@ -1,192 +1,113 @@
 <?php
+/**
+ * FOAG - Etapa 2: autenticação pelo MySQL.
+ * Mantém mensagens, redirecionamento e variáveis de sessão do login anterior.
+ * Outros módulos continuam usando os JSON nesta etapa.
+ */
+declare(strict_types=1);
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    exit("Acesso inválido.");
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    http_response_code(405);
+    header('Allow: POST');
+    exit('Acesso inválido.');
 }
 
-$email = strtolower(trim($_POST['email'] ?? ''));
+$email = strtolower(trim((string) ($_POST['email'] ?? '')));
 $senha = $_POST['senha'] ?? '';
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $senha === '') {
-    exibirMensagem(
-        "Preencha o e-mail e a senha corretamente.",
-        "index.php"
-    );
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !is_string($senha) || $senha === '') {
+    exibirMensagem('Preencha o e-mail e a senha corretamente.', 'index.php');
     exit;
 }
 
 /*
-|--------------------------------------------------------------------------
-| Pasta onde ficam os arquivos individuais de login
-|--------------------------------------------------------------------------
-*/
-
-$pastaLogin = __DIR__ . '/../json/usuario_login';
-
-if (!is_dir($pastaLogin)) {
-    exibirMensagem(
-        "Nenhum usuário cadastrado.",
-        "../cadastro/cadastro.php"
-    );
-    exit;
+ * Desenvolvimento (XAMPP): C:\xampp\foag-private\conexao.php
+ * Produção: definir a variável de ambiente FOAG_DB_CONFIG com o caminho
+ * do arquivo de conexão, SEM colocá-lo no diretório público do site.
+ */
+$arquivoConexao = getenv('FOAG_DB_CONFIG');
+if (!is_string($arquivoConexao) || $arquivoConexao === '') {
+    $arquivoConexao = dirname(__DIR__, 3)
+        . DIRECTORY_SEPARATOR . 'foag-private'
+        . DIRECTORY_SEPARATOR . 'conexao.php';
 }
 
-/*
-|--------------------------------------------------------------------------
-| Pegar todos os arquivos JSON
-|--------------------------------------------------------------------------
-*/
-
-$arquivosLogin = glob($pastaLogin . '/*.json') ?: [];
-
-if (empty($arquivosLogin)) {
-    exibirMensagem(
-        "Nenhum usuário cadastrado.",
-        "../cadastro/cadastro.php"
-    );
-    exit;
-}
-
-$usuarioEncontrado = null;
-
-/*
-|--------------------------------------------------------------------------
-| Procurar usuário pelo e-mail
-|--------------------------------------------------------------------------
-*/
-
-foreach ($arquivosLogin as $arquivoLogin) {
-
-    if (!is_file($arquivoLogin)) {
-        continue;
+try {
+    if (!is_file($arquivoConexao)) {
+        throw new RuntimeException('Arquivo privado de conexão não encontrado.');
     }
 
-    $conteudo = file_get_contents($arquivoLogin);
+    $pdo = (static function (string $caminho): PDO {
+        // A configuracao local pode usar $senha para a senha DO BANCO.
+        // Incluindo-a neste escopo, nao alteramos a senha digitada pelo aluno.
+        require $caminho;
+        if (!isset($pdo) || !($pdo instanceof PDO)) {
+            throw new RuntimeException('Conexao PDO nao configurada.');
+        }
+        return $pdo;
+    })($arquivoConexao);
 
-    if ($conteudo === false) {
-        continue;
-    }
-
-    $usuario = json_decode($conteudo, true);
-
-    if (!is_array($usuario)) {
-        continue;
-    }
-
-    $emailUsuario = strtolower(
-        trim($usuario['email'] ?? '')
+    $consulta = $pdo->prepare(
+        'SELECT codigo_usuario, nome, email, senha_hash
+           FROM usuarios
+          WHERE email = :email
+          LIMIT 1'
     );
-
-    if ($emailUsuario === $email) {
-        $usuarioEncontrado = $usuario;
-        break;
-    }
-}
-
-/*
-|--------------------------------------------------------------------------
-| Verificar se encontrou
-|--------------------------------------------------------------------------
-*/
-
-if ($usuarioEncontrado === null) {
-    exibirMensagem(
-        "E-mail ou senha incorretos.",
-        "index.php"
-    );
+    $consulta->execute(['email' => $email]);
+    $usuarioEncontrado = $consulta->fetch(PDO::FETCH_ASSOC);
+} catch (Throwable $erro) {
+    error_log('[FOAG login MySQL] ' . $erro->getMessage());
+    http_response_code(503);
+    exibirMensagem('Não foi possível acessar o servidor. Tente novamente em instantes.', 'index.php');
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Verificar senha
-|--------------------------------------------------------------------------
-*/
-
-$senhaHash = $usuarioEncontrado['senha'] ?? '';
-
-if (
-    $senhaHash === '' ||
-    !password_verify($senha, $senhaHash)
-) {
-    exibirMensagem(
-        "E-mail ou senha incorretos.",
-        "index.php"
-    );
+// Não informar se o e-mail existe: evita enumeração de contas.
+if (!is_array($usuarioEncontrado) ||
+    !password_verify($senha, (string) ($usuarioEncontrado['senha_hash'] ?? ''))) {
+    exibirMensagem('E-mail ou senha incorretos.', 'index.php');
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Pegar o código da pasta do usuário
-|--------------------------------------------------------------------------
-*/
-
-$codigoUsuario = $usuarioEncontrado['codigo_usuario'] ?? '';
-
-if ($codigoUsuario === '') {
-    exibirMensagem(
-        "Não foi possível localizar os dados deste usuário.",
-        "index.php"
-    );
+// Este código deve continuar igual ao nome da pasta JSON do estudante.
+// Os demais módulos do FOAG ainda utilizam essas pastas, por enquanto.
+$codigoUsuario = (string) ($usuarioEncontrado['codigo_usuario'] ?? '');
+if (!preg_match('/^[A-Z0-9]{5}$/D', $codigoUsuario)) {
+    error_log('[FOAG login MySQL] Código de usuário inválido no banco.');
+    exibirMensagem('Não foi possível localizar os dados deste usuário.', 'index.php');
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Verificar se a pasta individual existe
-|--------------------------------------------------------------------------
-*/
-
-$pastaUsuario = __DIR__
-    . '/../json/usuarios/'
-    . $codigoUsuario;
-
+$pastaUsuario = __DIR__ . '/../json/usuarios/' . $codigoUsuario;
 if (!is_dir($pastaUsuario)) {
-    exibirMensagem(
-        "A pasta de dados deste usuário não foi encontrada.",
-        "index.php"
-    );
+    exibirMensagem('A pasta de dados deste usuário não foi encontrada.', 'index.php');
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Criar sessão
-|--------------------------------------------------------------------------
-*/
+// Registrar o acesso não deve bloquear a autenticação se o registro falhar.
+try {
+    $atualizarAcesso = $pdo->prepare(
+        'UPDATE usuarios SET ultimo_login_em = CURRENT_TIMESTAMP WHERE codigo_usuario = :codigo'
+    );
+    $atualizarAcesso->execute(['codigo' => $codigoUsuario]);
+} catch (Throwable $erro) {
+    error_log('[FOAG login MySQL] Falha ao atualizar último acesso: ' . $erro->getMessage());
+}
 
 session_regenerate_id(true);
 
+// Mesmas chaves de sessão da versão JSON, para manter compatibilidade.
 $_SESSION['codigo_usuario'] = $codigoUsuario;
+$_SESSION['user_nome'] = (string) ($usuarioEncontrado['nome'] ?? '');
+$_SESSION['user_email'] = (string) ($usuarioEncontrado['email'] ?? '');
+$_SESSION['usuario'] = (string) ($usuarioEncontrado['nome'] ?: $usuarioEncontrado['email']);
 
-$_SESSION['user_nome'] =
-    $usuarioEncontrado['nome'] ?? '';
-
-$_SESSION['user_email'] =
-    $usuarioEncontrado['email'] ?? '';
-
-$_SESSION['usuario'] =
-    $usuarioEncontrado['nome']
-    ?? $usuarioEncontrado['email']
-    ?? '';
-
-/*
-|--------------------------------------------------------------------------
-| Login realizado
-|--------------------------------------------------------------------------
-*/
-
+// Mesmo destino da versão anterior: sem tela intermediária.
 header('Location: ../inicioo/inicio.php');
 exit;
 
-
-/*
-|--------------------------------------------------------------------------
-| Mensagem
-|--------------------------------------------------------------------------
-*/
+/* Mensagens visuais originais: preservadas abaixo. */
 
 function exibirMensagem(
     string $mensagem,

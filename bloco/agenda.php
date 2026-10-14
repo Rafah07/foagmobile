@@ -13,6 +13,7 @@ if (empty($_SESSION['codigo_usuario'])) {
 $codigoUsuario = $_SESSION['codigo_usuario'];
 
 $current = basename($_SERVER['PHP_SELF']);
+require_once __DIR__ . '/../includes/foag_documentos.php';
 
 // ======================================
 // PASTA DO USUÁRIO
@@ -30,92 +31,21 @@ if (!is_dir($pastaUsuario)) {
 
 
 // ======================================
-// CARREGAR AGENDA DO USUÁRIO
+// AGENDA: MYSQL, COM IMPORTACAO INICIAL DO JSON
 // ======================================
-
-$arquivoAgenda =
-    $pastaUsuario . '/agenda.json';
-
-$estruturaAgendaPadrao = [
-    'notas' => [],
-    'tarefas' => [],
-    'nao_esquecer' => []
-];
-
-
-// ======================================
-// CRIAR AGENDA CASO NÃO EXISTA
-// ======================================
-
-if (!file_exists($arquivoAgenda)) {
-
-    file_put_contents(
-        $arquivoAgenda,
-        json_encode(
-            $estruturaAgendaPadrao,
-            JSON_PRETTY_PRINT |
-            JSON_UNESCAPED_UNICODE |
-            JSON_UNESCAPED_SLASHES
-        ),
-        LOCK_EX
-    );
+$arquivoAgenda = $pastaUsuario . '/agenda.json';
+try {
+    $agendaData = foag_doc_carregar((string)$codigoUsuario, 'agenda', $arquivoAgenda);
+} catch (Throwable $erro) {
+    error_log('FOAG agenda carregar: ' . $erro->getMessage());
+    http_response_code(500);
+    exit('Nao foi possivel carregar sua agenda. Tente novamente.');
 }
-
-
-// ======================================
-// LER AGENDA.JSON
-// ======================================
-
-$conteudoAgenda =
-    file_get_contents(
-        $arquivoAgenda
-    );
-
-$agendaData =
-    json_decode(
-        $conteudoAgenda ?: '',
-        true
-    );
-
-
-// ======================================
-// CORRIGIR JSON INVÁLIDO
-// ======================================
-
-if (!is_array($agendaData)) {
-
-    $agendaData =
-        $estruturaAgendaPadrao;
+foreach (['notas', 'tarefas', 'nao_esquecer'] as $chave) {
+    if (!isset($agendaData[$chave]) || !is_array($agendaData[$chave])) {
+        $agendaData[$chave] = [];
+    }
 }
-
-
-// ======================================
-// GARANTIR ESTRUTURA
-// ======================================
-
-if (
-    !isset($agendaData['notas']) ||
-    !is_array($agendaData['notas'])
-) {
-    $agendaData['notas'] = [];
-}
-
-
-if (
-    !isset($agendaData['tarefas']) ||
-    !is_array($agendaData['tarefas'])
-) {
-    $agendaData['tarefas'] = [];
-}
-
-
-if (
-    !isset($agendaData['nao_esquecer']) ||
-    !is_array($agendaData['nao_esquecer'])
-) {
-    $agendaData['nao_esquecer'] = [];
-}
-
 
 // ======================================
 // DADOS DA AGENDA
@@ -157,35 +87,17 @@ $totalNotas =
     );
 
 // ======================================
-// DADOS DO HORÁRIO
+// HORARIO: MYSQL, COM IMPORTACAO INICIAL DO JSON
 // ======================================
-
 $arquivoHorario = $pastaUsuario . '/horario.json';
-
-$estruturaHorarioPadrao = [
-    'html' => ''
-];
-
-if (!file_exists($arquivoHorario)) {
-    file_put_contents(
-        $arquivoHorario,
-        json_encode(
-            $estruturaHorarioPadrao,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-        )
-    );
+try {
+    $horarioData = foag_doc_carregar((string)$codigoUsuario, 'horario', $arquivoHorario);
+} catch (Throwable $erro) {
+    error_log('FOAG horario carregar: ' . $erro->getMessage());
+    http_response_code(500);
+    exit('Nao foi possivel carregar seu horario.');
 }
-
-$horarioData = json_decode(
-    file_get_contents($arquivoHorario),
-    true
-);
-
-if (!is_array($horarioData)) {
-    $horarioData = $estruturaHorarioPadrao;
-}
-
-if (!isset($horarioData['html'])) {
+if (!isset($horarioData['html']) || !is_string($horarioData['html'])) {
     $horarioData['html'] = '';
 }
 

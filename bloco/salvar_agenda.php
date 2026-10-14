@@ -3,6 +3,7 @@
 session_start();
 
 header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/../includes/foag_documentos.php';
 
 // ==========================================
 // CONFIGURAÇÃO DE ERROS
@@ -245,24 +246,14 @@ if ($ehHorario) {
     }
 
 
-    $resultado =
-        @file_put_contents(
-            $arquivoHorario,
-            $jsonHorario,
-            LOCK_EX
-        );
-
-
-    if ($resultado === false) {
-
-        responder([
-            'ok' => false,
-            'erro' => 'ERRO_SALVAR_HORARIO',
-            'mensagem' =>
-                'Não foi possível salvar o horário.'
-        ], 500);
+    try {
+        foag_doc_atualizar((string)$codigoUsuario, 'horario', $arquivoHorario,
+            static function (array $anterior) use ($dadosHorario): array { return $dadosHorario; });
+    } catch (Throwable $erro) {
+        error_log('FOAG salvar horario: ' . $erro->getMessage());
+        responder(['ok' => false, 'erro' => 'ERRO_BANCO_HORARIO',
+            'mensagem' => 'Nao foi possivel salvar o horario.'], 500);
     }
-
 
     responder([
         'ok' => true,
@@ -486,28 +477,14 @@ if ($jsonAgenda === false) {
 // GRAVAR AGENDA
 // ==========================================
 
-$resultado =
-    @file_put_contents(
-        $arquivoAgenda,
-        $jsonAgenda,
-        LOCK_EX
-    );
-
-
-if ($resultado === false) {
-
-    responder([
-        'ok' => false,
-        'erro' => 'ERRO_SALVAR_AGENDA',
-        'mensagem' =>
-            'Não foi possível salvar a Agenda.'
-    ], 500);
+try {
+    foag_doc_atualizar((string)$codigoUsuario, 'agenda', $arquivoAgenda,
+        static function (array $anterior) use ($dados): array { return $dados; });
+} catch (Throwable $erro) {
+    error_log('FOAG salvar agenda: ' . $erro->getMessage());
+    responder(['ok' => false, 'erro' => 'ERRO_BANCO_AGENDA',
+        'mensagem' => 'Nao foi possivel salvar a agenda.'], 500);
 }
-
-
-// ==========================================
-// SUCESSO
-// ==========================================
 
 responder([
     'ok' => true,

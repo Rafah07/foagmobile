@@ -14,7 +14,8 @@ if (empty($_SESSION['codigo_usuario'])) {
     exit;
 }
 
-$codigoUsuario = $_SESSION['codigo_usuario'];
+$codigoUsuario = (string) $_SESSION['codigo_usuario'];
+require_once __DIR__ . '/mysql_perfil.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -56,34 +57,16 @@ function formatarData($data)
 
 /*
 |--------------------------------------------------------------------------
-| Verificar pasta individual
+| Carregar perfil pelo MySQL (campos basicos), mantendo JSON legado
 |--------------------------------------------------------------------------
 */
-
-if (!is_dir($pastaUsuario)) {
-    exit("Pasta do usuário não encontrada.");
-}
-
-if (!file_exists($caminhoPerfil)) {
-    exit("Perfil do usuário não encontrado.");
-}
-
-/*
-|--------------------------------------------------------------------------
-| Carregar perfil.json
-|--------------------------------------------------------------------------
-*/
-
-$conteudoPerfil = file_get_contents($caminhoPerfil);
-
-if ($conteudoPerfil === false) {
-    exit("Não foi possível carregar o perfil.");
-}
-
-$usuario_logado = json_decode($conteudoPerfil, true);
-
-if (!is_array($usuario_logado)) {
-    exit("Os dados do perfil estão inválidos.");
+try {
+    $pdoPerfil = foagPerfilConectar();
+    $usuario_logado = foagPerfilCarregar($pdoPerfil, $codigoUsuario, $caminhoPerfil);
+} catch (Throwable $erro) {
+    error_log('[FOAG perfil leitura] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar o perfil. Confira a conexão com o banco e tente novamente.');
 }
 
 /*

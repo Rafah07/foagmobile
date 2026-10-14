@@ -17,6 +17,7 @@ if (!$codigoUsuario) {
 
 $current =
     basename($_SERVER['PHP_SELF']);
+require_once __DIR__ . '/../includes/foag_documentos.php';
 
 $anoSelecionado =
     isset($_GET['ano'])
@@ -107,100 +108,27 @@ if (file_exists($arquivoFeriados)) {
 }
 
 // ======================================
-// AGENDA DO USUÁRIO
+// AGENDA, HORARIO E CALENDARIO: MYSQL
 // ======================================
-
-$arquivoAgenda =
-    $pastaUsuario .
-    '/agenda.json';
-
-$agendaData =
-    carregarJsonCalendario(
-        $arquivoAgenda,
-        [
-            'notas' => [],
-            'tarefas' => [],
-            'nao_esquecer' => []
-        ]
-    );
-
-foreach (
-    ['notas', 'tarefas', 'nao_esquecer']
-    as $chave
-) {
-    if (
-        !isset($agendaData[$chave]) ||
-        !is_array($agendaData[$chave])
-    ) {
+try {
+    $agendaData = foag_doc_carregar((string)$codigoUsuario, 'agenda', $pastaUsuario . '/agenda.json');
+    $horarioData = foag_doc_carregar((string)$codigoUsuario, 'horario', $pastaUsuario . '/horario.json');
+    $calendData = foag_doc_carregar((string)$codigoUsuario, 'calendario', $pastaUsuario . '/calendario.json');
+} catch (Throwable $erro) {
+    error_log('FOAG calendario carregar: ' . $erro->getMessage());
+    http_response_code(500);
+    exit('Nao foi possivel carregar o calendario. Tente novamente.');
+}
+foreach (['notas', 'tarefas', 'nao_esquecer'] as $chave) {
+    if (!isset($agendaData[$chave]) || !is_array($agendaData[$chave])) {
         $agendaData[$chave] = [];
     }
 }
-
-// ======================================
-// HORÁRIO DO USUÁRIO
-// ======================================
-
-$arquivoHorario =
-    $pastaUsuario . '/horario.json';
-
-$horarioData = [
-    'html' => ''
-];
-
-if (file_exists($arquivoHorario)) {
-
-    $conteudoHorario =
-        file_get_contents(
-            $arquivoHorario
-        );
-
-    $horarioJson =
-        json_decode(
-            $conteudoHorario ?: '',
-            true
-        );
-
-    if (is_array($horarioJson)) {
-
-        $horarioData =
-            $horarioJson;
-    }
-}
-
-if (
-    !isset($horarioData['html']) ||
-    !is_string($horarioData['html'])
-) {
-
+if (!isset($horarioData['html']) || !is_string($horarioData['html'])) {
     $horarioData['html'] = '';
 }
-
-// ======================================
-// CALENDÁRIO DO USUÁRIO
-// ======================================
-
-$arquivoCalend =
-    $pastaUsuario .
-    '/calendario.json';
-
-$calendData =
-    carregarJsonCalendario(
-        $arquivoCalend,
-        [
-            'dias' => [],
-            'metas' => [],
-            'configuracoes' => []
-        ]
-    );
-
-foreach (
-    ['dias', 'metas', 'configuracoes']
-    as $chave
-) {
-    if (
-        !isset($calendData[$chave]) ||
-        !is_array($calendData[$chave])
-    ) {
+foreach (['dias', 'metas', 'configuracoes'] as $chave) {
+    if (!isset($calendData[$chave]) || !is_array($calendData[$chave])) {
         $calendData[$chave] = [];
     }
 }

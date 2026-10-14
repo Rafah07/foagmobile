@@ -48,39 +48,8 @@
         id="form-login"
         method="POST"
         action="processa_login.php"
-        autocomplete="off"
+        autocomplete="on"
       >
-
-
-        <!-- CAMPOS ISCA -->
-        <div
-          aria-hidden="true"
-          style="
-            position: absolute;
-            left: -9999px;
-            top: -9999px;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-          "
-        >
-
-          <input
-            type="text"
-            name="usuario_ignorar"
-            autocomplete="username"
-            tabindex="-1"
-          >
-
-          <input
-            type="password"
-            name="senha_ignorar"
-            autocomplete="current-password"
-            tabindex="-1"
-          >
-
-        </div>
-
 
         <!-- E-MAIL -->
         <label for="email">
@@ -92,13 +61,10 @@
           id="email"
           name="email"
           required
-          autocomplete="off"
+          autocomplete="username"
           autocorrect="off"
           autocapitalize="none"
           spellcheck="false"
-          data-lpignore="true"
-          data-1p-ignore="true"
-          data-bwignore="true"
         >
 
 
@@ -115,14 +81,11 @@
             id="senha"
             name="senha"
             required
-            autocomplete="off"
+            autocomplete="current-password"
             autocorrect="off"
             autocapitalize="none"
             spellcheck="false"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            data-bwignore="true"
-          >
+                >
 
 
           <span
@@ -183,97 +146,8 @@
       document.getElementById('form-login');
 
 
-    /* ==================================================
-       LIMPAR PREENCHIMENTO AUTOMÁTICO
-    =================================================== */
-
-    function limparAutofill() {
-
-      if (emailInput) {
-        emailInput.value = '';
-        emailInput.setAttribute(
-          'autocomplete',
-          'off'
-        );
-      }
-
-
-      if (senhaInput) {
-        senhaInput.value = '';
-        senhaInput.type = 'password';
-
-        senhaInput.setAttribute(
-          'autocomplete',
-          'off'
-        );
-      }
-
-    }
-
-
-    /* ==================================================
-       CARREGAMENTO
-    =================================================== */
-
-    document.addEventListener(
-      'DOMContentLoaded',
-      function () {
-
-        limparAutofill();
-
-        setTimeout(
-          limparAutofill,
-          100
-        );
-
-        setTimeout(
-          limparAutofill,
-          500
-        );
-
-        setTimeout(
-          limparAutofill,
-          1000
-        );
-
-      }
-    );
-
-
-    /* ==================================================
-       VOLTAR PARA A PÁGINA
-    =================================================== */
-
-    window.addEventListener(
-      'pageshow',
-      function () {
-
-        setTimeout(
-          limparAutofill,
-          50
-        );
-
-      }
-    );
-
-
-    /* ==================================================
-       RESETAR FORMULÁRIO
-    =================================================== */
-
-    window.addEventListener(
-      'load',
-      function () {
-
-        if (formLogin) {
-          formLogin.reset();
-        }
-
-        limparAutofill();
-
-      }
-    );
-
+    /* Não limpar os campos após o carregamento.
+       Isso pode apagar credenciais digitadas e interromper o login. */
 
     /* ==================================================
        MOSTRAR / ESCONDER SENHA
