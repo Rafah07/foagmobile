@@ -1,21 +1,14 @@
 {
     "perguntas": [
         {
-            "id": "1788875241113_8482ab57",
+            "id": "1792034018677_f09b9995769e39d4",
             "usuario_id": "WBFRL",
             "autor": "Rafaella Gomes",
-            "texto": "gente, eu não tô entendendo direito como faz balanceamento de equação química 😭\n alguém consegue me explicar de um jeito mais fácil?",
-            "materia": "Química",
-            "data": "2026-09-08T13:47:21+00:00",
-            "respostas": [
-                {
-                    "id": "1788875614957_d08440d6",
-                    "usuario_id": "KOW1M",
-                    "autor": "fica esperto",
-                    "texto": "pensa que a quantidade de átomos de cada elemento tem que ser igual dos dois lados da equação. Você vai colocando números na frente das substâncias até deixar tudo igual. O segredo é ir elemento por elemento.",
-                    "data": "2026-09-08T13:53:34+00:00"
-                }
-            ]
+            "texto": "Teste do teste teste teste",
+            "materia": "Geral",
+            "data": "2026-10-15T03:13:38+00:00",
+            "sticker_id": "emoji_flor",
+            "respostas": []
         },
         {
             "id": "1788875265030_a9d3980d",
@@ -24,13 +17,34 @@
             "texto": "socorro 😭 qual a diferença entre velocidade e aceleração? pra mim parece praticamente a mesma coisa",
             "materia": "Física",
             "data": "2026-09-08T13:47:45+00:00",
+            "sticker_id": null,
             "respostas": [
                 {
                     "id": "1788875781541_81d6bfee",
-                    "usuario_id": "KOW1M",
+                    "usuario_id": null,
                     "autor": "fica esperto",
                     "texto": "Velocidade mostra o quanto a posição muda com o tempo. Aceleração mostra o quanto a velocidade muda com o tempo. Tipo: um carro pode estar a 60 km/h e continuar nessa velocidade, então a aceleração dele é zero.",
-                    "data": "2026-09-08T13:56:21+00:00"
+                    "data": "2026-09-08T13:56:21+00:00",
+                    "sticker_id": null
+                }
+            ]
+        },
+        {
+            "id": "1788875241113_8482ab57",
+            "usuario_id": "WBFRL",
+            "autor": "Rafaella Gomes",
+            "texto": "gente, eu não tô entendendo direito como faz balanceamento de equação química 😭\n alguém consegue me explicar de um jeito mais fácil?",
+            "materia": "Química",
+            "data": "2026-09-08T13:47:21+00:00",
+            "sticker_id": null,
+            "respostas": [
+                {
+                    "id": "1788875614957_d08440d6",
+                    "usuario_id": null,
+                    "autor": "fica esperto",
+                    "texto": "pensa que a quantidade de átomos de cada elemento tem que ser igual dos dois lados da equação. Você vai colocando números na frente das substâncias até deixar tudo igual. O segredo é ir elemento por elemento.",
+                    "data": "2026-09-08T13:53:34+00:00",
+                    "sticker_id": null
                 }
             ]
         }

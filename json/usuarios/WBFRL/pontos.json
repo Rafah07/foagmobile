@@ -1,5 +1,5 @@
 {
-    "estrelas": 6947,
+    "estrelas": 6807,
     "historico": [
         {
             "id": "estrela_d63d0474bd6e",
@@ -603,6 +603,24 @@
             "data": "2026-10-14 00:40:20",
             "timestamp": 1791952820,
             "chave": "flashcards_baralho_15_BAR_89DBA048"
+        },
+        {
+            "id": "estrela_29e19c35d19a",
+            "tipo": "nota",
+            "descricao": "Nota 10,00 em ADS — 4º Bimestre",
+            "estrelas": 10,
+            "data": "2026-10-14 22:04:33",
+            "timestamp": 1792029873,
+            "chave": "nota_MAT_40202A17_0758c00e6ea0_avaliacao_4"
+        },
+        {
+            "id": "gasto_2f44f672e208a9fc75",
+            "tipo": "compra_loja",
+            "descricao": "Compra na loja: Fundo Nebulosa",
+            "estrelas": -150,
+            "data": "2026-10-14 22:50:03",
+            "timestamp": 1792032603,
+            "chave": "compra_loja_fundo_nebulosa"
         }
     ],
     "controle": {
@@ -650,7 +668,8 @@
                 "evolucao_nota_mat_68f00281c995_0758c00e6ea0_avaliacao_3",
                 "nota_mat_a0970ead927a_0758c00e6ea0_avaliacao_3",
                 "boletim_completo_0758c00e6ea0_avaliacao_3",
-                "boletim_aprovado_0758c00e6ea0_avaliacao_3"
+                "boletim_aprovado_0758c00e6ea0_avaliacao_3",
+                "nota_MAT_40202A17_0758c00e6ea0_avaliacao_4"
             ]
         },
         "sequencia_estudo": {
@@ -695,7 +714,8 @@
             "boletim_aprovado_0758c00e6ea0_avaliacao_3",
             "flashcards_baralho_15_BAR_BB484F42",
             "flashcards_baralho_15_BAR_05FD528C",
-            "flashcards_baralho_15_BAR_89DBA048"
+            "flashcards_baralho_15_BAR_89DBA048",
+            "nota_MAT_40202A17_0758c00e6ea0_avaliacao_4"
         ]
     }
 }

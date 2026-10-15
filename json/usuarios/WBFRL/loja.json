@@ -17,12 +17,13 @@
         "emoji_explode",
         "emoji_risada",
         "emoji_flor",
-        "emoji_nerd"
+        "emoji_nerd",
+        "fundo_nebulosa"
     ],
     "itens_ativos": {
         "tema": "tema_verde",
         "fundo": null,
         "moldura": "moldura_sakura",
-        "cursor": "cursor_sakura"
+        "cursor": "cursor_serafim"
     }
 }

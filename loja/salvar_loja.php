@@ -55,6 +55,8 @@ if (!file_exists($arquivoSistemaPontos)) {
 
 require_once $arquivoSistemaPontos;
 
+require_once __DIR__ . '/../includes/foag_loja_mysql.php';
+
 // ======================================
 // FUNÇÕES AUXILIARES
 // ======================================
@@ -323,129 +325,41 @@ if ($preco < 0) {
 }
 
 // ======================================
-// DADOS DO USUÁRIO NA LOJA
+// INVENTARIO OFICIAL: MYSQL (JSON apenas espelho)
 // ======================================
-
-$lojaUsuario = estruturaLojaUsuario();
-
-if (file_exists($arquivoLoja)) {
-    $conteudoLoja = file_get_contents($arquivoLoja);
-
-    if ($conteudoLoja !== false) {
-        $lojaUsuario = normalizarLojaUsuario(
-            json_decode($conteudoLoja, true)
-        );
-    }
+try {
+    $lojaUsuario = foagLojaLer((string)$codigoUsuario);
+} catch (Throwable $erro) {
+    error_log('FOAG Loja leitura: ' . $erro->getMessage());
+    responderLoja(false, 'Nao foi possivel consultar a sua colecao.', [], 500);
 }
 
 // ======================================
-// COMPRAR ITEM
+// COMPRAR ITEM: saldo e inventario protegidos
 // ======================================
-
 if ($acao === 'comprar') {
-    if (in_array(
-        $itemId,
-        $lojaUsuario['itens_comprados'],
-        true
-    )) {
-        $pontos = carregarPontos($codigoUsuario);
-
-        responderLoja(
-            false,
-            'Este item já foi comprado.',
-            [
-                'dados' => [
-                    'estrelas' => (int)($pontos['estrelas'] ?? 0),
-                    'itens_comprados' => $lojaUsuario['itens_comprados'],
-                    'itens_ativos' => $lojaUsuario['itens_ativos']
-                ]
-            ],
-            409
-        );
+    try {
+        $resultado = foagLojaComprar((string)$codigoUsuario, (string)$itemId,
+            (int)$preco, (string)($produto['nome'] ?? $itemId));
+    } catch (Throwable $erro) {
+        responderLoja(false, 'Nao foi possivel concluir a compra. Tente novamente.', [], 500);
     }
-
-    $pontos = carregarPontos($codigoUsuario);
-    $pontosAntes = $pontos;
-
-    $saldoAtual = (int)($pontos['estrelas'] ?? 0);
-
-    if ($saldoAtual < $preco) {
-        responderLoja(
-            false,
-            'Você não tem estrelas suficientes para comprar este item.',
-            [
-                'dados' => [
-                    'estrelas' => $saldoAtual,
-                    'preco' => $preco,
-                    'faltam' => $preco - $saldoAtual,
-                    'itens_comprados' => $lojaUsuario['itens_comprados'],
-                    'itens_ativos' => $lojaUsuario['itens_ativos']
-                ]
-            ],
-            422
-        );
-    }
-
-    // O preço é decidido SOMENTE pelo produtos.json.
-    $pontos['estrelas'] =
-        $saldoAtual - $preco;
-
-    if (!isset($pontos['historico']) || !is_array($pontos['historico'])) {
-        $pontos['historico'] = [];
-    }
-
-    $timezone = new DateTimeZone('America/Cuiaba');
-    $agora = new DateTimeImmutable('now', $timezone);
-
-    $pontos['historico'][] = [
-        'id' => gerarIdGastoLoja(),
-        'tipo' => 'compra_loja',
-        'descricao' => 'Compra na loja: ' . (string)($produto['nome'] ?? $itemId),
-        'estrelas' => -$preco,
-        'data' => $agora->format('Y-m-d H:i:s'),
-        'timestamp' => $agora->getTimestamp(),
-        'chave' => 'compra_loja_' . $itemId
+    $saldoAtual = (int)$resultado['estrelas'];
+    $lojaRetornada = normalizarLojaUsuario($resultado['loja']);
+    $resposta = [
+        'estrelas' => $saldoAtual,
+        'itens_comprados' => $lojaRetornada['itens_comprados'],
+        'itens_ativos' => $lojaRetornada['itens_ativos']
     ];
-
-    $lojaUsuario['itens_comprados'][] = $itemId;
-    $lojaUsuario['itens_comprados'] = array_values(
-        array_unique($lojaUsuario['itens_comprados'])
-    );
-
-    // Primeiro salva o saldo.
-    if (!salvarPontos($codigoUsuario, $pontos)) {
-        responderLoja(
-            false,
-            'Não foi possível atualizar o saldo de estrelas.',
-            [],
-            500
-        );
+    if ($resultado['situacao'] === 'ja_comprado') {
+        responderLoja(false, 'Este item ja foi comprado.', ['dados' => $resposta], 409);
     }
-
-    // Depois salva a compra. Se falhar, tenta devolver o saldo.
-    if (!salvarJsonLoja($arquivoLoja, $lojaUsuario)) {
-        salvarPontos($codigoUsuario, $pontosAntes);
-
-        responderLoja(
-            false,
-            'Não foi possível concluir a compra. Nenhuma estrela foi descontada.',
-            [],
-            500
-        );
+    if ($resultado['situacao'] === 'sem_saldo') {
+        $resposta['preco'] = $preco;
+        $resposta['faltam'] = $preco - $saldoAtual;
+        responderLoja(false, 'Voce nao tem estrelas suficientes para comprar este item.', ['dados' => $resposta], 422);
     }
-
-    responderLoja(
-        true,
-        'Compra realizada com sucesso.',
-        [
-            'item' => $produto,
-            'dados' => [
-                'estrelas' => (int)$pontos['estrelas'],
-                'itens_comprados' => $lojaUsuario['itens_comprados'],
-                'itens_ativos' => $lojaUsuario['itens_ativos']
-            ]
-        ]
-    );
+    responderLoja(true, 'Compra realizada com sucesso.', ['item' => $produto, 'dados' => $resposta]);
 }
 
 // ======================================
@@ -453,61 +367,31 @@ if ($acao === 'comprar') {
 // ======================================
 
 if ($acao === 'ativar') {
-    if (!in_array(
-        $itemId,
-        $lojaUsuario['itens_comprados'],
-        true
-    )) {
-        responderLoja(
-            false,
-            'Você precisa comprar este item antes de ativá-lo.',
-            [],
-            403
-        );
-    }
-
     $tipo = tipoEquipavelProduto($produto);
-
     if ($tipo === null) {
-        responderLoja(
-            false,
-            'Este item não precisa ser ativado. Ele já está disponível na sua coleção.',
-            [
-                'dados' => [
-                    'itens_comprados' => $lojaUsuario['itens_comprados'],
-                    'itens_ativos' => $lojaUsuario['itens_ativos']
-                ]
-            ],
-            422
-        );
+        responderLoja(false, 'Este item nao precisa ser ativado. Ja esta na sua colecao.', [
+            'dados' => ['itens_comprados' => $lojaUsuario['itens_comprados'],
+                        'itens_ativos' => $lojaUsuario['itens_ativos']]
+        ], 422);
     }
-
-    $lojaUsuario['itens_ativos'][$tipo] = $itemId;
-
-    if (!salvarJsonLoja($arquivoLoja, $lojaUsuario)) {
-        responderLoja(
-            false,
-            'Não foi possível ativar o item.',
-            [],
-            500
-        );
+    try {
+        $retorno = foagLojaAtivar((string)$codigoUsuario, (string)$itemId, (string)$tipo);
+        $pontos = carregarPontos($codigoUsuario);
+    } catch (Throwable $erro) {
+        responderLoja(false, 'Nao foi possivel ativar o item.', [], 500);
     }
-
-    $pontos = carregarPontos($codigoUsuario);
-
-    responderLoja(
-        true,
-        'Item ativado com sucesso.',
-        [
-            'item' => $produto,
-            'tipo_ativo' => $tipo,
-            'dados' => [
-                'estrelas' => (int)($pontos['estrelas'] ?? 0),
-                'itens_comprados' => $lojaUsuario['itens_comprados'],
-                'itens_ativos' => $lojaUsuario['itens_ativos']
-            ]
+    $colecao = foagLojaNormalizar($retorno['loja']);
+    if ($retorno['situacao'] === 'nao_comprado') {
+        responderLoja(false, 'Voce precisa comprar este item antes de ativa-lo.', [], 403);
+    }
+    responderLoja(true, 'Item ativado com sucesso.', [
+        'item' => $produto, 'tipo_ativo' => $tipo,
+        'dados' => [
+            'estrelas' => (int)($pontos['estrelas'] ?? 0),
+            'itens_comprados' => $colecao['itens_comprados'],
+            'itens_ativos' => $colecao['itens_ativos']
         ]
-    );
+    ]);
 }
 
 responderLoja(

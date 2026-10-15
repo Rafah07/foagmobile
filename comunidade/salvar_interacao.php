@@ -1,113 +1,45 @@
 <?php
-// salvar_interacao.php — Salva curtidas e perguntas salvas do usuário.
-
-session_start();
-
-header('Content-Type: application/json; charset=utf-8');
-
-function responderJson($dados, $status = 200)
-{
-    http_response_code($status);
-    echo json_encode(
-        $dados,
-        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
-    );
-    exit;
-}
-
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    responderJson([
-        'ok' => false,
-        'erro' => 'METODO_INVALIDO',
-        'mensagem' => 'Use uma requisição POST.'
-    ], 405);
-}
-
-$codigoUsuario =
-    $_SESSION['codigo_usuario']
-    ?? $_SESSION['user_id']
-    ?? null;
-
-if (!$codigoUsuario) {
-    responderJson([
-        'ok' => false,
-        'erro' => 'USUARIO_NAO_LOGADO',
-        'mensagem' => 'Usuário não autenticado.'
-    ], 401);
-}
-
-$raw = file_get_contents('php://input');
-$dados = json_decode($raw ?: '', true);
-
-if (!is_array($dados) || json_last_error() !== JSON_ERROR_NONE) {
-    responderJson([
-        'ok' => false,
-        'erro' => 'JSON_INVALIDO',
-        'mensagem' => 'JSON inválido.'
-    ], 400);
-}
-
-$curtidas = isset($dados['curtidas']) && is_array($dados['curtidas'])
-    ? $dados['curtidas']
-    : [];
-
-$salvos = isset($dados['salvos']) && is_array($dados['salvos'])
-    ? $dados['salvos']
-    : [];
-
-$normalizarIds = function ($lista) {
-    $resultado = [];
-
-    foreach ($lista as $id) {
-        if (!is_scalar($id)) continue;
-
-        $id = trim((string) $id);
-        if ($id === '') continue;
-
-        if (!in_array($id, $resultado, true)) {
-            $resultado[] = $id;
+// FOAG 8D - Curtidas e posts salvos na conta correta. Valida IDs existentes.
+require __DIR__.'/api_comunidade.php';
+try {
+    $novo=[];
+    foreach(['curtidas'=>'curtida','salvos'=>'salvo'] as $chave=>$tipo) {
+        $ids=$dados[$chave]??[];
+        if(!is_array($ids)||count($ids)>10000) throw new InvalidArgumentException('Lista de interacoes invalida.');
+        foreach($ids as $id){
+            if(!is_string($id)) continue;
+            try { $id=foagComunidadeID($id); }
+            catch(InvalidArgumentException $e){continue;}
+            $novo[$tipo][$id]=true;
         }
     }
-
-    return $resultado;
-};
-
-$interacoes = [
-    'curtidas' => $normalizarIds($curtidas),
-    'salvos' => $normalizarIds($salvos)
-];
-
-$baseJsonDir = __DIR__ . '/../json/usuarios';
-$pastaUsuario = $baseJsonDir . '/' . (string) $codigoUsuario;
-$arquivoInteracoes = $pastaUsuario . '/interacoes.json';
-
-if (!is_dir($pastaUsuario)) {
-    if (!@mkdir($pastaUsuario, 0755, true) && !is_dir($pastaUsuario)) {
-        responderJson([
-            'ok' => false,
-            'erro' => 'ERRO_CRIAR_PASTA',
-            'mensagem' => 'Não foi possível criar a pasta do usuário.'
-        ], 500);
+    $pdo->beginTransaction();
+    // Serializa salvamentos simultaneos feitos pela mesma conta.
+    $q=$pdo->prepare('SELECT codigo_usuario FROM usuarios WHERE codigo_usuario=? FOR UPDATE');
+    $q->execute([$codigoUsuario]);
+    if(!$q->fetchColumn()) throw new RuntimeException('Conta nao encontrada.');
+    $todos=array_keys(($novo['curtida']??[])+($novo['salvo']??[]));
+    $validos=[];
+    if($todos){
+        foreach(array_chunk($todos,500) as $parte){
+            $q=$pdo->prepare('SELECT id FROM foag_comunidade_posts WHERE id IN ('.implode(',',array_fill(0,count($parte),'?')).')');
+            $q->execute($parte);
+            while($id=$q->fetchColumn())$validos[(string)$id]=true;
+        }
     }
+    $q=$pdo->prepare('DELETE FROM foag_comunidade_interacoes WHERE codigo_usuario=?');
+    $q->execute([$codigoUsuario]);
+    $ins=$pdo->prepare('INSERT INTO foag_comunidade_interacoes(codigo_usuario,tipo,pergunta_id) VALUES(?,?,?)');
+    foreach($novo as $tipo=>$ids)foreach($ids as $id=>$_)if(isset($validos[$id]))$ins->execute([$codigoUsuario,$tipo,$id]);
+    $pdo->commit();
+    $atual=foagComunidadeInteracoes($pdo,$codigoUsuario);
+    foagComunidadeTentarEspelhar($pdo,$codigoUsuario,'interacoes');
+    foagComunidadeResponder(['ok'=>true,'mensagem'=>'Interacoes salvas com sucesso.','interacoes'=>$atual]);
+} catch(InvalidArgumentException $e) {
+    if(isset($pdo)&&$pdo->inTransaction())$pdo->rollBack();
+    foagComunidadeResponder(['ok'=>false,'mensagem'=>$e->getMessage()],400);
+} catch(Throwable $e) {
+    if(isset($pdo)&&$pdo->inTransaction())$pdo->rollBack();
+    error_log('FOAG salvar_interacao '.$e->getMessage());
+    foagComunidadeResponder(['ok'=>false,'mensagem'=>'Nao foi possivel salvar interacoes.'],500);
 }
-
-$json = json_encode(
-    $interacoes,
-    JSON_PRETTY_PRINT |
-    JSON_UNESCAPED_UNICODE |
-    JSON_UNESCAPED_SLASHES
-);
-
-if ($json === false || @file_put_contents($arquivoInteracoes, $json, LOCK_EX) === false) {
-    responderJson([
-        'ok' => false,
-        'erro' => 'ERRO_SALVAR_INTERACOES',
-        'mensagem' => 'Não foi possível salvar as interações.'
-    ], 500);
-}
-
-responderJson([
-    'ok' => true,
-    'mensagem' => 'Interações salvas com sucesso.',
-    'interacoes' => $interacoes
-]);

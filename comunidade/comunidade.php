@@ -139,21 +139,23 @@ foreach ($itensCatalogoLoja as $produtoLoja) {
 $usuariosVisuais = [];
 $usuariosPorNome = [];
 
-$pastasUsuariosVisual = glob(
-    $baseJsonDir . '/*',
-    GLOB_ONLYDIR
+// PERFIS E MOLDURAS: MySQL das Etapas 4 e 8B como fonte principal.
+require_once __DIR__ . '/../includes/foag_comunidade_mysql.php';
+$pdoComunidade = foagComunidadePDO();
+$consultaVisuais = $pdoComunidade->query(
+    'SELECT u.codigo_usuario, u.nome, p.foto, i.conteudo_json
+       FROM usuarios u
+       LEFT JOIN perfis p ON p.codigo_usuario = u.codigo_usuario
+       LEFT JOIN foag_loja_inventarios i ON i.codigo_usuario = u.codigo_usuario'
 );
+$registrosVisuais = $consultaVisuais->fetchAll(PDO::FETCH_ASSOC);
 
-if ($pastasUsuariosVisual === false) {
-    $pastasUsuariosVisual = [];
-}
-
-foreach ($pastasUsuariosVisual as $pastaVisual) {
-    $codigoVisual = (string) basename($pastaVisual);
-
-    $perfilVisual = lerJsonComunidade(
-        $pastaVisual . '/perfil.json'
-    );
+foreach ($registrosVisuais as $registroVisual) {
+    $codigoVisual = (string) $registroVisual['codigo_usuario'];
+    $perfilVisual = [
+        'nome' => (string)$registroVisual['nome'],
+        'foto' => (string)($registroVisual['foto'] ?? '')
+    ];
 
     $nomeVisual =
         trim((string)($perfilVisual['nome'] ?? ''));
@@ -193,9 +195,8 @@ foreach ($pastasUsuariosVisual as $pastaVisual) {
 
     $molduraVisual = null;
 
-    $lojaVisual = lerJsonComunidade(
-        $pastaVisual . '/loja.json'
-    );
+    $lojaVisual = json_decode((string)($registroVisual['conteudo_json'] ?? '{}'), true);
+    if (!is_array($lojaVisual)) $lojaVisual = [];
 
     $itensAtivosVisual =
         isset($lojaVisual['itens_ativos']) &&
@@ -336,129 +337,16 @@ function limparPerguntaParaExibicao($pergunta, $palavrasProibidas)
 }
 
 // ======================================
-// CHAT DO USUÁRIO
+// COMUNIDADE - MYSQL (FONTE OFICIAL)
 // ======================================
-
-$arquivoChatUsuario = $pastaUsuario . '/chat.json';
-$estruturaChatPadrao = ['perguntas' => []];
-
-if (!file_exists($arquivoChatUsuario)) {
-    file_put_contents(
-        $arquivoChatUsuario,
-        json_encode(
-            $estruturaChatPadrao,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
-        ),
-        LOCK_EX
-    );
+require_once __DIR__ . '/../includes/foag_comunidade_mysql.php';
+$pdoComunidade = foagComunidadePDO();
+$chatDataExibicao = ['perguntas' => foagComunidadePerguntas($pdoComunidade, (string)$codigoUsuario)];
+$interacoes = foagComunidadeInteracoes($pdoComunidade, (string)$codigoUsuario);
+$todasPerguntas = foagComunidadePerguntas($pdoComunidade);
+if (empty($_SESSION['foag_comunidade_csrf'])) {
+    $_SESSION['foag_comunidade_csrf'] = bin2hex(random_bytes(32));
 }
-
-$chatData = json_decode(
-    (string) @file_get_contents($arquivoChatUsuario),
-    true
-);
-
-if (!is_array($chatData) || !isset($chatData['perguntas']) || !is_array($chatData['perguntas'])) {
-    $chatData = $estruturaChatPadrao;
-}
-
-$chatDataExibicao = ['perguntas' => []];
-
-foreach ($chatData['perguntas'] as $pergunta) {
-    $limpa = limparPerguntaParaExibicao($pergunta, $palavrasProibidas);
-    if ($limpa) {
-        $limpa['usuario_id'] = $codigoUsuario;
-        $chatDataExibicao['perguntas'][] = $limpa;
-    }
-}
-
-// ======================================
-// INTERAÇÕES
-// ======================================
-
-$arquivoInteracoes = $pastaUsuario . '/interacoes.json';
-$interacoesPadrao = [
-    'curtidas' => [],
-    'salvos' => []
-];
-
-if (!file_exists($arquivoInteracoes)) {
-    file_put_contents(
-        $arquivoInteracoes,
-        json_encode(
-            $interacoesPadrao,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
-        ),
-        LOCK_EX
-    );
-}
-
-$interacoes = json_decode(
-    (string) @file_get_contents($arquivoInteracoes),
-    true
-);
-
-if (!is_array($interacoes)) {
-    $interacoes = $interacoesPadrao;
-}
-
-if (!isset($interacoes['curtidas']) || !is_array($interacoes['curtidas'])) {
-    $interacoes['curtidas'] = [];
-}
-
-if (!isset($interacoes['salvos']) || !is_array($interacoes['salvos'])) {
-    $interacoes['salvos'] = [];
-}
-
-// ======================================
-// TODAS AS PERGUNTAS
-// ======================================
-
-$todasPerguntas = [];
-
-if (is_dir($baseJsonDir)) {
-    $pastas = scandir($baseJsonDir);
-
-    foreach ($pastas as $pasta) {
-        if ($pasta === '.' || $pasta === '..') continue;
-
-        $pastaCompleta = $baseJsonDir . '/' . $pasta;
-        if (!is_dir($pastaCompleta)) continue;
-
-        $arquivoChat = $pastaCompleta . '/chat.json';
-        if (!file_exists($arquivoChat)) continue;
-
-        $dados = json_decode(
-            (string) @file_get_contents($arquivoChat),
-            true
-        );
-
-        if (
-            !is_array($dados) ||
-            !isset($dados['perguntas']) ||
-            !is_array($dados['perguntas'])
-        ) {
-            continue;
-        }
-
-        foreach ($dados['perguntas'] as $pergunta) {
-            $limpa = limparPerguntaParaExibicao(
-                $pergunta,
-                $palavrasProibidas
-            );
-
-            if (!$limpa) continue;
-
-            $limpa['usuario_id'] = (string) $pasta;
-            $todasPerguntas[] = $limpa;
-        }
-    }
-}
-
-usort($todasPerguntas, function ($a, $b) {
-    return strtotime($b['data'] ?? '1970-01-01')
-        <=> strtotime($a['data'] ?? '1970-01-01');
-});
 
 // ======================================
 // MATÉRIAS — antes dos filtros
@@ -550,6 +438,7 @@ if ($filtroBusca !== '') {
     <script src="../acessibilidade/acessibilidade.js?v=13" defer></script>
 
     <script>
+        window.FOAG_COMUNIDADE_CSRF = <?= json_encode($_SESSION['foag_comunidade_csrf'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         window.FOAG_STICKERS = <?= json_encode(array_values($catalogoStickers), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         window.FOAG_STICKERS_COMPRADOS = <?= json_encode($stickersComprados, JSON_HEX_TAG | JSON_HEX_AMP); ?>;
         window.CHAT_DATA = <?= json_encode(
@@ -956,7 +845,7 @@ if ($filtroBusca !== '') {
 </div>
 
 
-<script src="comunidade.js?v=5"></script>
+<script src="comunidade.js?v=8D"></script>
 
 <script src="../configuracoes/aparencia.js?v=5"></script>
 <script src="../configuracoes/acessibilidade.js?v=25" defer></script>

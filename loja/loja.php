@@ -35,6 +35,8 @@ if (!file_exists($arquivoSistemaPontos)) {
 require_once
     $arquivoSistemaPontos;
 
+require_once __DIR__ . '/../includes/foag_loja_mysql.php';
+
 // ======================================
 // PASTA DO USUÁRIO
 // ======================================
@@ -243,124 +245,11 @@ $catalogoItens =
     $produtosData['itens'];
 
 // ======================================
-// LOJA.JSON DO USUÁRIO
+// INVENTARIO OFICIAL: MYSQL
 // ======================================
-
-$arquivoLoja =
-    $pastaUsuario .
-    '/loja.json';
-
-$lojaUsuario =
-    estruturaLojaUsuarioPagina();
-
-$lojaAntiga = [];
-
-if (file_exists($arquivoLoja)) {
-    $conteudoLoja =
-        file_get_contents(
-            $arquivoLoja
-        );
-
-    if ($conteudoLoja !== false) {
-        $lojaAntiga =
-            json_decode(
-                $conteudoLoja,
-                true
-            );
-
-        $lojaUsuario =
-            normalizarLojaUsuarioPagina(
-                $lojaAntiga
-            );
-    }
-}
-
-// ======================================
-// MIGRAÇÃO DO ITEM ATIVO ANTIGO
-// ======================================
-//
-// A Loja antiga guardava apenas um item_ativo
-// dentro do perfil.json. Se existir, migramos
-// uma vez para o novo itens_ativos.
-//
-// ======================================
-
-$temAlgumAtivo =
-    count(
-        array_filter(
-            $lojaUsuario[
-                'itens_ativos'
-            ],
-            static fn($id) =>
-                is_string($id) &&
-                trim($id) !== ''
-        )
-    ) > 0;
-
-if (!$temAlgumAtivo) {
-    $arquivoPerfil =
-        $pastaUsuario .
-        '/perfil.json';
-
-    if (file_exists($arquivoPerfil)) {
-        $perfilAntigo =
-            json_decode(
-                file_get_contents(
-                    $arquivoPerfil
-                ),
-                true
-            );
-
-        $itemAtivoAntigo =
-            is_array($perfilAntigo)
-                ? trim(
-                    (string)(
-                        $perfilAntigo[
-                            'item_ativo'
-                        ] ?? ''
-                    )
-                )
-                : '';
-
-        if (
-            $itemAtivoAntigo !== '' &&
-            in_array(
-                $itemAtivoAntigo,
-                $lojaUsuario[
-                    'itens_comprados'
-                ],
-                true
-            )
-        ) {
-            $produtoAntigo =
-                localizarProdutoPagina(
-                    $catalogoItens,
-                    $itemAtivoAntigo
-                );
-
-            if ($produtoAntigo) {
-                $tipo =
-                    tipoEquipavelPagina(
-                        $produtoAntigo
-                    );
-
-                if ($tipo) {
-                    $lojaUsuario[
-                        'itens_ativos'
-                    ][$tipo] =
-                        $itemAtivoAntigo;
-                }
-            }
-        }
-    }
-}
-
-// Salva somente inventário + itens ativos.
-// estrelas e catálogo deixam de ficar em loja.json.
-salvarJsonLojaPagina(
-    $arquivoLoja,
-    $lojaUsuario
-);
+// IMPORTANTE: importe os loja.json antigos ANTES de instalar este PHP.
+// Perfil e Comunidade recebem loja.json como espelho nas alteracoes.
+$lojaUsuario = foagLojaLer((string)$codigoUsuario);
 
 // ======================================
 // SALDO REAL DO PONTOS.JSON

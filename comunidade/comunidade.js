@@ -400,7 +400,8 @@ document.addEventListener('DOMContentLoaded', function () {
             cache: 'no-store',
             headers: {
                 'Content-Type': 'application/json',
-                'Accept': 'application/json'
+                'Accept': 'application/json',
+                'X-FOAG-CSRF': window.FOAG_COMUNIDADE_CSRF || ''
             },
             body: JSON.stringify(dados)
         });

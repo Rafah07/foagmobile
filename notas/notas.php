@@ -1,6 +1,6 @@
 <?php
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0); // Mensagens detalhadas ficam no log do PHP, nao na tela do aluno.
 
 session_start();
 
@@ -27,6 +27,16 @@ if (empty($_SESSION['codigo_usuario'])) {
 }
 
 $codigoUsuario = $_SESSION['codigo_usuario'];
+
+// Etapa 7: Boletim MySQL e materias ja migradas em Estudos (6A).
+require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
+require_once __DIR__ . '/../includes/foag_boletim_mysql.php';
+$foagBoletimCsrf = $_SESSION['foag_boletim_csrf'] ?? null;
+if (!is_string($foagBoletimCsrf) || strlen($foagBoletimCsrf) !== 64) {
+    $foagBoletimCsrf = bin2hex(random_bytes(32));
+    $_SESSION['foag_boletim_csrf'] = $foagBoletimCsrf;
+}
+
 
 // ======================================
 // ARQUIVOS JSON DO USUÁRIO
@@ -291,27 +301,11 @@ $materiasData = [
     'materias' => []
 ];
 
-if (file_exists($arquivoMaterias)) {
-    $materiasLidas =
-        json_decode(
-            file_get_contents($arquivoMaterias),
-            true
-        );
-
-    if (is_array($materiasLidas)) {
-        // Compatibilidade caso o JSON antigo seja uma lista direta.
-        if (
-            isset($materiasLidas['materias']) &&
-            is_array($materiasLidas['materias'])
-        ) {
-            $materiasData =
-                $materiasLidas;
-        } elseif (ehListaNumerica($materiasLidas)) {
-            $materiasData = [
-                'materias' => $materiasLidas
-            ];
-        }
-    }
+$materiasLidas = foag_est_ler($codigoUsuario, 'materias', $arquivoMaterias);
+if (isset($materiasLidas['materias']) && is_array($materiasLidas['materias'])) {
+    $materiasData = $materiasLidas;
+} elseif (ehListaNumerica($materiasLidas)) {
+    $materiasData = ['materias' => $materiasLidas];
 }
 
 $materiasNormalizadas = [];
@@ -411,12 +405,9 @@ $defaultData = [
 // CARREGAR notas.json
 // ======================================
 
-if (file_exists($arquivoBoletim)) {
-    $data =
-        json_decode(
-            file_get_contents($arquivoBoletim),
-            true
-        );
+$boletimLidoMySQL = foag_boletim_ler($codigoUsuario, $arquivoBoletim);
+if ($boletimLidoMySQL !== null) {
+    $data = $boletimLidoMySQL;
 
     if (!is_array($data)) {
         $data = $defaultData;
@@ -666,15 +657,9 @@ sincronizarPeriodoComMaterias(
 );
 
 // Salva possíveis migrações antes do POST.
-salvarJsonArquivo(
-    $arquivoMaterias,
-    $materiasData
-);
+foag_boletim_salvar_materias($codigoUsuario, $arquivoMaterias, $materiasData);
 
-salvarJsonArquivo(
-    $arquivoBoletim,
-    $data
-);
+foag_boletim_salvar($codigoUsuario, $arquivoBoletim, $data);
 
 // ======================================
 // FUNÇÕES DO BOLETIM
@@ -1012,48 +997,39 @@ function registrarControleRecompensaNota(
 }
 
 function concederRecompensaBoletim(
-    $codigoUsuario,
-    $tipo,
-    $descricao,
-    $quantidade,
-    $chave,
-    &$recompensaBoletim
+    $codigoUsuario, $tipo, $descricao, $quantidade, $chave, &$recompensaBoletim
 ) {
-    $quantidade =
-        (int)$quantidade;
-
-    if (
-        $quantidade <= 0 ||
-        trim((string)$chave) === ''
-    ) {
-        return false;
-    }
-
-    $adicionou =
-        adicionarEstrelas(
-            $codigoUsuario,
-            $tipo,
-            $descricao,
-            $quantidade,
-            $chave
-        );
-
-    if (!$adicionou) {
-        return false;
-    }
-
-    registrarControleRecompensaNota(
-        $codigoUsuario,
-        $chave
-    );
-
-    $recompensaBoletim['estrelas'] +=
-        $quantidade;
-
-    $recompensaBoletim['motivos'][] =
-        $descricao;
-
+    // Adia a concessao ate o MySQL confirmar o salvamento do Boletim.
+    // Assim, uma falha na gravacao nunca produz recompensa por nota nao salva.
+    $quantidade = (int)$quantidade;
+    if ($quantidade <= 0 || trim((string)$chave) === '') return false;
+    $GLOBALS['foagBoletimPremiosPendentes'][$chave] = [
+        'codigo' => $codigoUsuario,
+        'tipo' => $tipo,
+        'descricao' => $descricao,
+        'quantidade' => $quantidade,
+        'chave' => $chave
+    ];
     return true;
+}
+
+function foagBoletimConfirmarPremios(&$recompensaBoletim): void
+{
+    foreach ($GLOBALS['foagBoletimPremiosPendentes'] ?? [] as $premio) {
+        try {
+            $adicionou = adicionarEstrelas(
+                $premio['codigo'], $premio['tipo'], $premio['descricao'],
+                $premio['quantidade'], $premio['chave']
+            );
+            if (!$adicionou) continue; // Sistema de estrelas evita bonus repetidos.
+            registrarControleRecompensaNota($premio['codigo'], $premio['chave']);
+            $recompensaBoletim['estrelas'] += $premio['quantidade'];
+            $recompensaBoletim['motivos'][] = $premio['descricao'];
+        } catch (Throwable $erro) {
+            error_log('FOAG Boletim - falha ao registrar recompensa: '.$erro->getMessage());
+        }
+    }
+    $GLOBALS['foagBoletimPremiosPendentes'] = [];
 }
 
 function obterNotaLinhaBoletim(
@@ -1281,6 +1257,11 @@ $periodoAtual   = $data['periodo_atual'];
 // ======================================
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($foagBoletimCsrf, (string)($_POST['foag_boletim_csrf'] ?? ''))) {
+        http_response_code(403);
+        exit('Formulario expirado. Atualize a pagina e tente novamente.');
+    }
+
 
     // ==================================
     // TROCAR PERÍODO RAPIDAMENTE
@@ -1307,15 +1288,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
         }
 
-        salvarJsonArquivo(
-            $arquivoMaterias,
-            $materiasData
-        );
+        foag_boletim_salvar_materias($codigoUsuario, $arquivoMaterias, $materiasData);
 
-        salvarJsonArquivo(
-            $arquivoBoletim,
-            $data
-        );
+        foag_boletim_salvar($codigoUsuario, $arquivoBoletim, $data);
 
         header(
             'Location: ' .
@@ -1969,15 +1944,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // SALVAR OS DOIS JSONS
     // ==================================
 
-    salvarJsonArquivo(
-        $arquivoMaterias,
-        $materiasData
-    );
+    foag_boletim_salvar_materias($codigoUsuario, $arquivoMaterias, $materiasData);
 
-    salvarJsonArquivo(
-        $arquivoBoletim,
-        $data
-    );
+    foag_boletim_salvar($codigoUsuario, $arquivoBoletim, $data);
+    foagBoletimConfirmarPremios($recompensaBoletim);
 
     // Atualiza variáveis para renderizar
     // imediatamente o resultado do POST.
@@ -2378,6 +2348,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
         </div>
 
         <form method="POST" class="periodo-rapido">
+          <input type="hidden" name="foag_boletim_csrf" value="<?= htmlspecialchars($foagBoletimCsrf, ENT_QUOTES, 'UTF-8'); ?>">
           <input type="hidden" name="trocar_periodo" value="1">
 
           <label for="filtro-periodo">
@@ -2468,6 +2439,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
 
         <div id="config-panel" class="config-panel" hidden>
           <form method="POST" class="config-form config-form-nova">
+          <input type="hidden" name="foag_boletim_csrf" value="<?= htmlspecialchars($foagBoletimCsrf, ENT_QUOTES, 'UTF-8'); ?>">
             <div class="tipo-curso-group">
               <span>Tipo:</span>
               <label><input type="radio" name="tipo_curso" value="escola" <?= ($tipoCurso === 'escola' ? 'checked' : ''); ?>> Escola</label>
@@ -2486,6 +2458,7 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
         </div>
 
         <form method="POST" id="notas-form" data-media-aprovacao="<?= htmlspecialchars($mediaAprovacao); ?>" data-nota-maxima="<?= htmlspecialchars($notaMaxima); ?>" data-pesos="<?= htmlspecialchars(json_encode(array_values($pesos))); ?>" data-tipo-curso="<?= htmlspecialchars($tipoCurso); ?>" data-meta-anual="<?= htmlspecialchars($metaAnual); ?>">
+          <input type="hidden" name="foag_boletim_csrf" value="<?= htmlspecialchars($foagBoletimCsrf, ENT_QUOTES, 'UTF-8'); ?>">
           <input type="hidden" name="periodo_atual_form" value="<?= htmlspecialchars($periodoAtual); ?>">
           <div class="table-scroll">
             <table class="tabela-notas tabela-notas-nova" id="tabela-boletim">

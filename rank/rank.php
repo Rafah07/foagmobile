@@ -739,6 +739,35 @@ foreach ($pastasUsuarios as $pasta) {
     ];
 }
 
+// INICIO FOAG RANKING MYSQL 8C
+// Sobrepoe os valores antigos de JSON com a fonte de dados MySQL.
+// O restante da pagina continua igual (filtros, estilos, cards, compartilhamento).
+require_once __DIR__ . '/../includes/foag_ranking_mysql.php';
+try {
+    $usuarios = foagRankingCarregarUsuariosMysql(
+        $moldurasLojaPorId,
+        $pastaFotosArquivo,
+        $pastaFotosUrl,
+        $fotoPadrao
+    );
+    foreach ($usuarios as $foagUsuarioAtualMysql) {
+        if ((string)$foagUsuarioAtualMysql['codigo_usuario'] === (string)$codigoUsuario) {
+            $usuarioAtual = $foagUsuarioAtualMysql['nome'];
+            $estadoUsuarioAtual = $foagUsuarioAtualMysql['estado'];
+            $cidadeUsuarioAtual = $foagUsuarioAtualMysql['cidade'];
+            $escolaUsuarioAtual = $foagUsuarioAtualMysql['escola'];
+            $serieUsuarioAtual = $foagUsuarioAtualMysql['serie'];
+            $_SESSION['user_nome'] = $usuarioAtual;
+            $_SESSION['usuario'] = $usuarioAtual;
+            break;
+        }
+    }
+} catch (Throwable $foagRankingErro) {
+    error_log('FOAG RANKING MYSQL: ' . $foagRankingErro->getMessage());
+    http_response_code(503);
+    exit('Ranking temporariamente indisponivel. Verifique o MySQL e o log PHP.');
+}
+// FIM FOAG RANKING MYSQL 8C
 // ======================================
 // ESTRELAS DO USUÁRIO ATUAL
 // ======================================
