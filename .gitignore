@@ -1,0 +1,33 @@
+# FOAG - arquivos privados e dados pessoais (NUNCA publicar)
+/json/usuarios/
+/json/usuario_login/
+/foag-private/
+
+# Segredos e configuracoes locais
+.env
+.env.*
+!.env.example
+*conexao.local.php
+*credenciais*.php
+*segredo*.php
+*.pem
+*.key
+
+# Backups e arquivos de trabalho
+*.zip
+*.bak
+*.backup
+*.backup_*
+*.log
+*.sql.gz
+*.sql.zip
+/backups/
+/backup/
+*.sqlite
+*.sqlite3
+
+# Arquivos temporarios
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
