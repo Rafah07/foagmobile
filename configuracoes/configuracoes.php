@@ -1,6 +1,15 @@
 <?php
 session_start();
 
+// FOAG 2B: somente contas logadas podem abrir Configuracoes.
+if (empty($_SESSION['codigo_usuario'])) {
+    header('Location: ../login/index.php');
+    exit;
+}
+if (empty($_SESSION['foag_exclusao_csrf']) || !is_string($_SESSION['foag_exclusao_csrf'])) {
+    $_SESSION['foag_exclusao_csrf'] = bin2hex(random_bytes(32));
+}
+
 // ============================================
 // SEM VERIFICAÇÃO DE LOGIN
 // ============================================
@@ -1182,7 +1191,8 @@ try { if (localStorage.getItem('foag_calendario_menu_recolhido') === '1') docume
             fetch('excluir.php', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'X-FOAG-CSRF': <?= json_encode($_SESSION['foag_exclusao_csrf'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
                 },
                 body: new URLSearchParams({
                     senha: senha

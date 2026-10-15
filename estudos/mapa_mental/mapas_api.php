@@ -12,12 +12,10 @@ if (!is_array($req) || empty($_SESSION['foag_mm_csrf']) || !hash_equals((string)
 $action = $req['action'] ?? '';
 if (!in_array($action,['list','get','save','delete'],true)) respond(422,['sucesso'=>false,'mensagem'=>'Ação desconhecida.']);
 $user = (string) $_SESSION['codigo_usuario'];
-// Banco de dados = fonte principal, JSON espelho temporario das outras paginas.
+// Banco de dados = fonte unica. Nenhuma pasta individual JSON e necessaria.
 if (!preg_match('/^[A-Za-z0-9]{5}$/D',$user)) respond(403,['sucesso'=>false,'mensagem'=>'Usuario invalido.']);
 require_once __DIR__.'/../../includes/foag_mapa_pesquisa_mysql.php';
-$dir=__DIR__.'/../../json/usuarios/'.$user;
-if (!is_dir($dir)) respond(404,['sucesso'=>false,'mensagem'=>'Pasta do usuario nao encontrada.']);
-$path=$dir.'/mapas_mentais.json';
+$path=''; // parametro legado, nao utilizado pelo armazenamento MySQL
 try { $maps=foag6e_listar('mapas',$user); }
 catch (Throwable $e) { error_log('FOAG mapas DB leitura: '.$e->getMessage());respond(503,['sucesso'=>false,'mensagem'=>'Mapas indisponiveis no momento.']); }
 if ($action==='list') {

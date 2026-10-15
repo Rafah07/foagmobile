@@ -28,9 +28,6 @@ $current = basename($_SERVER['PHP_SELF']);
 $baseJsonDir = __DIR__ . '/../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    mkdir($pastaUsuario, 0755, true);
-}
 
 
 // ======================================

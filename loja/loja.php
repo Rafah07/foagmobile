@@ -46,17 +46,7 @@ $pastaUsuario =
     '/../json/usuarios/' .
     $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    if (!mkdir(
-        $pastaUsuario,
-        0777,
-        true
-    )) {
-        exit(
-            'Não foi possível criar a pasta do usuário.'
-        );
-    }
-}
+// A Loja nao necessita criar pasta privada: MySQL e a fonte oficial.
 
 // ======================================
 // FUNÇÕES AUXILIARES
@@ -247,12 +237,11 @@ $catalogoItens =
 // ======================================
 // INVENTARIO OFICIAL: MYSQL
 // ======================================
-// IMPORTANTE: importe os loja.json antigos ANTES de instalar este PHP.
-// Perfil e Comunidade recebem loja.json como espelho nas alteracoes.
+// Espelhos JSON legados continuam opcionais para paginas ainda nao migradas.
 $lojaUsuario = foagLojaLer((string)$codigoUsuario);
 
 // ======================================
-// SALDO REAL DO PONTOS.JSON
+// SALDO OFICIAL NO MYSQL
 // ======================================
 
 $pontosData =
@@ -281,14 +270,9 @@ $arquivoPomodoro =
 $totalMinutos =
     0;
 
-if (file_exists($arquivoPomodoro)) {
-    $pomodoroData =
-        json_decode(
-            file_get_contents(
-                $arquivoPomodoro
-            ),
-            true
-        );
+require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
+$pomodoroData = foag_est_ler((string)$codigoUsuario, 'pomodoro', $arquivoPomodoro);
+if (is_array($pomodoroData)) {
 
     if (
         is_array($pomodoroData) &&

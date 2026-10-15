@@ -1,9 +1,12 @@
 <?php
 session_start();
+require_once __DIR__ . '/recuperacao_mysql.php';
+header('Cache-Control: no-store, private');
+foagRecuperacaoToken();
 
 if (
     empty($_SESSION['recuperacao_autorizada']) ||
-    empty($_SESSION['recuperacao_arquivo']) ||
+    empty($_SESSION['recuperacao_codigo']) ||
     empty($_SESSION['recuperacao_inicio'])
 ) {
     header('Location: esqueci.php?novo=1');
@@ -13,7 +16,6 @@ if (
 if ((time() - $_SESSION['recuperacao_inicio']) > 600) {
     unset(
         $_SESSION['recuperacao_autorizada'],
-        $_SESSION['recuperacao_arquivo'],
         $_SESSION['recuperacao_email'],
         $_SESSION['recuperacao_codigo'],
         $_SESSION['recuperacao_pergunta'],
@@ -26,6 +28,8 @@ if ((time() - $_SESSION['recuperacao_inicio']) > 600) {
 }
 
 $emailExibido = $_SESSION['recuperacao_email'] ?? '';
+$erroServidor = (string)($_SESSION['recuperacao_erro'] ?? '');
+unset($_SESSION['recuperacao_erro']);
 
 $caminhoCss = __DIR__ . '/mudar.css';
 $versaoCss = file_exists($caminhoCss) ? filemtime($caminhoCss) : time();
@@ -112,6 +116,7 @@ $versaoCss = file_exists($caminhoCss) ? filemtime($caminhoCss) : time();
                     action="processa_redefinir.php"
                     id="form-nova-senha"
                 >
+                    <input type="hidden" name="foag_recuperacao_csrf" value="<?= htmlspecialchars(foagRecuperacaoToken(), ENT_QUOTES, 'UTF-8') ?>">
 
                     <div class="campo">
                         <label for="nova_senha">Nova senha</label>
@@ -167,6 +172,10 @@ $versaoCss = file_exists($caminhoCss) ? filemtime($caminhoCss) : time();
                             <span id="req-simbolo">✓ Um símbolo</span>
                         </div>
                     </div>
+
+                    <?php if ($erroServidor !== ''): ?>
+                        <div class="mensagem-erro visivel"><?= htmlspecialchars($erroServidor, ENT_QUOTES, 'UTF-8') ?></div>
+                    <?php endif; ?>
 
                     <div
                         id="erro-senha"

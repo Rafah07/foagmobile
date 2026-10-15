@@ -1,0 +1,933 @@
+/* ==========================================
+   MODO ESCURO COMPLETO - FLASHCARDS
+   ========================================== */
+
+body.dark-mode {
+  --dark-bg: #0f172a !important;
+  --dark-surface: #1e293b !important;
+  --dark-surface-light: #2d3a4f !important;
+  --dark-text: #f1f5f9 !important;
+  --dark-text-soft: #94a3b8 !important;
+  --dark-border: #334155 !important;
+  --dark-primary: #38a5ff !important;
+  --dark-primary-hover: #60b5ff !important;
+
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+/* ==========================================
+   BARALHO.PHP - CABEÇALHO E MENU
+   ========================================== */
+
+body.dark-mode .baralho-wrapper {
+  background: transparent !important;
+}
+
+body.dark-mode .deck-header {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-mode .deck-header::before {
+  background: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .deck-header-info h1 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .deck-header-info p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .deck-big-icon {
+  background: color-mix(in srgb, var(--deck-color, #38a5ff) 18%, #1e293b) !important;
+  color: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .deck-subject {
+  background: rgba(56, 165, 255, 0.12) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .cards-total {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .cards-total strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .cards-total span {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .cards-section {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-mode .cards-section .section-header h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .cards-section .section-header p {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   BARALHO.PHP - FLASH CARD ITEM
+   ========================================== */
+
+body.dark-mode .flash-card-item {
+  background: #172033 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .flash-card-item::before {
+  background: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .flash-card-item:hover {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .card-label {
+  color: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .card-text {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .card-block + .card-block {
+  border-top-color: #334155 !important;
+}
+
+body.dark-mode .card-created {
+  color: #64748b !important;
+}
+
+body.dark-mode .card-action-btn {
+  background: #2d3a4f !important;
+  color: #94a3b8 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .card-action-btn:hover {
+  background: #3d4a5f !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .card-action-btn.edit:hover {
+  background: rgba(56, 165, 255, 0.2) !important;
+  color: #60a5fa !important;
+  border-color: #60a5fa !important;
+}
+
+body.dark-mode .card-action-btn.delete:hover {
+  background: rgba(220, 76, 76, 0.2) !important;
+  color: #f87171 !important;
+  border-color: #f87171 !important;
+}
+
+/* ==========================================
+   BARALHO.PHP - ESTADO VAZIO
+   ========================================== */
+
+body.dark-mode .cards-empty {
+  background: #172033 !important;
+  border: 1px dashed #475569 !important;
+}
+
+body.dark-mode .cards-empty h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .cards-empty p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .cards-empty .empty-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+/* ==========================================
+   BARALHO.PHP - MODAL CARTÃO
+   ========================================== */
+
+body.dark-mode #card-modal .modal-content {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode #card-modal .modal-title h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode #card-modal .modal-title p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode #card-modal .modal-title-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode #card-modal .lbl {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode #card-modal .input {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode #card-modal .input:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+}
+
+body.dark-mode #card-modal .modal-actions .btn {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode #card-modal .modal-actions .btn:hover {
+  background: #2563eb !important;
+}
+
+body.dark-mode #card-modal .modal-actions .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode #card-modal .modal-actions .btn.secondary:hover {
+  background: #475569 !important;
+}
+
+/* ==========================================
+   BARALHO.PHP - BOTÕES
+   ========================================== */
+
+body.dark-mode .back-button {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .back-button:hover {
+  background: #2d3a4f !important;
+  border-color: #60a5fa !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - CABEÇALHO
+   ========================================== */
+
+body.dark-mode .study-wrapper {
+  background: transparent !important;
+}
+
+body.dark-mode .study-header {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-mode .study-icon {
+  background: color-mix(in srgb, var(--deck-color, #38a5ff) 18%, #172033) !important;
+  color: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .study-subject {
+  color: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .study-header h1 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .study-header p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .session-stats > div {
+  background: #172033 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .session-stats strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .session-stats span {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - ÁREA DE ESTUDO
+   ========================================== */
+
+body.dark-mode .study-area {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-mode .study-progress-header span {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .study-progress-header strong {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .study-progress {
+  background: #0f172a !important;
+}
+
+body.dark-mode .study-progress span {
+  background: var(--deck-color, #38a5ff) !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - FLASHCARD
+   ========================================== */
+
+body.dark-mode .study-card-face {
+  background: #172033 !important;
+  border: 2px solid #334155 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.dark-mode .study-card-face::before {
+  background: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .study-card-back {
+  background: color-mix(in srgb, var(--deck-color, #38a5ff) 8%, #172033) !important;
+}
+
+body.dark-mode .face-label {
+  color: var(--deck-color, #38a5ff) !important;
+}
+
+body.dark-mode .study-card-text {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .flip-hint {
+  color: #64748b !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - BOTÕES
+   ========================================== */
+
+body.dark-mode .btn {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .btn:hover {
+  background: #2563eb !important;
+}
+
+body.dark-mode .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .btn.secondary:hover {
+  background: #475569 !important;
+}
+
+body.dark-mode .reveal-btn {
+  background: var(--deck-color, #38a5ff) !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - RESPOSTA
+   ========================================== */
+
+body.dark-mode .answer-actions p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .answer-btn.wrong {
+  background: rgba(220, 76, 76, 0.12) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(248, 113, 113, 0.35) !important;
+}
+
+body.dark-mode .answer-btn.wrong:hover {
+  background: rgba(220, 76, 76, 0.2) !important;
+}
+
+body.dark-mode .answer-btn.correct {
+  background: rgba(52, 211, 153, 0.12) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+
+body.dark-mode .answer-btn.correct:hover {
+  background: rgba(52, 211, 153, 0.2) !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - TELA FINAL
+   ========================================== */
+
+body.dark-mode .finish-screen {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .finish-icon {
+  background: rgba(230, 162, 60, 0.15) !important;
+  color: #f6ad55 !important;
+}
+
+body.dark-mode .finish-screen h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .finish-screen > p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .finish-stat {
+  background: #172033 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .finish-stat strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .finish-stat span {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - BOTÕES NAV
+   ========================================== */
+
+body.dark-mode .back-button,
+body.dark-mode .shuffle-button {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .shuffle-button {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .back-button:hover,
+body.dark-mode .shuffle-button:hover {
+  background: #263447 !important;
+  border-color: #3b82f6 !important;
+}
+
+/* ==========================================
+   ESTUDAR.PHP - ESTADO VAZIO
+   ========================================== */
+
+body.dark-mode .empty-study {
+  background: #172033 !important;
+  border: 1px dashed #475569 !important;
+}
+
+body.dark-mode .empty-study-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .empty-study p {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   LOGOUT MODAL
+   ========================================== */
+
+body.dark-mode .modal {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+body.dark-mode .modal-content {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-mode .modal-content p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode #confirm-logout {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode #confirm-logout:hover {
+  background: #2563eb !important;
+}
+
+body.dark-mode #cancel-logout {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode #cancel-logout:hover {
+  background: #475569 !important;
+}
+
+/* ==========================================
+   TOAST
+   ========================================== */
+
+body.dark-mode .toast {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+
+body.dark-mode footer {
+  background: #020617 !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid #334155 !important;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 768px) {
+  body.dark-mode .container {
+    flex-direction: column !important;
+  }
+
+  body.dark-mode nav.menu {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 2px solid #334155 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body.dark-mode header.cabecalho {
+    padding: 10px 15px !important;
+    font-size: 21px !important;
+  }
+
+  body.dark-mode .header-icons {
+    right: 15px !important;
+    gap: 11px !important;
+    font-size: 1.1rem !important;
+  }
+
+  body.dark-mode main.conteudo {
+    padding: 18px 12px !important;
+  }
+
+  body.dark-mode .card {
+    padding: 18px !important;
+    border-radius: 13px !important;
+  }
+
+  body.dark-mode .modal-content {
+    padding: 24px 18px !important;
+  }
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - PÁGINA PRINCIPAL
+   ========================================== */
+
+body.dark-mode .flashcards-wrapper {
+  background: transparent !important;
+}
+
+body.dark-mode .flashcards-header h1 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .flashcards-header p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .page-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - ESTATÍSTICAS
+   ========================================== */
+
+body.dark-mode .stats-grid .stat-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-mode .stats-grid .stat-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .stats-grid .stat-label {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .stats-grid .stat-card strong {
+  color: #f1f5f9 !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - CARD PRINCIPAL
+   ========================================== */
+
+body.dark-mode .card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .card h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .card p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .section-header h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .section-header p {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - FILTRO
+   ========================================== */
+
+body.dark-mode .filter-area {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .filter-area .lbl {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .filter-area .select {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .filter-area .select:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+}
+
+body.dark-mode .filter-area .select option {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - GRID DE BARALHOS
+   ========================================== */
+
+body.dark-mode .deck-card {
+  background: #172033 !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18) !important;
+}
+
+body.dark-mode .deck-card:hover {
+  background: #1e2940 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .deck-card::before {
+  background: var(--subject-color, #38a5ff) !important;
+}
+
+body.dark-mode .deck-card h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .deck-icon {
+  background: color-mix(in srgb, var(--subject-color, #38a5ff) 18%, #172033) !important;
+  color: var(--subject-color, #38a5ff) !important;
+}
+
+body.dark-mode .deck-subject {
+  background: rgba(56, 165, 255, 0.12) !important;
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .deck-description {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .deck-footer {
+  border-top: 1px solid #334155 !important;
+}
+
+body.dark-mode .deck-count {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .deck-count i {
+  color: var(--subject-color, #38a5ff) !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - BOTÕES DOS BARALHOS
+   ========================================== */
+
+body.dark-mode .deck-manage-btn {
+  background: #2d3a4f !important;
+  color: #94a3b8 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .deck-manage-btn:hover {
+  background: #3d4a5f !important;
+  border-color: #60a5fa !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .deck-study-btn {
+  background: var(--subject-color, #38a5ff) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .deck-study-btn:hover {
+  filter: brightness(1.1) !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - ESTADO VAZIO
+   ========================================== */
+
+body.dark-mode .empty-state {
+  background: #172033 !important;
+  border: 1px dashed #475569 !important;
+}
+
+body.dark-mode .empty-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .empty-state h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .empty-state p {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - BOTÃO VOLTAR
+   ========================================== */
+
+body.dark-mode .back-studies {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .back-studies:hover {
+  background: #2d3a4f !important;
+  border-color: #60a5fa !important;
+  color: #93c5fd !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - BOTÕES GERAIS
+   ========================================== */
+
+body.dark-mode .btn {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .btn:hover {
+  background: #2563eb !important;
+  box-shadow: 0 5px 15px rgba(56, 165, 255, 0.3) !important;
+}
+
+body.dark-mode .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .btn.secondary:hover {
+  background: #475569 !important;
+  border-color: #60a5fa !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   FLASHCARDS.PHP - MODAL NOVO BARALHO
+   ========================================== */
+
+body.dark-mode #deck-modal .modal-content {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .modal-close {
+  background: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .modal-close:hover {
+  background: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .modal-title h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .modal-title p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .modal-title-icon {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .modal-content .lbl {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .modal-content .input,
+body.dark-mode .modal-content .select,
+body.dark-mode .modal-content textarea {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .modal-content .input:focus,
+body.dark-mode .modal-content .select:focus,
+body.dark-mode .modal-content textarea:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+}
+
+body.dark-mode .modal-content .modal-actions .btn {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .modal-content .modal-actions .btn:hover {
+  background: #2563eb !important;
+}
+
+body.dark-mode .modal-content .modal-actions .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .modal-content .modal-actions .btn.secondary:hover {
+  background: #475569 !important;
+}
+
+/* FLASHCARDS — GERAR BARALHO COM IA / MODO ESCURO */
+body.dark-mode .ai-deck-modal-content,
+body.dark-mode .ai-source-card,
+body.dark-mode .ai-note-item,
+body.dark-mode .ai-research-option,
+body.dark-mode .ai-preview-card,
+body.dark-mode .ai-research-sources {
+  background: #182431;
+  border-color: #2e4052;
+  color: #edf4fb;
+}
+
+body.dark-mode .ai-source-card:has(input:checked),
+body.dark-mode .ai-note-item:has(input:checked) {
+  background: rgba(56,165,255,.10);
+  border-color: #3a6686;
+}
+
+body.dark-mode .ai-source-label,
+body.dark-mode .ai-source-card strong,
+body.dark-mode .ai-note-item strong,
+body.dark-mode .ai-research-option strong,
+body.dark-mode .ai-preview-header strong,
+body.dark-mode .ai-deck-loading h4 {
+  color: #e7eef6;
+}
+
+body.dark-mode .ai-source-card small,
+body.dark-mode .ai-note-item p,
+body.dark-mode .ai-research-option small,
+body.dark-mode .ai-preview-header span,
+body.dark-mode .ai-deck-loading p,
+body.dark-mode .ai-notes-head small {
+  color: #99a8b7;
+}
+
+body.dark-mode .ai-source-icon,
+body.dark-mode .ai-modal-title-icon,
+body.dark-mode .ai-research-source {
+  color: #78c4ff;
+  background: rgba(56,165,255,.13);
+}
+
+body.dark-mode .ai-research-check {
+  background: #213141;
+  border-color: #395067;
+}
+
+body.dark-mode .ai-notes-empty,
+body.dark-mode .ai-loading-bar {
+  background: #1e2d3c;
+  border-color: #33495c;
+  color: #9eacbb;
+}
+
+body.dark-mode .ai-preview-remove {
+  color: #ff9aa5;
+  background: rgba(224,82,96,.13);
+}
+
+body.dark-mode .ai-research-sources-title {
+  color: #c9d5e1;
+}

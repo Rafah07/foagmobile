@@ -22,9 +22,7 @@ $codigoUsuario = $_SESSION['codigo_usuario'];
 $baseJsonDir = __DIR__ . '/../../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit("Pasta do usuário não encontrada.");
-}
+// Pasta JSON nao e obrigatoria para leitura pelo MySQL.
 
 // ======================================
 // ARQUIVO DO POMODORO
@@ -32,22 +30,7 @@ if (!is_dir($pastaUsuario)) {
 
 $arquivoPomodoro = $pastaUsuario . '/pomodoro.json';
 
-if (!file_exists($arquivoPomodoro)) {
-    $estadoInicial = [
-        'disciplines' => ['Geral'],
-        'sessions' => [],
-        'goals' => new stdClass()
-    ];
-
-    file_put_contents(
-        $arquivoPomodoro,
-        json_encode(
-            $estadoInicial,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-        ),
-        LOCK_EX
-    );
-}
+// Nao criar JSON local: o MySQL inicializa este documento.
 
 // ======================================
 // CARREGAR POMODORO
@@ -86,20 +69,9 @@ $materiasData = [
     'materias' => []
 ];
 
-if (file_exists($arquivoMaterias)) {
-
-    $conteudoMaterias = json_decode(
-        foag_est_ler_texto($codigoUsuario, 'materias', $arquivoMaterias),
-        true
-    );
-
-    if (
-        is_array($conteudoMaterias) &&
-        isset($conteudoMaterias['materias']) &&
-        is_array($conteudoMaterias['materias'])
-    ) {
-        $materiasData = $conteudoMaterias;
-    }
+$conteudoMaterias = foag_est_ler((string)$codigoUsuario, 'materias', $arquivoMaterias);
+if (isset($conteudoMaterias['materias']) && is_array($conteudoMaterias['materias'])) {
+    $materiasData = $conteudoMaterias;
 }
 
 $current = basename($_SERVER['PHP_SELF']);

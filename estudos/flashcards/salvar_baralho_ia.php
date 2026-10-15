@@ -77,21 +77,6 @@ $pastaUsuario =
     . '/'
     . $codigoUsuario;
 
-if (
-    !is_dir(
-        $pastaUsuario
-    )
-) {
-
-    foagResponder(
-        404,
-        [
-            'sucesso' => false,
-            'mensagem' =>
-                'Pasta do usuário não encontrada.'
-        ]
-    );
-}
 
 
 $arquivoMaterias =
@@ -268,29 +253,8 @@ if (
 }
 
 
-if (
-    !file_exists(
-        $arquivoMaterias
-    )
-) {
+$materiasData = foag_est_ler($codigoUsuario, 'materias', $arquivoMaterias);
 
-    foagResponder(
-        400,
-        [
-            'sucesso' => false,
-            'mensagem' =>
-                'Nenhuma matéria foi cadastrada.'
-        ]
-    );
-}
-
-$materiasData =
-    json_decode(
-        file_get_contents(
-            $arquivoMaterias
-        ),
-        true
-    );
 
 $materiaEncontrada =
     null;
@@ -366,58 +330,7 @@ if (
 }
 
 
-if (
-    file_exists(
-        $arquivoFlashcards
-    )
-) {
-
-    $flashcardsData =
-        json_decode(
-            file_get_contents(
-                $arquivoFlashcards
-            ),
-            true
-        );
-
-} else {
-
-    $flashcardsData = [
-        'baralhos' => []
-    ];
-}
-
-if (
-    !is_array(
-        $flashcardsData
-    )
-) {
-
-    $flashcardsData = [
-        'baralhos' => []
-    ];
-}
-
-if (
-    !isset(
-        $flashcardsData[
-            'baralhos'
-        ]
-    )
-    ||
-    !is_array(
-        $flashcardsData[
-            'baralhos'
-        ]
-    )
-) {
-
-    $flashcardsData[
-        'baralhos'
-    ] =
-        [];
-}
-
+$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
 
 foreach (
     $flashcardsData[

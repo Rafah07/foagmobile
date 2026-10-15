@@ -1,0 +1,462 @@
+/* =========================================================
+   FOAG — INÍCIO
+   DARK MODE CORRIGIDO
+========================================================= */
+
+:root {
+    --dark-bg: #0f172a;
+    --dark-surface: #1e293b;
+    --dark-surface-2: #243247;
+    --dark-surface-3: #29384f;
+    --dark-primary: #669ada;
+    --dark-secondary: #3b82f6;
+    --dark-text: #e2e8f0;
+    --dark-text-soft: #cbd5e1;
+    --dark-muted: #94a3b8;
+    --dark-border: #334155;
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+body.dark-mode {
+    background: #0f172a !important;
+    color: var(--dark-text) !important;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+body.dark-mode header.cabecalho {
+    background: #1e293b !important;
+    border-bottom: 1px solid var(--dark-border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.dark-mode .logo {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .header-icons i {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .header-icons i:hover {
+    color: var(--dark-primary) !important;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+body.dark-mode .top-menu a {
+    background: #243247 !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .top-menu a:hover {
+    background: #2c405c !important;
+    border-color: var(--dark-primary) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .top-menu a.active {
+    background: #294c6d !important;
+    border-color: #669ada !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+========================================================= */
+
+body.dark-mode .main-content {
+    background: #0f172a !important;
+}
+
+
+/* =========================================================
+   CARDS PRINCIPAIS
+========================================================= */
+
+body.dark-mode .welcome-header,
+body.dark-mode .stat-card-large,
+body.dark-mode .motivational-quote-large,
+body.dark-mode .quick-tips,
+body.dark-mode .info-card {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   TEXTOS
+========================================================= */
+
+body.dark-mode .welcome-header h1,
+body.dark-mode .stat-number-large,
+body.dark-mode .motivational-quote-large p,
+body.dark-mode .quick-tips h3,
+body.dark-mode .card-header h2,
+body.dark-mode .metric-value,
+body.dark-mode .note-text,
+body.dark-mode .reminder-text {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .subtitle,
+body.dark-mode .stat-label-large,
+body.dark-mode .metric-label,
+body.dark-mode .progress-text,
+body.dark-mode .note-date,
+body.dark-mode .reminder-time,
+body.dark-mode .quick-tips li {
+    color: #cbd5e1 !important;
+}
+
+
+/* =========================================================
+   CARDS INTERNOS
+========================================================= */
+
+body.dark-mode .metric,
+body.dark-mode .note-item,
+body.dark-mode .reminder-item {
+    background: #243247 !important;
+    background-color: #243247 !important;
+    border: 1px solid #334155 !important;
+}
+
+
+/* =========================================================
+   ÍCONES
+========================================================= */
+
+body.dark-mode .stat-icon-large {
+    background: #23496c !important;
+    color: #72b7f4 !important;
+}
+
+body.dark-mode .motivational-quote-large {
+    border-left-color: var(--dark-primary) !important;
+}
+
+body.dark-mode .motivational-quote-large i {
+    color: var(--dark-primary) !important;
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+body.dark-mode .btn-primary {
+    background: #669ada !important;
+    color: #ffffff !important;
+    border-color: #669ada !important;
+}
+
+body.dark-mode .btn-primary:hover {
+    background: #3b82f6 !important;
+}
+
+body.dark-mode .btn-add {
+    background: #669ada !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .btn-add:hover {
+    background: #3b82f6 !important;
+}
+
+body.dark-mode .btn-secondary {
+    background: #334155 !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .btn-secondary:hover {
+    background: #475569 !important;
+}
+
+
+/* =========================================================
+   PROGRESSO
+========================================================= */
+
+body.dark-mode .progress-container {
+    background: #243247 !important;
+    background-color: #243247 !important;
+    border: 1px solid #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .progress-bar {
+    background: #475569 !important;
+    background-color: #475569 !important;
+}
+
+body.dark-mode .progress-fill {
+    background: linear-gradient(
+        90deg,
+        var(--dark-primary),
+        var(--dark-secondary)
+    ) !important;
+}
+
+body.dark-mode .progress-text {
+    color: #94a3b8 !important;
+}
+
+
+/* =========================================================
+   ANOTAÇÕES
+========================================================= */
+
+body.dark-mode .notes-list {
+    background: transparent !important;
+}
+
+body.dark-mode .note-item {
+    background: #243247 !important;
+    border: 1px solid #334155 !important;
+    border-left: 3px solid #669ada !important;
+}
+
+body.dark-mode .note-text {
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .note-date {
+    color: #94a3b8 !important;
+}
+
+
+/* =========================================================
+   LEMBRETES
+========================================================= */
+
+body.dark-mode .reminders-list {
+    background: transparent !important;
+}
+
+body.dark-mode .reminder-item {
+    background: #243247 !important;
+    border: 1px solid #334155 !important;
+}
+
+body.dark-mode .reminder-text {
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .reminder-time {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode .reminder-icon {
+    color: #fbbf24 !important;
+}
+
+
+/* =========================================================
+   ESTADOS VAZIOS
+========================================================= */
+
+body.dark-mode .empty-notes,
+body.dark-mode .empty-reminders,
+body.dark-mode .empty-state {
+    background: transparent !important;
+    color: #94a3b8 !important;
+}
+
+body.dark-mode .empty-notes p,
+body.dark-mode .empty-reminders p,
+body.dark-mode .empty-state p {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode .empty-notes i,
+body.dark-mode .empty-reminders i,
+body.dark-mode .empty-state i {
+    color: #64748b !important;
+}
+
+
+/* =========================================================
+   MODAIS
+========================================================= */
+
+body.dark-mode .modal-content {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75) !important;
+}
+
+body.dark-mode .modal-header {
+    background: #1e293b !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+body.dark-mode .modal-header h3 {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .modal-close {
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .modal-close:hover {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #64748b !important;
+}
+
+body.dark-mode #note-text {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+body.dark-mode footer {
+    background: #0f172a !important;
+    color: #94a3b8 !important;
+    border-top: 1px solid #334155 !important;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+body.dark-mode .stat-card-large:hover,
+body.dark-mode .info-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25) !important;
+}
+
+
+/* =========================================================
+   CORREÇÃO FORÇADA DOS CARDS BRANCOS
+   Usa exatamente as classes do inicio.php
+========================================================= */
+
+body.dark-mode .right-panel .info-card {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+
+/* Cabeçalho do Resumo, Anotações e Lembretes */
+body.dark-mode .right-panel .info-card > .card-header {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+body.dark-mode .right-panel .info-card > .card-header h2 {
+    color: #e2e8f0 !important;
+}
+
+
+/* Conteúdo dos cards */
+body.dark-mode .right-panel .info-card > .card-content {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+
+/* Métricas */
+body.dark-mode .right-panel .metric {
+    background: #243247 !important;
+    background-color: #243247 !important;
+    border: 1px solid #334155 !important;
+}
+
+
+/* Caixa que estava branca no Resumo */
+body.dark-mode .right-panel .progress-container {
+    background: #243247 !important;
+    background-color: #243247 !important;
+    border: 1px solid #334155 !important;
+}
+
+
+/* Barra do resumo */
+body.dark-mode .right-panel .progress-bar {
+    background: #475569 !important;
+    background-color: #475569 !important;
+}
+
+
+/* Anotações */
+body.dark-mode .right-panel .notes-list,
+body.dark-mode .right-panel .empty-notes {
+    background: transparent !important;
+}
+
+
+/* Lembretes */
+body.dark-mode .right-panel .reminders-list,
+body.dark-mode .right-panel .empty-reminders {
+    background: transparent !important;
+}
+
+
+/* Ícones dos títulos */
+body.dark-mode .right-panel .card-header h2 i {
+    background: rgba(56, 165, 255, 0.12) !important;
+    color: #38a5ff !important;
+}
+
+
+/* Botão + */
+body.dark-mode .right-panel .card-header .btn-add {
+    background: #669ada !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 768px) {
+    body.dark-mode .top-menu a span {
+        display: none;
+    }
+}

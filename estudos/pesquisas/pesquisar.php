@@ -174,13 +174,12 @@ $historySaved=false;
 try {
     require_once __DIR__.'/../../includes/foag_mapa_pesquisa_mysql.php';
     $user=foag6e_codigo($user);
-    $dir=__DIR__.'/../../json/usuarios/'.$user;
     $entry=[
         'id'=>bin2hex(random_bytes(12)), 'topic'=>$topic, 'focus'=>$focus,
         'sources'=>$sources, 'language'=>$language, 'created_at'=>gmdate('c'),
         'description'=>$description, 'results'=>$results, 'missing'=>$missing
     ];
-    foag6e_salvar_pesquisa($user,$dir.'/pesquisas.json',$entry);
+    foag6e_salvar_pesquisa($user,'',$entry);
     $historySaved=true;
 } catch(Throwable $e) {
     // Nunca oculta os links ja produzidos pela IA em caso de falha ao salvar historico.

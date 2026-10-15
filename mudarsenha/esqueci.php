@@ -1,508 +1,142 @@
 <?php
-
+// Etapa 2A - a conta, pergunta e hash da resposta sao consultados no MySQL.
+declare(strict_types=1);
 session_start();
-
+require_once __DIR__ . '/recuperacao_mysql.php';
+header('Cache-Control: no-store, private');
 $erro = '';
 $etapa = 1;
 $pergunta = '';
 $emailExibido = '';
-
 $caminhoCss = __DIR__ . '/mudar.css';
+$versaoCss = is_file($caminhoCss) ? filemtime($caminhoCss) : time();
+foagRecuperacaoToken();
 
-$versaoCss = file_exists($caminhoCss)
-    ? filemtime($caminhoCss)
-    : time();
-
-
-/* ==========================================
-   NORMALIZAR RESPOSTA
-========================================== */
-
-function normalizarResposta(string $resposta): string
-{
-    $resposta = trim($resposta);
-
-    $resposta = preg_replace(
-        '/\s+/u',
-        ' ',
-        $resposta
-    );
-
-    if (function_exists('mb_strtolower')) {
-        return mb_strtolower(
-            $resposta,
-            'UTF-8'
-        );
-    }
-
-    return strtolower($resposta);
-}
-
-
-/* ==========================================
-   LIMPAR RECUPERAÇÃO
-========================================== */
-
-function limparRecuperacao(): void
-{
-    unset(
-        $_SESSION['recuperacao_arquivo'],
-        $_SESSION['recuperacao_email'],
-        $_SESSION['recuperacao_codigo'],
-        $_SESSION['recuperacao_pergunta'],
-        $_SESSION['recuperacao_inicio'],
-        $_SESSION['recuperacao_tentativas'],
-        $_SESSION['recuperacao_autorizada']
-    );
-}
-
-
-/* ==========================================
-   COMEÇAR NOVAMENTE
-========================================== */
-
-if (
-    isset($_GET['novo']) &&
-    $_GET['novo'] === '1'
-) {
-
-    limparRecuperacao();
-
-    header('Location: esqueci.php');
+if (($_GET['novo'] ?? null) === '1') {
+    foagRecuperacaoLimpar();
+    header('Location: esqueci.php', true, 303);
     exit;
 }
 
-
-/* ==========================================
-   RESTAURAR ETAPA 2
-========================================== */
-
-if (
-    !empty($_SESSION['recuperacao_arquivo']) &&
-    !empty($_SESSION['recuperacao_pergunta']) &&
-    empty($_SESSION['recuperacao_autorizada'])
-) {
-
-    $etapa = 2;
-
-    $pergunta =
-        $_SESSION['recuperacao_pergunta'];
-
-    $emailExibido =
-        $_SESSION['recuperacao_email'] ?? '';
+if (!empty($_SESSION['recuperacao_codigo']) && !empty($_SESSION['recuperacao_pergunta'])
+    && empty($_SESSION['recuperacao_autorizada'])) {
+    if (time() - (int)($_SESSION['recuperacao_inicio'] ?? 0) <= 600) {
+        $etapa = 2;
+        $pergunta = (string)$_SESSION['recuperacao_pergunta'];
+        $emailExibido = (string)($_SESSION['recuperacao_email'] ?? '');
+    } else {
+        foagRecuperacaoLimpar();
+    }
 }
 
-
-/* ==========================================
-   PROCESSAR FORMULÁRIO
-========================================== */
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $acao =
-        $_POST['acao'] ?? '';
-
-
-    /* ======================================
-       ETAPA 1 - LOCALIZAR E-MAIL
-    ====================================== */
-
-    if ($acao === 'buscar_email') {
-
-        limparRecuperacao();
-
-        $email =
-            strtolower(
-                trim(
-                    $_POST['email'] ?? ''
-                )
-            );
-
-
-        if (
-            $email === '' ||
-            !filter_var(
-                $email,
-                FILTER_VALIDATE_EMAIL
-            )
-        ) {
-
-            $erro =
-                'Digite um e-mail válido.';
-
-            $etapa = 1;
-
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $acao = $_POST['acao'] ?? '';
+    if (!foagRecuperacaoCSRFValido($_POST['foag_recuperacao_csrf'] ?? null)) {
+        $erro = 'Sua sessão expirou. Atualize a página e tente novamente.';
+    } elseif ($acao === 'buscar_email') {
+        foagRecuperacaoLimpar();
+        $etapa = 1;
+        $email = strtolower(trim((string)($_POST['email'] ?? '')));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
+            $erro = 'Digite um e-mail válido.';
         } else {
-
-            $pastaLogin =
-                __DIR__ .
-                '/../json/usuario_login';
-
-
-            if (!is_dir($pastaLogin)) {
-
-                $erro =
-                    'Não foi possível acessar os usuários cadastrados.';
-
-                $etapa = 1;
-
-            } else {
-
-                $arquivos =
-                    glob(
-                        $pastaLogin . '/*.json'
-                    ) ?: [];
-
-
-                $usuarioEncontrado = null;
-                $arquivoEncontrado = null;
-
-
-                foreach ($arquivos as $arquivo) {
-
-                    $conteudo =
-                        file_get_contents(
-                            $arquivo
-                        );
-
-
-                    if ($conteudo === false) {
-                        continue;
-                    }
-
-
-                    $dados =
-                        json_decode(
-                            $conteudo,
-                            true
-                        );
-
-
-                    if (!is_array($dados)) {
-                        continue;
-                    }
-
-
-                    $emailUsuario =
-                        strtolower(
-                            trim(
-                                $dados['email'] ?? ''
-                            )
-                        );
-
-
-                    if ($emailUsuario === $email) {
-
-                        $usuarioEncontrado =
-                            $dados;
-
-                        $arquivoEncontrado =
-                            $arquivo;
-
-                        break;
-                    }
-
-                }
-
-
-                if (!$usuarioEncontrado) {
-
-                    $erro =
-                        'Não encontramos uma conta com esse e-mail.';
-
-                    $etapa = 1;
-
-                } elseif (
-                    empty(
-                        $usuarioEncontrado[
-                            'pergunta_secreta'
-                        ]
-                    ) ||
-                    empty(
-                        $usuarioEncontrado[
-                            'resposta_secreta'
-                        ]
-                    )
-                ) {
-
-                    $erro =
-                        'Esta conta não possui pergunta de segurança cadastrada.';
-
-                    $etapa = 1;
-
+            try {
+                $pdo = foagRecuperacaoPDO();
+                $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'desconhecido');
+                if (!foagRecuperacaoConsumir($pdo, foagRecuperacaoChave('buscar-ip', $ip), 30, 3600, 3600)) {
+                    $erro = 'Muitas solicitações. Aguarde antes de tentar novamente.';
+                } elseif (foagRecuperacaoBloqueado($pdo, foagRecuperacaoChave('resposta-email', $email))) {
+                    $erro = 'A recuperação desta conta está temporariamente bloqueada. Tente mais tarde.';
                 } else {
-
-                    $_SESSION[
-                        'recuperacao_arquivo'
-                    ] =
-                        $arquivoEncontrado;
-
-
-                    $_SESSION[
-                        'recuperacao_email'
-                    ] =
-                        $usuarioEncontrado[
-                            'email'
-                        ];
-
-
-                    $_SESSION[
-                        'recuperacao_codigo'
-                    ] =
-                        $usuarioEncontrado[
-                            'codigo_usuario'
-                        ] ?? '';
-
-
-                    $_SESSION[
-                        'recuperacao_pergunta'
-                    ] =
-                        $usuarioEncontrado[
-                            'pergunta_secreta'
-                        ];
-
-
-                    $_SESSION[
-                        'recuperacao_inicio'
-                    ] =
-                        time();
-
-
-                    $_SESSION[
-                        'recuperacao_tentativas'
-                    ] =
-                        0;
-
-
-                    $pergunta =
-                        $_SESSION[
-                            'recuperacao_pergunta'
-                        ];
-
-
-                    $emailExibido =
-                        $_SESSION[
-                            'recuperacao_email'
-                        ];
-
-
-                    $etapa = 2;
-
-                }
-
-            }
-
-        }
-
-    }
-
-
-    /* ======================================
-       ETAPA 2 - VERIFICAR RESPOSTA
-    ====================================== */
-
-    if ($acao === 'verificar_resposta') {
-
-        if (
-            empty(
-                $_SESSION[
-                    'recuperacao_arquivo'
-                ]
-            ) ||
-            empty(
-                $_SESSION[
-                    'recuperacao_pergunta'
-                ]
-            )
-        ) {
-
-            limparRecuperacao();
-
-            $erro =
-                'A recuperação expirou. Digite seu e-mail novamente.';
-
-            $etapa = 1;
-
-        } else {
-
-            $inicio =
-                $_SESSION[
-                    'recuperacao_inicio'
-                ] ?? 0;
-
-
-            if (
-                !$inicio ||
-                (time() - $inicio) > 600
-            ) {
-
-                limparRecuperacao();
-
-                $erro =
-                    'O tempo para recuperação expirou. Digite seu e-mail novamente.';
-
-                $etapa = 1;
-
-            } else {
-
-                $tentativas =
-                    $_SESSION[
-                        'recuperacao_tentativas'
-                    ] ?? 0;
-
-
-                $arquivo =
-                    $_SESSION[
-                        'recuperacao_arquivo'
-                    ];
-
-
-                if (!file_exists($arquivo)) {
-
-                    limparRecuperacao();
-
-                    $erro =
-                        'Não foi possível localizar sua conta.';
-
-                    $etapa = 1;
-
-                } else {
-
-                    $conteudo =
-                        file_get_contents(
-                            $arquivo
-                        );
-
-
-                    $dados =
-                        json_decode(
-                            $conteudo,
-                            true
-                        );
-
-
-                    if (
-                        !is_array($dados) ||
-                        empty(
-                            $dados[
-                                'resposta_secreta'
-                            ]
-                        )
-                    ) {
-
-                        $erro =
-                            'Não foi possível verificar sua resposta.';
-
-                        $etapa = 2;
-
+                    $q = $pdo->prepare('SELECT codigo_usuario, email, pergunta_secreta, resposta_secreta_hash
+                        FROM usuarios WHERE email=? LIMIT 1');
+                    $q->execute([$email]);
+                    $conta = $q->fetch(PDO::FETCH_ASSOC);
+                    if (!is_array($conta) || trim((string)($conta['pergunta_secreta'] ?? '')) === ''
+                        || trim((string)($conta['resposta_secreta_hash'] ?? '')) === '') {
+                        $erro = 'Não foi possível iniciar a recuperação com esse e-mail.';
                     } else {
-
-                        $resposta =
-                            normalizarResposta(
-                                $_POST[
-                                    'resposta'
-                                ] ?? ''
-                            );
-
-
-                        if ($resposta === '') {
-
-                            $erro =
-                                'Digite sua resposta.';
-
-                            $etapa = 2;
-
-                        } elseif (
-                            password_verify(
-                                $resposta,
-                                $dados[
-                                    'resposta_secreta'
-                                ]
-                            )
-                        ) {
-
-                            $_SESSION[
-                                'recuperacao_autorizada'
-                            ] =
-                                true;
-
-
-                            $_SESSION[
-                                'recuperacao_inicio'
-                            ] =
-                                time();
-
-
-                            header(
-                                'Location: mudar.php'
-                            );
-
-                            exit;
-
-                        } else {
-
-                            $tentativas++;
-
-                            $_SESSION[
-                                'recuperacao_tentativas'
-                            ] =
-                                $tentativas;
-
-
-                            if ($tentativas >= 5) {
-
-                                limparRecuperacao();
-
-                                $erro =
-                                    'Limite de tentativas atingido. Comece novamente.';
-
-                                $etapa = 1;
-
-                            } else {
-
-                                $restantes =
-                                    5 -
-                                    $tentativas;
-
-
-                                $erro =
-                                    'Resposta incorreta. Restam '
-                                    .
-                                    $restantes
-                                    .
-                                    ' tentativa(s).';
-
-
-                                $pergunta =
-                                    $_SESSION[
-                                        'recuperacao_pergunta'
-                                    ];
-
-
-                                $emailExibido =
-                                    $_SESSION[
-                                        'recuperacao_email'
-                                    ];
-
-
-                                $etapa = 2;
-
-                            }
-
-                        }
-
+                        $_SESSION['recuperacao_codigo'] = (string)$conta['codigo_usuario'];
+                        $_SESSION['recuperacao_email'] = (string)$conta['email'];
+                        $_SESSION['recuperacao_pergunta'] = (string)$conta['pergunta_secreta'];
+                        $_SESSION['recuperacao_inicio'] = time();
+                        $_SESSION['recuperacao_tentativas'] = 0;
+                        $pergunta = $_SESSION['recuperacao_pergunta'];
+                        $emailExibido = $_SESSION['recuperacao_email'];
+                        $etapa = 2;
                     }
-
                 }
-
+            } catch (Throwable $ex) {
+                error_log('[FOAG recuperar senha] Consulta: ' . $ex->getMessage());
+                $erro = 'Serviço temporariamente indisponível. Tente novamente.';
             }
-
         }
-
+    } elseif ($acao === 'verificar_resposta') {
+        $inicio = (int)($_SESSION['recuperacao_inicio'] ?? 0);
+        $codigo = (string)($_SESSION['recuperacao_codigo'] ?? '');
+        $email = (string)($_SESSION['recuperacao_email'] ?? '');
+        if ($codigo === '' || $email === '' || $inicio < 1 || time() - $inicio > 600
+            || !empty($_SESSION['recuperacao_autorizada'])) {
+            foagRecuperacaoLimpar();
+            $erro = 'A recuperação expirou. Digite seu e-mail novamente.';
+            $etapa = 1;
+        } else {
+            $etapa = 2;
+            $pergunta = (string)($_SESSION['recuperacao_pergunta'] ?? '');
+            $emailExibido = $email;
+            $resposta = foagRecuperacaoNormalizarResposta((string)($_POST['resposta'] ?? ''));
+            if ($resposta === '') {
+                $erro = 'Digite sua resposta.';
+            } elseif (strlen($resposta) > 512) {
+                $erro = 'Resposta muito longa.';
+            } else {
+                try {
+                    $pdo = foagRecuperacaoPDO();
+                    $chaveEmail = foagRecuperacaoChave('resposta-email', $email);
+                    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'desconhecido');
+                    if (foagRecuperacaoBloqueado($pdo, $chaveEmail)) {
+                        foagRecuperacaoLimpar();
+                        $erro = 'Limite de tentativas atingido. Tente novamente mais tarde.';
+                        $etapa = 1;
+                    } elseif (!foagRecuperacaoConsumir($pdo, foagRecuperacaoChave('resposta-ip', $ip), 50, 3600, 3600)) {
+                        foagRecuperacaoLimpar();
+                        $erro = 'Muitas tentativas. Aguarde para tentar novamente.';
+                        $etapa = 1;
+                    } else {
+                        $q = $pdo->prepare('SELECT resposta_secreta_hash FROM usuarios
+                            WHERE codigo_usuario=? AND email=? LIMIT 1');
+                        $q->execute([$codigo, $email]);
+                        $hash = $q->fetchColumn();
+                        if (is_string($hash) && $hash !== '' && password_verify($resposta, $hash)) {
+                            $_SESSION['recuperacao_autorizada'] = true;
+                            $_SESSION['recuperacao_inicio'] = time();
+                            $_SESSION['recuperacao_tentativas'] = 0;
+                            foagRecuperacaoApagarLimite($pdo, $chaveEmail);
+                            header('Location: mudar.php', true, 303);
+                            exit;
+                        }
+                        // Bloqueio por conta persistente entre sessoes, alem do limite por IP.
+                        $_SESSION['recuperacao_tentativas'] = (int)($_SESSION['recuperacao_tentativas'] ?? 0) + 1;
+                        if (!foagRecuperacaoConsumir($pdo, $chaveEmail, 5, 1800, 1800)
+                            || $_SESSION['recuperacao_tentativas'] >= 5) {
+                            foagRecuperacaoLimpar();
+                            $erro = 'Limite de tentativas atingido. Tente novamente em 30 minutos.';
+                            $etapa = 1;
+                        } else {
+                            $restam = 5 - (int)$_SESSION['recuperacao_tentativas'];
+                            $erro = 'Resposta incorreta. Restam ' . $restam . ' tentativa(s).';
+                        }
+                    }
+                } catch (Throwable $ex) {
+                    error_log('[FOAG recuperar senha] Verificacao: ' . $ex->getMessage());
+                    $erro = 'Serviço temporariamente indisponível. Tente novamente.';
+                }
+            }
+        }
+    } else {
+        $erro = 'Operação inválida.';
     }
-
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -650,6 +284,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             name="acao"
                             value="buscar_email"
                         >
+                        <input type="hidden" name="foag_recuperacao_csrf" value="<?= htmlspecialchars(foagRecuperacaoToken(), ENT_QUOTES, 'UTF-8') ?>">
 
 
                         <div class="campo">
@@ -762,6 +397,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             name="acao"
                             value="verificar_resposta"
                         >
+                        <input type="hidden" name="foag_recuperacao_csrf" value="<?= htmlspecialchars(foagRecuperacaoToken(), ENT_QUOTES, 'UTF-8') ?>">
 
 
                         <div class="campo">

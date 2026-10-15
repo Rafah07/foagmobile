@@ -165,98 +165,60 @@ $categorias_insignias = [
     'presenca' => ['nome' => '🔥 Presença', 'icone' => 'fa-solid fa-fire']
 ];
 
-// Funções
-function usuarioTemInsignia($codigoUsuario, $insigniaId) {
-    $caminho = __DIR__ . '/../json/usuarios/' . $codigoUsuario . '/insignias.json';
-    if (!file_exists($caminho)) return false;
-    $dados = json_decode(file_get_contents($caminho), true);
-    return is_array($dados) && in_array($insigniaId, $dados);
+// Insignias do FOAG: registro oficial no MySQL (importa insignias.json uma unica vez).
+require_once __DIR__ . '/../../includes/foag_usuario_extras.php';
+function foagInsigniasIds(string $codigoUsuario): array {
+    $codigoUsuario=foagExtraCodigo($codigoUsuario);
+    $antigo=dirname(__DIR__,2).'/json/usuarios/'.$codigoUsuario.'/insignias.json';
+    $dados=foagExtraCarregar(foagPerfilConectar(),$codigoUsuario,'insignias',$antigo,[]);
+    return array_values(array_unique(array_filter($dados, 'is_string')));
 }
-
-function desbloquearInsignia($codigoUsuario, $insigniaId) {
-    $caminho = __DIR__ . '/../json/usuarios/' . $codigoUsuario . '/insignias.json';
-    $pasta = dirname($caminho);
-    if (!is_dir($pasta)) return false;
-    
-    $insignias = [];
-    if (file_exists($caminho)) {
-        $insignias = json_decode(file_get_contents($caminho), true) ?: [];
-    }
-    
-    if (!in_array($insigniaId, $insignias)) {
-        $insignias[] = $insigniaId;
-        return file_put_contents($caminho, json_encode($insignias, JSON_PRETTY_PRINT)) !== false;
-    }
-    return true;
+function usuarioTemInsignia($codigoUsuario,$insigniaId) {
+    return in_array((string)$insigniaId,foagInsigniasIds((string)$codigoUsuario),true);
 }
-
+function desbloquearInsignia($codigoUsuario,$insigniaId) {
+    try {
+        $codigoUsuario=foagExtraCodigo((string)$codigoUsuario);
+        $id=(string)$insigniaId;
+        if($id==='' || strlen($id)>100)return false;
+        $antigo=dirname(__DIR__,2).'/json/usuarios/'.$codigoUsuario.'/insignias.json';
+        foagExtraAtualizar(foagPerfilConectar(),$codigoUsuario,'insignias',$antigo,[],
+            static function(array $ids) use($id):array {if(!in_array($id,$ids,true))$ids[]=$id;return $ids;});
+        return true;
+    } catch(Throwable $erro) {error_log('[FOAG insignias 2C4] '.$erro->getMessage());return false;}
+}
 function getInsigniasUsuario($codigoUsuario) {
     global $insignias_disponiveis;
-    
-    $caminho = __DIR__ . '/../json/usuarios/' . $codigoUsuario . '/insignias.json';
-    if (!file_exists($caminho)) return [];
-    
-    $ids = json_decode(file_get_contents($caminho), true) ?: [];
-    $idsValidos = array_filter($ids, function($id) use ($insignias_disponiveis) {
-        return in_array($id, array_column($insignias_disponiveis, 'id'));
-    });
-    
-    return array_filter($insignias_disponiveis, function($insignia) use ($idsValidos) {
-        return in_array($insignia['id'], $idsValidos);
+    $ids=foagInsigniasIds((string)$codigoUsuario);
+    return array_filter($insignias_disponiveis,static function($insignia) use($ids) {
+        return in_array((string)($insignia['id']??''),$ids,true);
     });
 }
-
 function verificarDesbloquearInsignias($codigoUsuario) {
-    global $insignias_disponiveis;
-    
-    $caminhoPerfil = __DIR__ . '/../json/usuarios/' . $codigoUsuario . '/perfil.json';
-    if (!file_exists($caminhoPerfil)) return;
-    
-    $perfil = json_decode(file_get_contents($caminhoPerfil), true);
-    
-    // Desbloquear por estrelas
-    if (isset($perfil['estrelas'])) {
-        $estrelas = $perfil['estrelas'];
-        if ($estrelas >= 100) desbloquearInsignia($codigoUsuario, 'cacador3');
-        elseif ($estrelas >= 50) desbloquearInsignia($codigoUsuario, 'cacador2');
-        elseif ($estrelas >= 10) desbloquearInsignia($codigoUsuario, 'cacador1');
+    $codigoUsuario=foagExtraCodigo((string)$codigoUsuario);
+    $pdo=foagPerfilConectar();
+    $q=$pdo->prepare('SELECT saldo,conteudo_json FROM foag_pontos WHERE codigo_usuario=?');
+    $q->execute([$codigoUsuario]);$pontos=$q->fetch(PDO::FETCH_ASSOC)?:[];
+    $saldo=(int)($pontos['saldo']??0);
+    $dadosPontos=json_decode((string)($pontos['conteudo_json']??'{}'),true)?:[];
+    $dias=(int)($dadosPontos['controle']['frequencia']['sequencia_presenca']['dias']??0);
+    $q=$pdo->prepare("SELECT conteudo_json FROM foag_estudos_documentos WHERE codigo_usuario=? AND tipo='pomodoro'");
+    $q->execute([$codigoUsuario]);$pomodoro=json_decode((string)($q->fetchColumn()?:'{}'),true)?:[];
+    $sessoes=is_array($pomodoro['sessions']??null)?$pomodoro['sessions']:[];
+    $quantidade=0;
+    foreach($sessoes as $sessao) {
+        if(is_array($sessao) && in_array((string)($sessao['mode']??''),['focus','foco'],true)) $quantidade++;
     }
-    
-    // Desbloquear por presença
-    if (isset($perfil['dias_consecutivos'])) {
-        $dias = $perfil['dias_consecutivos'];
-        if ($dias >= 100) desbloquearInsignia($codigoUsuario, 'presenca3');
-        elseif ($dias >= 30) desbloquearInsignia($codigoUsuario, 'presenca2');
-        elseif ($dias >= 7) desbloquearInsignia($codigoUsuario, 'presenca1');
+    foreach([['v'=>$saldo,'marcos'=>[10=>'cacador1',50=>'cacador2',100=>'cacador3']],
+             ['v'=>$dias,'marcos'=>[7=>'presenca1',30=>'presenca2',100=>'presenca3']],
+             ['v'=>$quantidade,'marcos'=>[10=>'pomodoro1',50=>'pomodoro2',100=>'pomodoro3']]] as $grupo) {
+        foreach($grupo['marcos'] as $minimo=>$id) if($grupo['v'] >= $minimo) desbloquearInsignia($codigoUsuario,$id);
     }
-    
-    // Desbloquear por pomodoro
-    if (isset($perfil['pomodoros'])) {
-        $pomodoros = $perfil['pomodoros'];
-        if ($pomodoros >= 100) desbloquearInsignia($codigoUsuario, 'pomodoro3');
-        elseif ($pomodoros >= 50) desbloquearInsignia($codigoUsuario, 'pomodoro2');
-        elseif ($pomodoros >= 10) desbloquearInsignia($codigoUsuario, 'pomodoro1');
-    }
-    
-    // Contar quantas insígnias o usuário tem
-    $insignias = getInsigniasUsuario($codigoUsuario);
-    if (count($insignias) >= 10) {
-        desbloquearInsignia($codigoUsuario, 'colecionador');
-    }
+    if(count(getInsigniasUsuario($codigoUsuario))>=10)desbloquearInsignia($codigoUsuario,'colecionador');
 }
-
 function garantirArquivoInsignias($codigoUsuario) {
-    $caminho = __DIR__ . '/../json/usuarios/' . $codigoUsuario . '/insignias.json';
-    $pasta = dirname($caminho);
-    
-    if (!is_dir($pasta)) {
-        mkdir($pasta, 0775, true);
-    }
-    
-    if (!file_exists($caminho)) {
-        file_put_contents($caminho, json_encode([], JSON_PRETTY_PRINT));
-    }
-    
-    return $caminho;
+    // Compatibilidade de retorno; nenhuma pasta ou arquivo e criado.
+    foagInsigniasIds((string)$codigoUsuario);
+    return dirname(__DIR__,2).'/json/usuarios/'.foagExtraCodigo((string)$codigoUsuario).'/insignias.json';
 }
 ?>

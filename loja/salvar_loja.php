@@ -251,16 +251,7 @@ if ($itemId === '') {
 $pastaUsuario =
     __DIR__ . '/../json/usuarios/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    if (!mkdir($pastaUsuario, 0777, true)) {
-        responderLoja(
-            false,
-            'Não foi possível criar a pasta do usuário.',
-            [],
-            500
-        );
-    }
-}
+// Nao criar pasta JSON; saldo e inventario existem independentemente no MySQL.
 
 $arquivoLoja =
     $pastaUsuario . '/loja.json';

@@ -82,22 +82,6 @@ $arquivoFlashcards =
     $pastaUsuario . '/flashcards.json';
 
 
-if (
-    !is_dir($pastaUsuario) ||
-    !file_exists($arquivoFlashcards)
-) {
-
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Dados de flashcards não encontrados.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-}
-
-
 // ======================================
 // RECEBER JSON
 // ======================================
@@ -200,62 +184,10 @@ if (
 
 // ======================================
 // ABRIR ARQUIVO COM BLOQUEIO
-// ======================================
-
-$handle =
-    fopen(
-        $arquivoFlashcards,
-        'c+'
-    );
-
-
-if (!$handle) {
-
-    http_response_code(500);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Não foi possível abrir o arquivo.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-}
-
-
-if (!flock($handle, LOCK_EX)) {
-
-    fclose($handle);
-
-    http_response_code(500);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Não foi possível bloquear o arquivo.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-}
-
-
-// ======================================
-// LER JSON
-// ======================================
-
-rewind($handle);
-
-$conteudo =
-    stream_get_contents(
-        $handle
-    );
-
-
-$flashcardsData =
-    json_decode(
-        $conteudo,
-        true
-    );
-
+// Leitura de Flashcards diretamente do MySQL.
 $flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
+
+
 
 
 if (
@@ -263,9 +195,6 @@ if (
     !isset($flashcardsData['baralhos']) ||
     !is_array($flashcardsData['baralhos'])
 ) {
-
-    flock($handle, LOCK_UN);
-    fclose($handle);
 
     http_response_code(500);
 
@@ -337,9 +266,6 @@ if (
     $indiceBaralho === null ||
     $indiceCartao === null
 ) {
-
-    flock($handle, LOCK_UN);
-    fclose($handle);
 
     http_response_code(404);
 
@@ -516,9 +442,6 @@ $json =
 
 if ($json === false) {
 
-    flock($handle, LOCK_UN);
-    fclose($handle);
-
     http_response_code(500);
 
     echo json_encode([
@@ -534,9 +457,7 @@ if ($json === false) {
 // ESCREVER
 // ======================================
 
-$resultadoEscrita = foag_flash_salvar_bloqueado($codigoUsuario,$handle,$json);
-flock($handle, LOCK_UN);
-fclose($handle);
+$resultadoEscrita = foag_flash_salvar($codigoUsuario,$arquivoFlashcards,$json);
 
 
 if ($resultadoEscrita === false) {

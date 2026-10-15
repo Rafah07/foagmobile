@@ -59,26 +59,8 @@ $pastaUsuario =
     . '/../../json/usuarios/'
     . $codigoUsuario;
 
-if (
-    !is_dir(
-        $pastaUsuario
-    )
-) {
-    http_response_code(
-        404
-    );
-
-    echo json_encode(
-        [
-            'sucesso' => false,
-            'mensagem' =>
-                'Pasta do usuário não encontrada.'
-        ],
-        JSON_UNESCAPED_UNICODE
-    );
-
-    exit;
-}
+// Nao bloquear o salvamento no MySQL caso a pasta JSON nao exista.
+// O caminho legado abaixo e utilizado apenas como espelho opcional.
 
 $payload =
     json_decode(

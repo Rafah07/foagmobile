@@ -87,42 +87,24 @@ function foag_boletim_escrever_espelho(string $arquivo, string $texto): void
  */
 function foag_boletim_salvar(string $codigo, string $arquivo, array $dados): void
 {
-    $codigo = foag_boletim_codigo($codigo);
-    $texto = foag_boletim_json($dados);
-    $pdo = foag_boletim_pdo();
-    $anterior = is_file($arquivo) ? file_get_contents($arquivo) : null;
-    if ($anterior === false) throw new RuntimeException('Falha ao preservar JSON anterior.');
-    $precisaEspelho = ($anterior !== $texto);
-    $espelhoAlterado = false;
+    $codigo=foag_boletim_codigo($codigo);
+    $texto=foag_boletim_json($dados);
+    $pdo=foag_boletim_pdo();
+    $pdo->beginTransaction();
     try {
-        $pdo->beginTransaction();
-        $select = $pdo->prepare('SELECT conteudo_json FROM foag_boletins WHERE codigo_usuario = ? FOR UPDATE');
-        $select->execute([$codigo]);
-        $conteudoAtual = $select->fetchColumn();
-        if ($conteudoAtual === false) {
+        $query=$pdo->prepare('SELECT conteudo_json FROM foag_boletins WHERE codigo_usuario=? FOR UPDATE');
+        $query->execute([$codigo]);
+        $atual=$query->fetchColumn();
+        if ($atual===false) {
             $pdo->prepare('INSERT INTO foag_boletins (codigo_usuario,conteudo_json) VALUES (?,?)')
                 ->execute([$codigo,$texto]);
-        } elseif ($conteudoAtual !== $texto) {
+        } elseif ($atual!==$texto) {
             $pdo->prepare('UPDATE foag_boletins SET conteudo_json=?,atualizado_em=CURRENT_TIMESTAMP WHERE codigo_usuario=?')
                 ->execute([$texto,$codigo]);
         }
-        if ($precisaEspelho) {
-            foag_boletim_escrever_espelho($arquivo, $texto);
-            $espelhoAlterado = true;
-        }
+        // Sem espelho: salvar no MySQL nunca depende de permissao de arquivo JSON.
         $pdo->commit();
-    } catch (Throwable $erro) {
-        if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($espelhoAlterado) {
-            try {
-                if ($anterior === null) @unlink($arquivo);
-                else foag_boletim_escrever_espelho($arquivo, $anterior);
-            } catch (Throwable $restauracao) {
-                error_log('FOAG Boletim: falha ao restaurar JSON: '.$restauracao->getMessage());
-            }
-        }
-        throw $erro;
-    }
+    } catch (Throwable $e) {if($pdo->inTransaction())$pdo->rollBack();throw $e;}
 }
 
 /** Matérias ja foram migradas na etapa 6A. Nunca escrever somente o JSON. */
@@ -132,6 +114,6 @@ function foag_boletim_salvar_materias(string $codigo, string $arquivo, array $da
         throw new RuntimeException('Integracao de Materias 6A nao instalada.');
     }
     if (foag_est_salvar_texto($codigo, 'materias', $arquivo, foag_boletim_json($dados)) === false) {
-        throw new RuntimeException('Falha ao sincronizar materias no MySQL e no JSON.');
+        throw new RuntimeException('Falha ao sincronizar materias no MySQL.');
     }
 }

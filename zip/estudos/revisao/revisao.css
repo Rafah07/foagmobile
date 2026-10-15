@@ -1,0 +1,28 @@
+/* Revisão FOAG — utiliza a base de Estudos e mantém os temas */
+.revisao-page{display:flex;flex-direction:column;gap:22px}
+.revision-hero{display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#e7f5ff,#f6fbff);border:1px solid #d7eafa;border-radius:19px;padding:28px}
+.revision-hero-icon{display:grid;place-items:center;width:70px;height:70px;flex-shrink:0;border-radius:20px;background:#38a5ff;color:white;font-size:30px}
+.revision-kicker{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2586ca}
+.revision-hero h2{margin:5px 0 7px;font-size:21px;color:#23344a}
+.revision-hero p{margin:0;font-size:13px;color:#72849a}
+.revision-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.revision-stats article{padding:20px;border:1px solid #e3ebf4;border-radius:16px;background:var(--card-bg,#fff);display:flex;align-items:center;gap:14px}
+.revision-stats article>i{font-size:23px;color:#38a5ff;background:#edf8ff;border-radius:12px;padding:13px}
+.revision-stats strong{display:block;font-size:24px;color:#23344a}.revision-stats span{font-size:12px;color:#8090a3}
+.revision-content{padding:22px}.revision-filters{display:flex;align-items:center;gap:10px;margin:18px 0}
+.revision-search{display:flex;align-items:center;gap:9px;flex:1;background:#f7f9fc;border:1px solid #e2eaf4;border-radius:12px;padding:0 13px;color:#8492a4}
+.revision-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:13px 0;font-family:inherit}
+.revision-filters select{border-radius:12px;border:1px solid #e2eaf4;padding:12px;background:#f7f9fc;color:#44556b;font-family:inherit}
+.revision-list{display:grid;gap:11px}.revision-card{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid #e5ecf5;background:#fbfcff;border-radius:14px}
+.revision-card-icon{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:12px;background:#e7f4ff;color:#2298f0;font-size:19px}
+.revision-card-main{flex:1;min-width:0}.revision-card-main h3{margin:0 0 5px;font-size:15px;color:#2a3b51;overflow-wrap:anywhere}.revision-card-main p{font-size:12px;color:#8794a5;margin:0 0 7px}
+.revision-status{display:inline-block;font-size:10px;font-weight:700;border-radius:50px;padding:4px 9px;background:#edf5fc;color:#4081b8}.revision-status.fresh{background:#fff4e4;color:#b67a19}.revision-status.recent{background:#e9f8ed;color:#328553}
+.revision-start{background:#38a5ff;color:#fff;text-decoration:none;border-radius:11px;padding:11px 17px;font-size:12px;font-weight:700}.revision-start:hover{background:#148adf}
+.revision-empty{text-align:center;padding:45px 16px;color:#8898aa}.revision-empty i{font-size:30px;color:#38a5ff}.revision-empty h3{margin:15px 0 5px;color:#384a5e}.revision-empty p{margin:0 0 19px;font-size:13px}
+@media(max-width:700px){.revision-stats{grid-template-columns:1fr}.revision-hero{padding:20px;gap:12px}.revision-hero-icon{width:52px;height:52px;font-size:22px}.revision-hero h2{font-size:17px}.revision-filters{flex-direction:column;align-items:stretch}.revision-card{flex-wrap:wrap}.revision-start{margin-left:auto}}
+@media(prefers-color-scheme:dark){html.dark-mode .revision-hero,body.dark-mode .revision-hero{background:#202f43;border-color:#35485f}}
+html.dark-mode .revision-hero,body.dark-mode .revision-hero{background:linear-gradient(110deg,#1e3548,#1a2637);border-color:#384c5e}
+html.dark-mode .revision-hero h2,body.dark-mode .revision-hero h2,html.dark-mode .revision-stats strong,body.dark-mode .revision-stats strong,html.dark-mode .revision-card-main h3,body.dark-mode .revision-card-main h3{color:#eef6ff}
+html.dark-mode .revision-stats article,body.dark-mode .revision-stats article,html.dark-mode .revision-card,body.dark-mode .revision-card{background:#202c3b;border-color:#39495d}
+html.dark-mode .revision-search,body.dark-mode .revision-search,html.dark-mode .revision-filters select,body.dark-mode .revision-filters select{background:#1a2534;border-color:#38495c;color:#d3e2f3}
+html.dark-mode .revision-search input,body.dark-mode .revision-search input{color:#e3f0fd}

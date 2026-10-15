@@ -97,7 +97,9 @@ function foag_est_salvar_texto(string $codigo, string $tipo, string $arquivo, $t
         if (!is_array($dados)) throw new RuntimeException('Tentativa de salvar JSON invalido.');
         $texto = foag_est_json($dados);
         $pdo = foag_est_pdo();
-        $anterior = is_file($arquivo) ? file_get_contents($arquivo) : null;
+        // Sem pasta JSON, o salvamento segue apenas pelo MySQL.
+        $manterEspelho = is_dir(dirname($arquivo));
+        $anterior = ($manterEspelho && is_file($arquivo)) ? file_get_contents($arquivo) : null;
         if ($anterior === false) throw new RuntimeException('Falha ao preservar JSON antigo.');
         $alterado = false;
         try {
@@ -105,8 +107,10 @@ function foag_est_salvar_texto(string $codigo, string $tipo, string $arquivo, $t
             $sql='INSERT INTO foag_estudos_documentos (codigo_usuario,tipo,conteudo_json) VALUES (?,?,?) '
                 .'ON DUPLICATE KEY UPDATE conteudo_json=VALUES(conteudo_json), atualizado_em=CURRENT_TIMESTAMP';
             $pdo->prepare($sql)->execute([$codigo,$tipo,$texto]);
-            foag_est_escrever_espelho($arquivo, $texto);
-            $alterado = true;
+            if ($manterEspelho) {
+                foag_est_escrever_espelho($arquivo, $texto);
+                $alterado = true;
+            }
             $pdo->commit();
             return strlen($texto);
         } catch (Throwable $e) {

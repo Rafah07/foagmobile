@@ -93,14 +93,8 @@ $arquivoLock = null;
 $pdo = null;
 
 try {
-    foreach ([$pastaLogin, $pastaUsuarios] as $diretorio) {
-        if (!is_dir($diretorio) && !mkdir($diretorio, 0755, true) && !is_dir($diretorio)) {
-            throw new RuntimeException('Pasta JSON sem permissao de escrita.');
-        }
-    }
-
-    // Preserva a protecao original contra dois cadastros simultaneos.
-    $arquivoLock = fopen($pastaLogin . '/.cadastro.lock', 'c');
+    // Lock no diretorio temporario, sem depender dos JSON de login.
+    $arquivoLock = fopen(sys_get_temp_dir() . '/foag_cadastro_mysql.lock', 'c');
     if ($arquivoLock === false || !flock($arquivoLock, LOCK_EX)) {
         throw new RuntimeException('Nao foi possivel bloquear cadastros simultaneos.');
     }
@@ -132,14 +126,6 @@ try {
         throw new EmailJaCadastrado('E-mail ja cadastrado no MySQL.');
     }
 
-    foreach (glob($pastaLogin . '/*.json') ?: [] as $arquivo) {
-        $dados = json_decode((string) @file_get_contents($arquivo), true);
-        if (is_array($dados) && isset($dados['email'])
-            && strcasecmp(trim((string) $dados['email']), $email) === 0) {
-            throw new EmailJaCadastrado('E-mail ja cadastrado nos JSON.');
-        }
-    }
-
     // Codigo de 5 caracteres: inexistente TANTO no MySQL QUANTO nos JSON.
     $buscarCodigo = $pdo->prepare('SELECT codigo_usuario FROM usuarios WHERE codigo_usuario = :codigo LIMIT 1');
     $codigoUsuario = null;
@@ -148,9 +134,6 @@ try {
         $candidato = '';
         for ($i = 0; $i < 5; ++$i) {
             $candidato .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
-        }
-        if (is_dir($pastaUsuarios . '/' . $candidato)) {
-            continue;
         }
         $buscarCodigo->execute(['codigo' => $candidato]);
         if ($buscarCodigo->fetchColumn() === false) {
@@ -163,13 +146,7 @@ try {
     }
 
     $arquivoBase = criarNomeArquivoUsuario($nome);
-    $caminhoArquivoLogin = $pastaLogin . '/' . $arquivoBase . '.json';
-    if (file_exists($caminhoArquivoLogin)) {
-        $caminhoArquivoLogin = $pastaLogin . '/' . $arquivoBase . '_' . $codigoUsuario . '.json';
-    }
-    if (file_exists($caminhoArquivoLogin)) {
-        throw new RuntimeException('Colisao no arquivo de login JSON.');
-    }
+    $caminhoArquivoLogin = $pastaLogin . '/' . $arquivoBase . '_' . $codigoUsuario . '.json';
 
     $agora = date('Y-m-d H:i:s');
     $dadosPerfil = [
@@ -222,21 +199,26 @@ try {
         'termos' => 1
     ]);
 
-    // Criar arquivos JSON apenas enquanto as outras paginas precisarem deles.
-    $pastaUsuario = $pastaUsuarios . '/' . $codigoUsuario;
-    if (!mkdir($pastaUsuario, 0755)) {
-        throw new RuntimeException('Nao foi possivel criar a pasta do estudante.');
-    }
-    $pastaCriada = $pastaUsuario;
-
-    salvarJsonNovo($pastaUsuario . '/perfil.json', $dadosPerfil);
-    foreach (['agenda.json', 'calendario.json', 'horario.json', 'pomodoro.json', 'notas.json'] as $nomeJson) {
-        salvarJsonNovo($pastaUsuario . '/' . $nomeJson, []);
-    }
-    salvarJsonNovo($caminhoArquivoLogin, $dadosLogin);
-    $arquivoLoginCriado = $caminhoArquivoLogin;
-
+    // O banco confirma primeiro. Se nao houver pasta JSON, o cadastro continua valido.
     $pdo->commit();
+    if (is_dir($pastaUsuarios) && is_dir($pastaLogin)) {
+        try {
+            $pastaUsuario = $pastaUsuarios . '/' . $codigoUsuario;
+            if (!is_dir($pastaUsuario) && !mkdir($pastaUsuario, 0755, true)) {
+                throw new RuntimeException('Espelho de cadastro indisponivel.');
+            }
+            $pastaCriada = $pastaUsuario;
+            salvarJsonNovo($pastaUsuario . '/perfil.json', $dadosPerfil);
+            foreach (['agenda.json','calendario.json','horario.json','pomodoro.json','notas.json'] as $nomeJson) {
+                salvarJsonNovo($pastaUsuario . '/' . $nomeJson, []);
+            }
+            salvarJsonNovo($caminhoArquivoLogin, $dadosLogin);
+            $arquivoLoginCriado = $caminhoArquivoLogin;
+        } catch (Throwable $espelhoErro) {
+            error_log('[FOAG cadastro 2C4] Copia JSON opcional: ' . $espelhoErro->getMessage());
+            // Nao remover conta MySQL que ja foi confirmada.
+        }
+    }
     $mensagemFinal = 'Cadastro realizado com sucesso :)';
     $redirecionamento = '../login/index.php';
 } catch (Throwable $erro) {

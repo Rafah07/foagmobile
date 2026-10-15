@@ -11,15 +11,7 @@ if (empty($_SESSION['codigo_usuario'])) {
 
 $codigoUsuario = $_SESSION['codigo_usuario'];
 
-$baseJsonDir =
-    __DIR__ . '/../../json/usuarios';
-
-$pastaUsuario =
-    $baseJsonDir . '/' . $codigoUsuario;
-
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
-}
+$pastaUsuario = __DIR__ . '/../../json/usuarios/' . $codigoUsuario;
 
 
 // ======================================
@@ -36,37 +28,18 @@ if ($idBaralho === '') {
 
 
 // ======================================
-// FLASHCARDS.JSON
+// Flashcards sao lidos diretamente do MySQL
 // ======================================
-
-$arquivoFlashcards =
-    $pastaUsuario . '/flashcards.json';
-
-if (!file_exists($arquivoFlashcards)) {
-    header('Location: flashcards.php');
-    exit;
+$arquivoFlashcards = $pastaUsuario . '/flashcards.json';
+try {
+    $flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
+} catch (Throwable $erro) {
+    error_log('[FOAG flashcards MySQL] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar o baralho agora.');
 }
 
-$flashcardsData =
-    json_decode(
-        file_get_contents($arquivoFlashcards),
-        true
-    );
-
-if (
-    !is_array($flashcardsData) ||
-    !isset($flashcardsData['baralhos']) ||
-    !is_array($flashcardsData['baralhos'])
-) {
-    header('Location: flashcards.php');
-    exit;
-}
-
-
 // ======================================
-// FOAG 6B: usa dados atuais do MySQL
-$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
-
 // ENCONTRAR BARALHO
 // ======================================
 
@@ -103,56 +76,23 @@ if (
 
 
 // ======================================
-// PEGAR MATÉRIA DO materias.json
+// Materia associada ao baralho: MySQL
 // ======================================
-
-$arquivoMaterias =
-    $pastaUsuario . '/materias.json';
-
+$arquivoMaterias = $pastaUsuario . '/materias.json';
 $materiaAtual = null;
-
-if (file_exists($arquivoMaterias)) {
-
-    $materiasData =
-        json_decode(
-            file_get_contents($arquivoMaterias),
-            true
-        );
-
-    if (
-        is_array($materiasData) &&
-        isset($materiasData['materias']) &&
-        is_array($materiasData['materias'])
-    ) {
-
-        foreach (
-            $materiasData['materias']
-            as $materia
-        ) {
-
-            $nomeMateria =
-                trim(
-                    $materia['nome']
-                    ?? ''
-                );
-
-            $nomeBaralho =
-                trim(
-                    $baralhoAtual['materia']
-                    ?? ''
-                );
-
-            if (
-                mb_strtolower($nomeMateria) ===
-                mb_strtolower($nomeBaralho)
-            ) {
-
-                $materiaAtual =
-                    $materia;
-
-                break;
-            }
-        }
+try {
+    $materiasData = foag_est_ler($codigoUsuario, 'materias', $arquivoMaterias);
+} catch (Throwable $erro) {
+    error_log('[FOAG flashcards materias MySQL] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar a matéria agora.');
+}
+foreach (($materiasData['materias'] ?? []) as $materia) {
+    if (!is_array($materia)) continue;
+    if (mb_strtolower(trim((string)($materia['nome'] ?? ''))) ===
+        mb_strtolower(trim((string)($baralhoAtual['materia'] ?? '')))) {
+        $materiaAtual = $materia;
+        break;
     }
 }
 

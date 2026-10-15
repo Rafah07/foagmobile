@@ -12,9 +12,7 @@ $current = basename($_SERVER['PHP_SELF']);
 $baseJsonDir = __DIR__ . '/../../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
-}
+// Pasta JSON nao e obrigatoria para leitura pelo MySQL.
 
 // A importacao dos rascunhos em SQL deve ser executada ANTES de instalar este PHP.
 require_once __DIR__ . '/../../includes/foag_redacao_mysql.php';

@@ -57,9 +57,21 @@ function foagPerfilLerJson(string $arquivo): array
 function foagPerfilCarregar(PDO $pdo, string $codigo, string $arquivoJson): array
 {
     foagPerfilValidarCodigo($codigo);
-    $json = foagPerfilLerJson($arquivoJson);
-    if ((string)($json['codigo_usuario'] ?? '') !== $codigo) {
-        throw new RuntimeException('Codigo divergente no perfil JSON.');
+    // A leitura do perfil nao deve exigir a copia JSON.
+    // Se a copia existir, preservar atributos extras; nunca confiar nela para
+    // sobrescrever os campos basicos que vem do banco.
+    $json = [];
+    if (is_file($arquivoJson)) {
+        try {
+            $json = foagPerfilLerJson($arquivoJson);
+            if ((string)($json['codigo_usuario'] ?? '') !== $codigo) {
+                throw new RuntimeException('Codigo divergente no perfil JSON.');
+            }
+        } catch (Throwable $erroLegado) {
+            // Nao bloquear um perfil valido no MySQL por um espelho velho ou corrompido.
+            error_log('[FOAG 2C5A perfil JSON legado ignorado] ' . $erroLegado->getMessage());
+            $json = [];
+        }
     }
     $sql = 'SELECT u.codigo_usuario, u.nome, u.email,
                    p.nascimento, p.telefone, p.serie, p.escola,
@@ -125,152 +137,41 @@ function foagPerfilSlug(string $nome): string
     return $nome === '' ? 'Usuario' : ucfirst($nome);
 }
 
-/**
- * Atualiza dados basicos do MySQL e os JSON espelhados.
- * Bloqueia edicoes simultaneas do mesmo perfil, usa transacao e restaura JSON
- * se algum passo falhar. Nao toca em credenciais/hash, estrelas ou itens da Loja.
- */
+/** Atualiza campos basicos no MySQL. JSON antigos nao bloqueiam alteracoes. */
 function foagPerfilSalvar(PDO $pdo, string $codigo, array $usuario,
                           string $arquivoPerfil, string $pastaLogin): void
 {
     foagPerfilValidarCodigo($codigo);
-    if (!is_dir(dirname($arquivoPerfil)) || !is_dir($pastaLogin)) {
-        throw new RuntimeException('Pastas legadas de perfil/login nao encontradas.');
-    }
-
-    $nome = trim((string)($usuario['nome'] ?? ''));
-    $nascimento = (string)($usuario['nascimento'] ?? '');
-    $telefone = trim((string)($usuario['telefone'] ?? ''));
-    $serie = trim((string)($usuario['serie'] ?? ''));
-    $escola = trim((string)($usuario['escola'] ?? ''));
-    $cidade = trim((string)($usuario['cidade'] ?? ''));
-    $estado = strtoupper(trim((string)($usuario['estado'] ?? '')));
-    $foto = basename((string)($usuario['foto'] ?? 'foto_padrao.png'));
-    $data = DateTimeImmutable::createFromFormat('!Y-m-d', $nascimento);
-    if ($nome === '' || strlen($nome) > 200 || !$data || $data->format('Y-m-d') !== $nascimento
-        || $data > new DateTimeImmutable('today') || strlen($telefone) > 30
-        || strlen($serie) > 150 || strlen($escola) > 255 || strlen($cidade) > 150
-        || !preg_match('/^[A-Z]{2}$/D', $estado) || strlen($foto) > 255) {
+    $nome=trim((string)($usuario['nome']??''));
+    $nascimento=(string)($usuario['nascimento']??'');
+    $telefone=trim((string)($usuario['telefone']??''));
+    $serie=trim((string)($usuario['serie']??''));
+    $escola=trim((string)($usuario['escola']??''));
+    $cidade=trim((string)($usuario['cidade']??''));
+    $estado=strtoupper(trim((string)($usuario['estado']??'')));
+    $foto=basename((string)($usuario['foto']??'foto_padrao.png'));
+    $data=DateTimeImmutable::createFromFormat('!Y-m-d',$nascimento);
+    if ($nome==='' || strlen($nome)>200 || !$data || $data->format('Y-m-d')!==$nascimento
+        || $data>new DateTimeImmutable('today') || strlen($telefone)>30
+        || strlen($serie)>150 || strlen($escola)>255 || strlen($cidade)>150
+        || !preg_match('/^[A-Z]{2}$/D',$estado) || strlen($foto)>255) {
         throw new RuntimeException('Os dados do perfil nao passaram na validacao.');
     }
-
-    $mutex = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'foag_perfil_' . $codigo . '.lock';
-    $lock = @fopen($mutex, 'c');
-    if ($lock === false || !flock($lock, LOCK_EX)) {
-        if (is_resource($lock)) fclose($lock);
-        throw new RuntimeException('Nao foi possivel bloquear edicoes simultaneas.');
-    }
+    // Serializa alteracoes na conta; nunca confia em JSON antigo para nomes ou credenciais.
+    $pdo->beginTransaction();
     try {
-        $perfilOriginal = @file_get_contents($arquivoPerfil);
-        if ($perfilOriginal === false) {
-            throw new RuntimeException('Nao foi possivel fazer backup do perfil JSON.');
-        }
-        $dadosJson = json_decode($perfilOriginal, true, 512, JSON_THROW_ON_ERROR);
-        if (!is_array($dadosJson) || (string)($dadosJson['codigo_usuario'] ?? '') !== $codigo) {
-            throw new RuntimeException('JSON do perfil nao pertence ao usuario.');
-        }
-
-        $arquivoLogin = null;
-        $loginOriginal = null;
-        $dadosLogin = null;
-        foreach (glob($pastaLogin . '/*.json') ?: [] as $caminho) {
-            $raw = @file_get_contents($caminho);
-            if ($raw === false) continue;
-            $registro = json_decode($raw, true);
-            if (is_array($registro) && (string)($registro['codigo_usuario'] ?? '') === $codigo) {
-                $arquivoLogin = $caminho;
-                $loginOriginal = $raw;
-                $dadosLogin = $registro;
-                break;
-            }
-        }
-        if (!is_string($arquivoLogin) || !is_array($dadosLogin)) {
-            throw new RuntimeException('Arquivo de login JSON do usuario nao localizado.');
-        }
-
-        // Preserva outros campos do JSON: nao sobrescreve progresso, email etc.
-        foreach (['nome', 'nascimento', 'telefone', 'serie', 'escola', 'cidade', 'estado', 'foto'] as $campo) {
-            $dadosJson[$campo] = $usuario[$campo] ?? null;
-        }
-        $dadosJson['codigo_usuario'] = $codigo;
-        $nomeLoginAnterior = (string)($dadosLogin['nome'] ?? '');
-        $dadosLogin['nome'] = $nome; // hashes de senha continuam intactos
-
-        $jsonPerfilNovo = json_encode($dadosJson, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        $jsonLoginNovo = json_encode($dadosLogin, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-
-        $novoArquivoLogin = $arquivoLogin;
-        if ($nome !== $nomeLoginAnterior) {
-            // Apenas para compatibilidade: a busca real e por codigo, nao filename.
-            $novoArquivoLogin = $pastaLogin . '/' . foagPerfilSlug($nome) . '.json';
-            if ($novoArquivoLogin !== $arquivoLogin && file_exists($novoArquivoLogin)) {
-                $novoArquivoLogin = $pastaLogin . '/' . foagPerfilSlug($nome) . '_' . $codigo . '.json';
-            }
-            if ($novoArquivoLogin !== $arquivoLogin && file_exists($novoArquivoLogin)) {
-                throw new RuntimeException('Ja existe um arquivo de login com o novo nome.');
-            }
-        }
-
-        $perfilEscrito = false;
-        $loginEscrito = false;
-        $loginRenomeado = false;
-        try {
-            $pdo->beginTransaction();
-            $stmt = $pdo->prepare('SELECT codigo_usuario FROM usuarios WHERE codigo_usuario = :codigo FOR UPDATE');
-            $stmt->execute(['codigo' => $codigo]);
-            if (!$stmt->fetchColumn()) {
-                throw new RuntimeException('Conta nao existe no MySQL.');
-            }
-            $stmt = $pdo->prepare('UPDATE usuarios SET nome = :nome WHERE codigo_usuario = :codigo');
-            $stmt->execute(['codigo' => $codigo, 'nome' => $nome]);
-            $stmt = $pdo->prepare('UPDATE perfis
-                  SET nascimento = :nasc, telefone = :telefone, serie = :serie,
-                      escola = :escola, cidade = :cidade, estado = :estado, foto = :foto
-                WHERE codigo_usuario = :codigo');
-            $stmt->execute([
-                'nasc' => $nascimento, 'telefone' => $telefone !== '' ? $telefone : null,
-                'serie' => $serie !== '' ? $serie : null,
-                'escola' => $escola !== '' ? $escola : null,
-                'cidade' => $cidade !== '' ? $cidade : null, 'estado' => $estado,
-                'foto' => $foto, 'codigo' => $codigo,
-            ]);
-            $stmt = $pdo->prepare('SELECT codigo_usuario FROM perfis WHERE codigo_usuario = :codigo');
-            $stmt->execute(['codigo' => $codigo]);
-            if (!$stmt->fetchColumn()) {
-                throw new RuntimeException('Perfil nao existe no MySQL.');
-            }
-
-            // Os dois JSON continuam disponiveis para paginas ainda nao migradas.
-            foagPerfilGravarAtomico($arquivoPerfil, $jsonPerfilNovo);
-            $perfilEscrito = true;
-            foagPerfilGravarAtomico($arquivoLogin, $jsonLoginNovo);
-            $loginEscrito = true;
-            if ($novoArquivoLogin !== $arquivoLogin) {
-                if (!@rename($arquivoLogin, $novoArquivoLogin)) {
-                    throw new RuntimeException('Falha ao renomear JSON de login.');
-                }
-                $loginRenomeado = true;
-            }
-            $pdo->commit();
-        } catch (Throwable $erro) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            try {
-                if ($loginRenomeado && is_file($novoArquivoLogin)) {
-                    if (!@rename($novoArquivoLogin, $arquivoLogin)) {
-                        throw new RuntimeException('Falha ao desfazer nome do JSON de login.');
-                    }
-                }
-                if ($loginEscrito) foagPerfilGravarAtomico($arquivoLogin, $loginOriginal);
-                if ($perfilEscrito) foagPerfilGravarAtomico($arquivoPerfil, $perfilOriginal);
-            } catch (Throwable $restauracao) {
-                error_log('[FOAG perfil restauracao] ' . $restauracao->getMessage());
-            }
-            throw $erro;
-        }
-    } finally {
-        flock($lock, LOCK_UN);
-        fclose($lock);
-    }
+        $stmt=$pdo->prepare('SELECT codigo_usuario FROM usuarios WHERE codigo_usuario=:codigo FOR UPDATE');
+        $stmt->execute(['codigo'=>$codigo]);
+        if ($stmt->fetchColumn()===false) throw new RuntimeException('Conta nao encontrada no banco.');
+        $pdo->prepare('UPDATE usuarios SET nome=:nome WHERE codigo_usuario=:codigo')
+            ->execute(['nome'=>$nome,'codigo'=>$codigo]);
+        $pdo->prepare('UPDATE perfis SET nascimento=:nasc,telefone=:telefone,serie=:serie,
+                      escola=:escola,cidade=:cidade,estado=:estado,foto=:foto WHERE codigo_usuario=:codigo')
+            ->execute(['nasc'=>$nascimento,'telefone'=>$telefone?:null,'serie'=>$serie?:null,
+                'escola'=>$escola?:null,'cidade'=>$cidade?:null,'estado'=>$estado,'foto'=>$foto,'codigo'=>$codigo]);
+        $stmt=$pdo->prepare('SELECT codigo_usuario FROM perfis WHERE codigo_usuario=:codigo');
+        $stmt->execute(['codigo'=>$codigo]);
+        if ($stmt->fetchColumn()===false) throw new RuntimeException('Perfil nao encontrado no banco.');
+        $pdo->commit();
+    } catch (Throwable $e) { if($pdo->inTransaction())$pdo->rollBack();throw $e; }
 }

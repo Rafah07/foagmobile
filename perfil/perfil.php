@@ -198,17 +198,18 @@ foreach ($produtosLoja as $produtoLoja) {
     ];
 }
 
-if (file_exists($caminhoLojaUsuario)) {
-    $conteudoLoja = file_get_contents($caminhoLojaUsuario);
+// Inventario oficial: MySQL. O catalogo de produtos continua publico em JSON.
+// Nao usar loja.json como fallback: ele pode estar desatualizado.
+try {
+    require_once __DIR__ . '/../includes/foag_loja_mysql.php';
+    $dadosLojaUsuario = foagLojaLer($codigoUsuario);
+} catch (Throwable $erro) {
+    error_log('[FOAG 2C.1 perfil loja] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar os itens do Perfil. Tente novamente.');
+}
 
-    $dadosLojaUsuario =
-        $conteudoLoja !== false
-            ? json_decode($conteudoLoja, true)
-            : [];
-
-    if (!is_array($dadosLojaUsuario)) {
-        $dadosLojaUsuario = [];
-    }
+if (is_array($dadosLojaUsuario)) {
 
     $itensCompradosPerfilIds =
         isset($dadosLojaUsuario['itens_comprados']) &&

@@ -14,53 +14,33 @@ $pastaUsuario =
     '/../json/usuarios/' .
     $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
-}
-
-
-// ==========================================
-// BOAS-VINDAS DO USUÁRIO
-// ==========================================
-
-$arquivoPerfil = $pastaUsuario . '/perfil.json';
-$nomeUsuario = 'Usuário';
-
-if (file_exists($arquivoPerfil)) {
-    $perfilUsuario = json_decode(
-        file_get_contents($arquivoPerfil),
-        true
-    );
-
-    if (
-        is_array($perfilUsuario) &&
-        !empty($perfilUsuario['nome'])
-    ) {
-        $nomeUsuario = trim(
-            (string)$perfilUsuario['nome']
-        );
-    }
+// Dados de perfil e resumos sao lidos prioritariamente do MySQL.
+// Os caminhos JSON abaixo continuam para funcionalidades ainda nao migradas.
+require_once __DIR__ . '/../perfil/mysql_perfil.php';
+require_once __DIR__ . '/foag_inicio_mysql_2c1.php';
+try {
+    $pdoInicio = foagPerfilConectar();
+    $perfilInicio = foagPerfilCarregar($pdoInicio, (string)$codigoUsuario,
+        $pastaUsuario . '/perfil.json');
+    $nomeUsuario = trim((string)($perfilInicio['nome'] ?? 'Usuário'));
+    if ($nomeUsuario === '') $nomeUsuario = 'Usuário';
+} catch (Throwable $erro) {
+    error_log('[FOAG 2C.1 inicio] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar o Início. Confira o banco e tente novamente.');
 }
 
 $arquivoPrimeiroAcesso =
     $pastaUsuario . '/inicio_visitado.json';
 
-$primeiroAcesso =
-    !file_exists($arquivoPrimeiroAcesso);
-
-if ($primeiroAcesso) {
-    file_put_contents(
-        $arquivoPrimeiroAcesso,
-        json_encode(
-            [
-                'primeiro_acesso_em' =>
-                    date('Y-m-d H:i:s')
-            ],
-            JSON_PRETTY_PRINT |
-            JSON_UNESCAPED_UNICODE
-        ),
-        LOCK_EX
-    );
+// Estado de primeira visita: MySQL. Arquivo antigo serve somente para importacao.
+require_once __DIR__ . '/../includes/foag_usuario_extras.php';
+try {
+    $primeiroAcesso = foagExtraPrimeiraVisita($pdoInicio, (string)$codigoUsuario, $arquivoPrimeiroAcesso);
+} catch (Throwable $erro) {
+    error_log('[FOAG primeiro acesso 2C4] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar suas preferências.');
 }
 
 // ==========================================
@@ -275,41 +255,27 @@ $arquivoFreqMes =
 // DADOS BASE
 // ==========================================
 
-$agendaData =
-    carregarJsonInicio(
-        $arquivoAgenda,
-        []
-    );
+try {
+    $agendaData = foagInicioDados2C1($pdoInicio, (string)$codigoUsuario, 'agenda', $arquivoAgenda, []);
+    $materiasData = foagInicioDados2C1($pdoInicio, (string)$codigoUsuario, 'materias', $arquivoMaterias, ['materias' => []]);
+    $pomodoroData = foagInicioDados2C1($pdoInicio, (string)$codigoUsuario, 'pomodoro', $arquivoPomodoro, ['sessions' => []]);
+    $notasData = foagInicioDados2C1($pdoInicio, (string)$codigoUsuario, 'notas', $arquivoNotas, []);
+    $calendarioData = foagInicioDados2C1($pdoInicio, (string)$codigoUsuario, 'calendario', $arquivoCalendario, []);
+} catch (Throwable $erro) {
+    error_log('[FOAG 2C.1 inicio resumo] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar os dados do Início. Tente novamente.');
+}
 
-$materiasData =
-    carregarJsonInicio(
-        $arquivoMaterias,
-        ['materias' => []]
-    );
-
-$pomodoroData =
-    carregarJsonInicio(
-        $arquivoPomodoro,
-        ['sessions' => []]
-    );
-
-$notasData =
-    carregarJsonInicio(
-        $arquivoNotas,
-        []
-    );
-
-$calendarioData =
-    carregarJsonInicio(
-        $arquivoCalendario,
-        []
-    );
-
-$inicioData =
-    carregarJsonInicio(
-        $arquivoInicio,
-        ['anotacoes_importantes' => []]
-    );
+// Anotacoes do inicio ficam no MySQL; importa inicio.json somente uma vez.
+try {
+    $inicioData = foagExtraCarregar($pdoInicio, (string)$codigoUsuario, 'inicio',
+        $arquivoInicio, ['anotacoes_importantes'=>[]]);
+} catch (Throwable $erro) {
+    error_log('[FOAG inicio anotacoes 2C4] '.$erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar as anotações do Início.');
+}
 
 if (
     !isset($inicioData['anotacoes_importantes']) ||

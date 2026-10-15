@@ -106,7 +106,7 @@ function foagComunidadeEspelharInteracoes(PDO $pdo, string $codigo): void {
 }
 function foagComunidadeEspelharAtual(PDO $pdo,string $codigo,string $nome, callable $dados): void {
     $pasta=dirname(__DIR__).'/json/usuarios/'.foagComunidadeCodigo($codigo);
-    if (!is_dir($pasta)) throw new RuntimeException('Pasta JSON nao encontrada.');
+    if (!is_dir($pasta)) return; // Espelho legado opcional
     $lock=@fopen($pasta.'/'.$nome.'.lock','c');
     if (!$lock || !flock($lock,LOCK_EX)) throw new RuntimeException('Nao foi possivel bloquear espelho.');
     try {

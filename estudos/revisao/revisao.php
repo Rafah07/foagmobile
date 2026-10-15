@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/foag_flashcards_documento.php';
+require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
 
 session_start();
 // FOAG MySQL - Estudos 6A (mantem JSON como espelho temporario).
@@ -21,9 +21,7 @@ $current = basename($_SERVER['PHP_SELF']);
 $baseJsonDir = __DIR__ . '/../../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
-}
+// Pasta JSON nao e obrigatoria para leitura pelo MySQL.
 
 // ==============================
 // ARQUIVO DE MATÉRIAS
@@ -31,21 +29,7 @@ if (!is_dir($pastaUsuario)) {
 
 $arquivoMaterias = $pastaUsuario . '/materias.json';
 
-// Cria o arquivo caso ainda não exista
-if (!file_exists($arquivoMaterias)) {
-    $estadoInicial = [
-        'materias' => []
-    ];
-
-    file_put_contents(
-        $arquivoMaterias,
-        json_encode(
-            $estadoInicial,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-        ),
-        LOCK_EX
-    );
-}
+// O MySQL inicializa materias quando necessario; nao criar JSON aqui.
 
 // ==============================
 // CARREGAR MATÉRIAS
@@ -80,22 +64,7 @@ $pomodoroData = [
     'sessions' => []
 ];
 
-if (file_exists($arquivoPomodoro)) {
-
-    $dadosPomodoro =
-        json_decode(
-            foag_est_ler_texto($codigoUsuario, 'pomodoro', $arquivoPomodoro),
-            true
-        );
-
-    if (is_array($dadosPomodoro)) {
-
-        $pomodoroData =
-            $dadosPomodoro;
-
-    }
-
-}
+$pomodoroData = foag_est_ler((string)$codigoUsuario, 'pomodoro', $arquivoPomodoro);
 
 if (
     !isset($pomodoroData['sessions']) ||
@@ -115,39 +84,9 @@ if (
 $arquivoFlashcards =
     $pastaUsuario . '/flashcards.json';
 
-$flashcardsData = [
-    'baralhos' => []
-];
+// O inventario de baralhos vem do MySQL, mesmo sem arquivo espelho.
+$flashcardsData = foag_flash_ler((string)$codigoUsuario, $arquivoFlashcards);
 
-if (file_exists($arquivoFlashcards)) {
-
-    $dadosFlashcards =
-        json_decode(
-            file_get_contents($arquivoFlashcards),
-            true
-        );
-
-    if (is_array($dadosFlashcards)) {
-
-        $flashcardsData =
-            $dadosFlashcards;
-
-    }
-
-}
-
-if (
-    !isset($flashcardsData['baralhos']) ||
-    !is_array($flashcardsData['baralhos'])
-) {
-
-    $flashcardsData['baralhos'] =
-        [];
-
-}
-
-// FOAG 6B: Flashcards vêm do MySQL.
-$flashcardsData = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">

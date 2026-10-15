@@ -32,8 +32,7 @@ try {
         'topic'=>$entry['topic']??'', 'description'=>$entry['description']??'',
         'results'=>$entry['results']??[], 'missing'=>$entry['missing']??[]
     ]]);
-    $arquivo=__DIR__.'/../../json/usuarios/'.$user.'/pesquisas.json';
-    if (!foag6e_excluir('pesquisas',$user,$arquivo,$id)) answer(404,['sucesso'=>false,'mensagem'=>'Pesquisa não encontrada.']);
+    if (!foag6e_excluir('pesquisas',$user,'',$id)) answer(404,['sucesso'=>false,'mensagem'=>'Pesquisa não encontrada.']);
     answer(200,['sucesso'=>true]);
 } catch(Throwable $e) {
     error_log('FOAG pesquisas historico MySQL: '.$e->getMessage());

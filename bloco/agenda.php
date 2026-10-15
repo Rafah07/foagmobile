@@ -14,6 +14,7 @@ $codigoUsuario = $_SESSION['codigo_usuario'];
 
 $current = basename($_SERVER['PHP_SELF']);
 require_once __DIR__ . '/../includes/foag_documentos.php';
+require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
 
 // ======================================
 // PASTA DO USUÁRIO
@@ -25,9 +26,7 @@ $baseJsonDir =
 $pastaUsuario =
     $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
-}
+// Pasta JSON nao e obrigatoria para leitura pelo MySQL.
 
 
 // ======================================
@@ -109,43 +108,20 @@ $arquivoMaterias =
     $pastaUsuario . '/materias.json';
 
 $materiasData = [];
-
-if (file_exists($arquivoMaterias)) {
-
-    $conteudoMaterias =
-        file_get_contents($arquivoMaterias);
-
-    $materiasJson =
-        json_decode(
-            $conteudoMaterias,
-            true
-        );
-
-    if (is_array($materiasJson)) {
-
-        // Caso materias.json seja:
-        // [ {...}, {...} ]
-
-        if (
-            array_keys($materiasJson) ===
-            range(0, count($materiasJson) - 1)
-        ) {
-            $materiasData =
-                $materiasJson;
-        }
-
-        // Caso materias.json seja:
-        // { "materias": [ {...}, {...} ] }
-
-        elseif (
-            isset($materiasJson['materias']) &&
-            is_array($materiasJson['materias'])
-        ) {
-            $materiasData =
-                $materiasJson['materias'];
-        }
+try {
+    $materiasJson = foag_est_ler((string)$codigoUsuario, 'materias', $arquivoMaterias);
+    // Aceita ambas estruturas legadas sem mudar o formato entregue ao JS.
+    if (isset($materiasJson['materias']) && is_array($materiasJson['materias'])) {
+        $materiasData = $materiasJson['materias'];
+    } elseif (array_is_list($materiasJson)) {
+        $materiasData = $materiasJson;
     }
+} catch (Throwable $erro) {
+    error_log('FOAG agenda materias: ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Nao foi possivel carregar as materias.');
 }
+
 ?>
 
 <!DOCTYPE html>

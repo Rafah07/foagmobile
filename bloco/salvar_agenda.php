@@ -4,6 +4,7 @@ session_start();
 
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../includes/foag_documentos.php';
+require_once __DIR__ . '/../includes/foag_estudos_documentos.php';
 
 // ==========================================
 // CONFIGURAÇÃO DE ERROS
@@ -82,30 +83,7 @@ $pastaUsuario =
     $baseJsonDir . '/' . $codigoUsuario;
 
 
-// Cria a pasta caso ainda não exista
-
-if (!is_dir($pastaUsuario)) {
-
-    $criou = @mkdir(
-        $pastaUsuario,
-        0755,
-        true
-    );
-
-    if (
-        !$criou &&
-        !is_dir($pastaUsuario)
-    ) {
-
-        responder([
-            'ok' => false,
-            'erro' => 'ERRO_CRIAR_PASTA',
-            'mensagem' =>
-                'Não foi possível criar a pasta do usuário.'
-        ], 500);
-    }
-}
-
+// A pasta legada e opcional: documentos novos usam o MySQL.
 
 // ==========================================
 // 4. LER DADOS RECEBIDOS
@@ -319,15 +297,8 @@ $arquivoMaterias =
 $materiasDisponiveis =
     [];
 
-if (file_exists($arquivoMaterias)) {
-
-    $materiasJson =
-        json_decode(
-            file_get_contents(
-                $arquivoMaterias
-            ),
-            true
-        );
+try {
+    $materiasJson = foag_est_ler((string)$codigoUsuario, 'materias', $arquivoMaterias);
 
     if (is_array($materiasJson)) {
 
@@ -372,7 +343,11 @@ if (file_exists($arquivoMaterias)) {
             ];
         }
     }
+} catch (Throwable $erro) {
+    error_log('FOAG salvar_agenda materias: ' . $erro->getMessage());
+    responder(['ok'=>false,'mensagem'=>'Nao foi possivel ler as materias.'], 503);
 }
+
 
 foreach (
     $dados['notas']

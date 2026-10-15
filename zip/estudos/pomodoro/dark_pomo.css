@@ -1,0 +1,704 @@
+/* ==========================================
+   MODO ESCURO COMPLETO - POMODORO
+   ========================================== */
+
+body.dark-mode {
+  --dark-bg: #0f172a !important;
+  --dark-surface: #1e293b !important;
+  --dark-surface-light: #2d3a4f !important;
+  --dark-text: #f1f5f9 !important;
+  --dark-text-soft: #94a3b8 !important;
+  --dark-border: #334155 !important;
+  --dark-primary: #38a5ff !important;
+  --dark-primary-hover: #60b5ff !important;
+  --dark-danger: #f87171 !important;
+  --dark-success: #34d399 !important;
+  --dark-warning: #fbbf24 !important;
+
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+/* ==========================================
+   FUNDO GERAL
+   ========================================== */
+
+body.dark-mode main.conteudo,
+body.dark-mode .conteudo,
+body.dark-mode .estudos-wrapper {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .container {
+  background: #0f172a !important;
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+
+body.dark-mode header.cabecalho {
+  background: #0b1a2e !important;
+  border-bottom: 2px solid #334155 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode header.cabecalho .logo,
+body.dark-mode header.cabecalho {
+  color: #ffffff !important;
+}
+
+body.dark-mode .header-icons i {
+  color: #ffffff !important;
+}
+
+body.dark-mode .header-icons i:hover {
+  color: #60a5fa !important;
+  transform: translateY(-13%) scale(1.1) !important;
+}
+
+/* ==========================================
+   MENU LATERAL
+   ========================================== */
+
+body.dark-mode nav.menu {
+  background: #0b1a2e !important;
+  border-right: 2px solid #334155 !important;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode nav.menu a {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode nav.menu a i {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode nav.menu a:hover,
+body.dark-mode nav.menu a.active {
+  background: rgba(56, 165, 255, 0.15) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode nav.menu a:hover i,
+body.dark-mode nav.menu a.active i {
+  color: #60a5fa !important;
+}
+
+/* ==========================================
+   BOTÃO VOLTAR
+   ========================================== */
+
+body.dark-mode .back-studies {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .back-studies:hover {
+  background: #2d3a4f !important;
+  border-color: #60a5fa !important;
+  color: #93c5fd !important;
+}
+
+/* ==========================================
+   CARDS PRINCIPAIS
+   ========================================== */
+
+body.dark-mode .card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .card h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .card .sub,
+body.dark-mode .card p.sub {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .card p {
+  color: #cbd5e1 !important;
+}
+
+/* ==========================================
+   GRID DE CONFIGURAÇÃO DO POMODORO
+   ========================================== */
+
+body.dark-mode .grid-2 .row {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  padding: 13px 15px !important;
+}
+
+body.dark-mode .grid-2 .lbl {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .grid-2 .input {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+}
+
+body.dark-mode .grid-2 .input:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+  outline: none !important;
+}
+
+body.dark-mode .grid-2 .input::-webkit-inner-spin-button {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   CAMPO MATÉRIA (SELECT)
+   ========================================== */
+
+body.dark-mode .field-group.mt {
+  background: transparent !important;
+}
+
+body.dark-mode .field-group.mt .lbl {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .field-group.mt .select {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+}
+
+body.dark-mode .field-group.mt .select:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+  outline: none !important;
+}
+
+body.dark-mode .field-group.mt .select option {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+/* ==========================================
+   TIMER (RELÓGIO)
+   ========================================== */
+
+body.dark-mode .timer {
+  background: #0f172a !important;
+  border: 2px solid #334155 !important;
+  border-radius: 20px !important;
+  color: #60a5fa !important;
+  box-shadow: inset 0 0 30px rgba(56, 165, 255, 0.05) !important;
+}
+
+body.dark-mode #stopwatchDisplay {
+  color: #60a5fa !important;
+}
+
+/* ==========================================
+   BOTÕES DO TIMER
+   ========================================== */
+
+body.dark-mode .row.center.gap .btn {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 11px 18px !important;
+}
+
+body.dark-mode .row.center.gap .btn:hover {
+  background: #2563eb !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px rgba(56, 165, 255, 0.3) !important;
+}
+
+body.dark-mode .row.center.gap .btn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .row.center.gap .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .row.center.gap .btn.secondary:hover {
+  background: #475569 !important;
+  border-color: #60a5fa !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .row.center.gap .btn.ghost {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .row.center.gap .btn.ghost:hover {
+  background: #334155 !important;
+  border-color: #60a5fa !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   PÍLULAS (MODO E CICLO)
+   ========================================== */
+
+body.dark-mode .row.center.gap.mt .pill {
+  background: rgba(56, 165, 255, 0.12) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(56, 165, 255, 0.2) !important;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+}
+
+body.dark-mode .row.center.gap.mt .pill i {
+  color: #60a5fa !important;
+}
+
+/* ==========================================
+   BARRA DE PROGRESSO
+   ========================================== */
+
+body.dark-mode .progress.mt {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 999px !important;
+  height: 10px !important;
+  overflow: hidden !important;
+}
+
+body.dark-mode .progress.mt span {
+  background: linear-gradient(90deg, #38a5ff, #60b5ff) !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  transition: width 0.3s ease !important;
+}
+
+/* ==========================================
+   CRONÔMETRO
+   ========================================== */
+
+body.dark-mode #tab-stopwatch .row.mt {
+  background: transparent !important;
+}
+
+body.dark-mode #tab-stopwatch .select {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode #tab-stopwatch .select:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+}
+
+body.dark-mode #tab-stopwatch .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode #tab-stopwatch .btn.secondary:hover {
+  background: #475569 !important;
+}
+
+body.dark-mode #lapsList .task {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 6px !important;
+}
+
+body.dark-mode #lapsList .task strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode #lapsList .task small {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   METAS SEMANAIS
+   ========================================== */
+
+body.dark-mode .row #goalDiscipline {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .row #goalDiscipline:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+}
+
+body.dark-mode .row #goalHours {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-mode .row #goalHours:focus {
+  border-color: #38a5ff !important;
+  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.15) !important;
+}
+
+body.dark-mode .row #saveGoal {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .row #saveGoal:hover {
+  background: #2563eb !important;
+}
+
+body.dark-mode #goalsList > div {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  padding: 15px !important;
+  margin-bottom: 8px !important;
+}
+
+body.dark-mode #goalsList > div strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode #goalsList > div span {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode #goalsList .progress {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 999px !important;
+  height: 8px !important;
+  overflow: hidden !important;
+  margin-top: 8px !important;
+}
+
+body.dark-mode #goalsList .progress span {
+  background: linear-gradient(90deg, #38a5ff, #60b5ff) !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+}
+
+/* ==========================================
+   ESTUDADAS RECENTEMENTE
+   ========================================== */
+
+body.dark-mode .recent-studies {
+  border-top: 1px solid #334155 !important;
+}
+
+body.dark-mode .recent-studies-header h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .recent-studies-header h3 i {
+  color: #60a5fa !important;
+}
+
+body.dark-mode .recent-studies-header p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .recent-study-item {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 8px !important;
+}
+
+body.dark-mode .recent-study-item:hover {
+  background: #1e293b !important;
+  border-color: #3b82f6 !important;
+}
+
+body.dark-mode .recent-study-icon {
+  background: rgba(56, 165, 255, 0.12) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode .recent-study-name {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .recent-study-meta {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .recent-study-duration {
+  background: rgba(56, 165, 255, 0.12) !important;
+  color: #60a5fa !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+}
+
+body.dark-mode .recent-empty {
+  background: #0f172a !important;
+  border: 1px dashed #334155 !important;
+  border-radius: 12px !important;
+  color: #94a3b8 !important;
+  padding: 20px !important;
+  text-align: center !important;
+}
+
+body.dark-mode .recent-empty i {
+  color: #475569 !important;
+}
+
+/* ==========================================
+   ESTATÍSTICAS (GRÁFICOS)
+   ========================================== */
+
+body.dark-mode .card.full .grid-2 > div {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 14px !important;
+  padding: 18px !important;
+  min-height: 320px !important;
+}
+
+body.dark-mode .card.full .grid-2 > div canvas {
+  background: transparent !important;
+}
+
+body.dark-mode .card.full h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .card.full .sub {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================
+   HISTÓRICO
+   ========================================== */
+
+body.dark-mode #historyTable {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+body.dark-mode #historyTable th {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid #334155 !important;
+  padding: 13px 16px !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+}
+
+body.dark-mode #historyTable td {
+  color: #e2e8f0 !important;
+  border-bottom: 1px solid #334155 !important;
+  padding: 14px 16px !important;
+}
+
+body.dark-mode #historyTable tbody tr:hover {
+  background: #1e293b !important;
+}
+
+body.dark-mode #historyTable tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* ==========================================
+   BOTÕES DO HISTÓRICO
+   ========================================== */
+
+body.dark-mode .row.between .btn.secondary {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+body.dark-mode .row.between .btn.secondary:hover {
+  background: #475569 !important;
+}
+
+body.dark-mode .row.between .btn {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .row.between .btn:hover {
+  background: #2563eb !important;
+}
+
+/* ==========================================
+   ABAS
+   ========================================== */
+
+body.dark-mode .tabs {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 13px !important;
+  padding: 5px !important;
+}
+
+body.dark-mode .tab-btn {
+  background: transparent !important;
+  color: #94a3b8 !important;
+  border: none !important;
+  border-radius: 9px !important;
+  padding: 9px 17px !important;
+}
+
+body.dark-mode .tab-btn:hover {
+  color: #60a5fa !important;
+  background: rgba(56, 165, 255, 0.05) !important;
+}
+
+body.dark-mode .tab-btn.active {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ==========================================
+   MODAL LOGOUT
+   ========================================== */
+
+body.dark-mode .modal {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+body.dark-mode .modal-content {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-mode .modal-content h3 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .modal-content h4,
+body.dark-mode .modal-content p {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode #confirm-logout {
+  background: #38a5ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode #confirm-logout:hover {
+  background: #2563eb !important;
+}
+
+body.dark-mode #cancel-logout {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode #cancel-logout:hover {
+  background: #475569 !important;
+}
+
+/* ==========================================
+   TOAST
+   ========================================== */
+
+body.dark-mode .toast {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+
+body.dark-mode footer {
+  background: #020617 !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid #334155 !important;
+  padding: 12px 20px !important;
+  text-align: center !important;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 768px) {
+  body.dark-mode .container {
+    flex-direction: column !important;
+  }
+
+  body.dark-mode nav.menu {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 2px solid #334155 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body.dark-mode header.cabecalho {
+    padding: 10px 15px !important;
+    font-size: 21px !important;
+  }
+
+  body.dark-mode .header-icons {
+    right: 15px !important;
+    gap: 11px !important;
+    font-size: 1.1rem !important;
+  }
+
+  body.dark-mode main.conteudo {
+    padding: 18px 12px !important;
+  }
+
+  body.dark-mode .card {
+    padding: 18px !important;
+    border-radius: 13px !important;
+  }
+
+  body.dark-mode .timer {
+    font-size: 42px !important;
+    padding: 18px 10px !important;
+  }
+
+  body.dark-mode .modal-content {
+    padding: 24px 18px !important;
+  }
+
+  body.dark-mode .grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  body.dark-mode .card.full .grid-2 > div {
+    min-height: 270px !important;
+    padding: 12px !important;
+  }
+}

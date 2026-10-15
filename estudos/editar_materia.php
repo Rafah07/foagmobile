@@ -195,16 +195,8 @@ $arquivoMaterias =
     $pastaUsuario .
     '/materias.json';
 
-if (!is_dir($pastaUsuario)) {
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Pasta do usuário não encontrada.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-}
+// O MySQL e a fonte oficial; manter o caminho apenas para importacao legada.
+// Nao exigir a existencia da pasta JSON para editar materia.
 
 $entrada =
     json_decode(
@@ -546,7 +538,7 @@ if (
         $pastaUsuario .
         '/flashcards.json';
 
-    if (file_exists($arquivoFlashcards)) {
+    {
 
         $flashcards = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
 

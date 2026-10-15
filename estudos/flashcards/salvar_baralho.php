@@ -54,19 +54,6 @@ $baseJsonDir =
 $pastaUsuario =
     $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Pasta do usuário não encontrada.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-}
-
-
 // ======================================
 // ARQUIVOS
 // ======================================
@@ -214,44 +201,12 @@ if (mb_strlen($descricao) > 180) {
 // CARREGAR MATÉRIAS
 // ======================================
 
-if (!file_exists($arquivoMaterias)) {
-
+$materiasData = foag_est_ler($codigoUsuario, 'materias', $arquivoMaterias);
+if (empty($materiasData['materias']) || !is_array($materiasData['materias'])) {
     http_response_code(400);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Nenhuma matéria foi cadastrada.'
-    ], JSON_UNESCAPED_UNICODE);
-
+    echo json_encode(['sucesso'=>false,'mensagem'=>'Nenhuma matéria foi cadastrada.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
-
-
-$materiasData =
-    json_decode(
-        file_get_contents(
-            $arquivoMaterias
-        ),
-        true
-    );
-
-
-if (
-    !is_array($materiasData) ||
-    !isset($materiasData['materias']) ||
-    !is_array($materiasData['materias'])
-) {
-
-    http_response_code(500);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Arquivo de matérias inválido.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-}
-
 
 // ======================================
 // ENCONTRAR MATÉRIA
@@ -328,54 +283,9 @@ if (
 
 
 // ======================================
-// CARREGAR FLASHCARDS
+// Flashcards oficiais sao lidos do MySQL e salvos pelo mesmo helper.
 // ======================================
-
-if (!file_exists($arquivoFlashcards)) {
-
-    $flashcardsData = [
-        'baralhos' => []
-    ];
-
-} else {
-
-    $flashcardsData =
-        json_decode(
-            file_get_contents(
-                $arquivoFlashcards
-            ),
-            true
-        );
-
-
-    if (!is_array($flashcardsData)) {
-
-        $flashcardsData = [
-            'baralhos' => []
-        ];
-
-    }
-
-}
-
-
-if (
-    !isset(
-        $flashcardsData['baralhos']
-    ) ||
-    !is_array(
-        $flashcardsData['baralhos']
-    )
-) {
-
-    $flashcardsData['baralhos'] = [];
-
-}
-
-
-// ======================================
-// Dados mais recentes do MySQL
-$flashcardsData = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
+$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
 
 // VERIFICAR BARALHO DUPLICADO
 // ======================================

@@ -544,29 +544,17 @@ $arquivoMaterias =
     $pastaUsuario
     . '/materias.json';
 
-if (
-    !file_exists(
-        $arquivoMaterias
-    )
-) {
-
-    foagResponder(
-        400,
-        [
-            'sucesso' => false,
-            'mensagem' =>
-                'Nenhuma matéria foi cadastrada.'
-        ]
-    );
+// Etapa 2C.2B — materia cadastrada no MySQL, sem depender do espelho JSON.
+require_once __DIR__ . '/../../includes/foag_estudos_documentos.php';
+try {
+    $materiasData = foag_est_ler((string)$codigoUsuario, 'materias', $arquivoMaterias);
+} catch (Throwable $erro) {
+    error_log('[FOAG gerador flashcards materias MySQL] ' . $erro->getMessage());
+    foagResponder(503, ['sucesso'=>false,'mensagem'=>'Não foi possível consultar suas matérias agora.']);
 }
-
-$materiasData =
-    json_decode(
-        file_get_contents(
-            $arquivoMaterias
-        ),
-        true
-    );
+if (empty($materiasData['materias'])) {
+    foagResponder(400, ['sucesso'=>false,'mensagem'=>'Nenhuma matéria foi cadastrada.']);
+}
 
 $materiaValida =
     false;

@@ -28,15 +28,6 @@ $codigoUsuario = $_SESSION['codigo_usuario'];
 $baseJsonDir = __DIR__ . '/../../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    http_response_code(404);
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Pasta do usuário não encontrada.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
 $payload = json_decode(
     file_get_contents('php://input'),
     true
@@ -84,9 +75,7 @@ if (count($cards) > 30) {
 $arquivoMaterias = $pastaUsuario . '/materias.json';
 $arquivoFlashcards = $pastaUsuario . '/flashcards.json';
 
-$materiasData = file_exists($arquivoMaterias)
-    ? json_decode(file_get_contents($arquivoMaterias), true)
-    : ['materias' => []];
+$materiasData = foag_est_ler($codigoUsuario, 'materias', $arquivoMaterias);
 
 $materiaEncontrada = null;
 

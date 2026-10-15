@@ -13,26 +13,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') resposta(405, 'Método não permitido
 $dados = json_decode(file_get_contents('php://input'), true);
 $id = is_array($dados) && is_string($dados['baralho_id'] ?? null) ? trim($dados['baralho_id']) : '';
 if ($id === '') resposta(400, 'Baralho não informado.');
-$arquivo = __DIR__ . '/../../json/usuarios/' . basename((string) $_SESSION['codigo_usuario']) . '/flashcards.json';
-if (!is_file($arquivo)) resposta(404, 'Dados de flashcards não encontrados.');
-$handle = fopen($arquivo, 'r+');
-if (!$handle) resposta(500, 'Não foi possível abrir os dados.');
-if (!flock($handle, LOCK_EX)) { fclose($handle); resposta(500, 'Não foi possível bloquear os dados.'); }
-$dados = foag_flash_ler((string) $_SESSION['codigo_usuario'], $arquivo);
-if (!is_array($dados) || !isset($dados['baralhos']) || !is_array($dados['baralhos'])) {
-    flock($handle, LOCK_UN); fclose($handle); resposta(500, 'Arquivo de flashcards inválido.');
+$codigo = (string) $_SESSION['codigo_usuario'];
+$arquivo = __DIR__ . '/../../json/usuarios/' . $codigo . '/flashcards.json'; // so para importacao antiga
+try {
+    $dados = foag_flash_ler($codigo, $arquivo);
+    $indice = null;
+    foreach ($dados['baralhos'] as $i => $baralho) {
+        if ((string) ($baralho['id'] ?? '') === $id) { $indice = $i; break; }
+    }
+    if ($indice === null) resposta(404, 'Baralho não encontrado.');
+    array_splice($dados['baralhos'], $indice, 1);
+    $ok = foag_flash_salvar($codigo, $arquivo, foag_est_json($dados));
+} catch (Throwable $erro) {
+    error_log('[FOAG excluir baralho] '.$erro->getMessage());
+    resposta(503, 'Não foi possível acessar os flashcards.');
 }
-$indice = null;
-foreach ($dados['baralhos'] as $i => $baralho) {
-    if ((string) ($baralho['id'] ?? '') === $id) { $indice = $i; break; }
-}
-if ($indice === null) { flock($handle, LOCK_UN); fclose($handle); resposta(404, 'Baralho não encontrado.'); }
-array_splice($dados['baralhos'], $indice, 1);
-$json = json_encode($dados, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-rewind($handle);
-$ok = is_string($json) && foag_flash_salvar_bloqueado((string) $_SESSION['codigo_usuario'], $handle, $json);
-fflush($handle);
-flock($handle, LOCK_UN);
-fclose($handle);
-if (!$ok) resposta(500, 'Não foi possível salvar a exclusão.');
+if (!$ok) resposta(409, 'Não foi possível salvar. Atualize a página e tente novamente.');
 resposta(200, 'Baralho excluído com sucesso.', true);

@@ -185,16 +185,7 @@ $codigoUsuario = $_SESSION['codigo_usuario'];
 $baseJsonDir = __DIR__ . '/../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Pasta do usuário não encontrada.'
-    ]);
-
-    exit;
-}
+// MySQL armazena materias sem exigir pasta JSON do aluno.
 
 $arquivoMaterias = $pastaUsuario . '/materias.json';
 
@@ -281,22 +272,7 @@ if (!in_array($icone, $iconesPermitidos, true)) {
 // CARREGAR ARQUIVO
 // ==============================
 
-if (!file_exists($arquivoMaterias)) {
-    $dados = [
-        'materias' => []
-    ];
-} else {
-    $dados = json_decode(
-        foag_est_ler_texto($codigoUsuario, 'materias', $arquivoMaterias),
-        true
-    );
-
-    if (!is_array($dados)) {
-        $dados = [
-            'materias' => []
-        ];
-    }
-}
+$dados = foag_est_ler((string)$codigoUsuario, 'materias', $arquivoMaterias);
 
 if (
     !isset($dados['materias']) ||

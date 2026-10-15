@@ -79,11 +79,8 @@ if (!preg_match('/^[A-Z0-9]{5}$/D', $codigoUsuario)) {
     exit;
 }
 
-$pastaUsuario = __DIR__ . '/../json/usuarios/' . $codigoUsuario;
-if (!is_dir($pastaUsuario)) {
-    exibirMensagem('A pasta de dados deste usuário não foi encontrada.', 'index.php');
-    exit;
-}
+// A autenticacao depende apenas da conta no MySQL.
+// Pastas JSON legadas nao podem bloquear o login (migração 2C.1).
 
 // Registrar o acesso não deve bloquear a autenticação se o registro falhar.
 try {

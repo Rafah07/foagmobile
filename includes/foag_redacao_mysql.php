@@ -56,59 +56,73 @@ function foag_red_ultimo(string $codigo): ?array {
     $item=$query->fetch(PDO::FETCH_ASSOC);
     return is_array($item) ? $item : null;
 }
-/** Preserva o formato da resposta do PHP e o espelho JSON para as outras paginas. */
+/**
+ * O MySQL e a fonte oficial dos rascunhos; nao depende do redacoes.json.
+ * Atualizacoes sao serializadas pela linha da conta, evitando corrida de IDs.
+ * O espelho legado e produzido somente se a pasta ja existir, APOS o commit,
+ * em melhor esforco; erro no arquivo jamais anula um salvamento confirmado.
+ */
 function foag_red_salvar_rascunho(string $codigo, string $arquivo, array $entrada): array {
     $codigo=foag_red_codigo($codigo);
-    if (!is_dir(dirname($arquivo))) throw new RuntimeException('Pasta de redacoes nao encontrada.');
-    $handle=fopen($arquivo,'c+');
-    if ($handle === false) throw new RuntimeException('Falha ao abrir JSON legado.');
-    $pdo=null; $anterior=null; $tocou=false;
+    $pdo=foag_red_pdo();
+    $rascunhos=[];
+    $pdo->beginTransaction();
     try {
-        if (!flock($handle,LOCK_EX)) throw new RuntimeException('Falha ao bloquear arquivo JSON.');
-        rewind($handle); $anterior=stream_get_contents($handle);
-        if (!is_string($anterior)) throw new RuntimeException('JSON original nao pode ser lido.');
-        $legado=trim($anterior)==='' ? ['rascunhos'=>[]] : json_decode($anterior,true);
-        if (!is_array($legado) || !isset($legado['rascunhos']) || !is_array($legado['rascunhos'])) {
-            throw new RuntimeException('JSON antigo invalido. Preserve um backup antes de prosseguir.');
-        }
-        $pdo=foag_red_pdo();
-        $pdo->beginTransaction();
+        // Trava apenas a conta do estudante durante a edicao do rascunho.
+        $conta=$pdo->prepare('SELECT codigo_usuario FROM usuarios WHERE codigo_usuario=? FOR UPDATE');
+        $conta->execute([$codigo]);
+        if ($conta->fetchColumn()===false) throw new RuntimeException('Conta nao encontrada.');
+
         $id=trim((string)($entrada['id']??''));
         $busca=$pdo->prepare('SELECT criado_em FROM foag_redacao_rascunhos WHERE codigo_usuario=? AND id=?');
         $busca->execute([$codigo,$id]);
         $criado=$id!=='' ? $busca->fetchColumn() : false;
         $agora=date('Y-m-d H:i:s');
         if ($criado !== false) {
-            $atualizar=$pdo->prepare('UPDATE foag_redacao_rascunhos SET modo_tema=?,tema=?,contexto_tema=?,titulo=?,texto=?,atualizado_em=? WHERE codigo_usuario=? AND id=?');
-            $atualizar->execute([$entrada['modo_tema'],$entrada['tema'],$entrada['contexto_tema'],$entrada['titulo'],$entrada['texto'],$agora,$codigo,$id]);
+            $stmt=$pdo->prepare('UPDATE foag_redacao_rascunhos SET modo_tema=?,tema=?,contexto_tema=?,titulo=?,texto=?,atualizado_em=? WHERE codigo_usuario=? AND id=?');
+            $stmt->execute([$entrada['modo_tema'],$entrada['tema'],$entrada['contexto_tema'],$entrada['titulo'],$entrada['texto'],$agora,$codigo,$id]);
         } else {
             $id='RED_'.strtoupper(bin2hex(random_bytes(5)));
             $criado=$agora;
-            $inserir=$pdo->prepare('INSERT INTO foag_redacao_rascunhos (codigo_usuario,id,modo_tema,tema,contexto_tema,titulo,texto,criado_em,atualizado_em) VALUES (?,?,?,?,?,?,?,?,?)');
-            $inserir->execute([$codigo,$id,$entrada['modo_tema'],$entrada['tema'],$entrada['contexto_tema'],$entrada['titulo'],$entrada['texto'],$criado,$agora]);
+            $stmt=$pdo->prepare('INSERT INTO foag_redacao_rascunhos (codigo_usuario,id,modo_tema,tema,contexto_tema,titulo,texto,criado_em,atualizado_em) VALUES (?,?,?,?,?,?,?,?,?)');
+            $stmt->execute([$codigo,$id,$entrada['modo_tema'],$entrada['tema'],$entrada['contexto_tema'],$entrada['titulo'],$entrada['texto'],$criado,$agora]);
         }
-        $ler=$pdo->prepare('SELECT id,modo_tema,tema,contexto_tema,titulo,texto,criado_em,atualizado_em FROM foag_redacao_rascunhos WHERE codigo_usuario=? ORDER BY atualizado_em DESC, criado_em DESC, id DESC LIMIT 30');
-        $ler->execute([$codigo]);
-        $legado['rascunhos']=$ler->fetchAll(PDO::FETCH_ASSOC);
-        $espelho=foag_red_json($legado);
-        $tocou=true;
-        foag_red_gravar_stream($handle,$espelho);
+        $listar=$pdo->prepare('SELECT id,modo_tema,tema,contexto_tema,titulo,texto,criado_em,atualizado_em FROM foag_redacao_rascunhos WHERE codigo_usuario=? ORDER BY atualizado_em DESC, criado_em DESC, id DESC LIMIT 30');
+        $listar->execute([$codigo]);
+        $rascunhos=$listar->fetchAll(PDO::FETCH_ASSOC);
         $pdo->commit();
-        return [
-            'id'=>$id,'modo_tema'=>$entrada['modo_tema'], 'tema'=>$entrada['tema'],
-            'contexto_tema'=>$entrada['contexto_tema'], 'titulo'=>$entrada['titulo'],
-            'texto'=>$entrada['texto'], 'criado_em'=>(string)$criado, 'atualizado_em'=>$agora
-        ];
-    } catch(Throwable $e) {
-        if ($pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
-        if ($tocou && is_string($anterior)) {
-            try { foag_red_gravar_stream($handle,$anterior); }
-            catch (Throwable $e2) { error_log('FOAG Redacao JSON rollback: '.$e2->getMessage()); }
-        }
-        throw $e;
-    } finally {
-        flock($handle,LOCK_UN); fclose($handle);
+    } catch (Throwable $erro) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $erro;
     }
+
+    // Nao criar pasta de estudante; arquivos antigos sao apenas compatibilidade.
+    if (is_dir(dirname($arquivo)) && !is_link(dirname($arquivo))) {
+        try {
+            $legado=['rascunhos'=>[]];
+            if (is_file($arquivo)) {
+                $antigo=file_get_contents($arquivo);
+                $decodificado=is_string($antigo) ? json_decode($antigo,true) : null;
+                if (is_array($decodificado)) $legado=$decodificado;
+            }
+            $legado['rascunhos']=$rascunhos;
+            $tmp=tempnam(dirname($arquivo),'.foag_red_');
+            if (!is_string($tmp)) throw new RuntimeException('Temporario indisponivel.');
+            try {
+                $texto=foag_red_json($legado);
+                if (file_put_contents($tmp,$texto,LOCK_EX)!==strlen($texto) || !rename($tmp,$arquivo)) {
+                    throw new RuntimeException('Falha no espelho de Redacao.');
+                }
+            } finally { if (is_file($tmp)) @unlink($tmp); }
+        } catch (Throwable $erroEspelho) {
+            error_log('[FOAG 2C5A redacao espelho opcional] '.$erroEspelho->getMessage());
+        }
+    }
+    return [
+        'id'=>$id,'modo_tema'=>$entrada['modo_tema'],'tema'=>$entrada['tema'],
+        'contexto_tema'=>$entrada['contexto_tema'],'titulo'=>$entrada['titulo'],
+        'texto'=>$entrada['texto'],'criado_em'=>(string)$criado,'atualizado_em'=>$agora
+    ];
 }
 /** Historico imutavel de cada correcao, sem gastar outra chamada a IA. */
 function foag_red_salvar_correcao(string $codigo, array $entrada, array $correcao): string {

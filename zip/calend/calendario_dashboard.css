@@ -1,0 +1,2304 @@
+/* ==========================================
+   PAINEL ANUAL DE FREQUÊNCIA
+========================================== */
+
+.frequencia-anual {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto 28px;
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e9f1;
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 24px
+        rgba(15, 23, 42, .06);
+
+    font-family:
+        'Poppins',
+        sans-serif;
+}
+
+.freq-anual-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.freq-eyebrow {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #168ee8;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.freq-anual-topo h1 {
+    margin: 0 0 5px;
+
+    color: #233044;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.freq-anual-topo p {
+    margin: 0;
+
+    color: #69768a;
+
+    font-size: 12px;
+}
+
+.freq-risco {
+    flex-shrink: 0;
+
+    padding: 8px 12px;
+
+    background: #eef4f8;
+    color: #617083;
+
+    border: 1px solid #dbe5ec;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.freq-risco.otima {
+    background: #eaf8f1;
+    color: #248456;
+    border-color: #ccebdc;
+}
+
+.freq-risco.atencao {
+    background: #fff7e5;
+    color: #a56a00;
+    border-color: #f2dfa9;
+}
+
+.freq-risco.risco {
+    background: #fff0f0;
+    color: #c44040;
+    border-color: #f1caca;
+}
+
+
+/* ==========================================
+   CONFIGURAÇÃO
+========================================== */
+
+.freq-config-card {
+    margin-bottom: 18px;
+    padding: 17px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+}
+
+.freq-config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+}
+
+.freq-config-header h2 {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0 0 3px;
+
+    color: #2e3b4f;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.freq-config-header h2 i {
+    color: #38a5ff;
+}
+
+.freq-config-header p {
+    margin: 0;
+
+    color: #8a96a7;
+
+    font-size: 10px;
+}
+
+.freq-config-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.freq-field {
+    min-width: 0;
+}
+
+.freq-field > span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #657287;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.freq-field input {
+    width: 100%;
+    height: 39px;
+
+    padding: 8px 10px;
+
+    background: #ffffff;
+    color: #334155;
+
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 11px;
+}
+
+.freq-field input:focus {
+    border-color: #38a5ff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(56, 165, 255, .10);
+}
+
+.freq-input-suffix {
+    position: relative;
+}
+
+.freq-input-suffix input {
+    padding-right: 34px;
+}
+
+.freq-input-suffix b {
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform:
+        translateY(-50%);
+
+    color: #7d899a;
+
+    font-size: 11px;
+}
+
+.freq-config-erro {
+    min-height: 16px;
+
+    margin: 8px 0 0;
+
+    color: #c94040;
+
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   RESUMO
+========================================== */
+
+.freq-resumo-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.freq-stat {
+    min-width: 0;
+
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #e7edf3;
+    border-radius: 11px;
+}
+
+.freq-stat-icon {
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 36px;
+
+    display: grid;
+    place-items: center;
+
+    background: #eaf5ff;
+    color: #168ee8;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+.freq-stat-icon.success {
+    background: #eaf8f1;
+    color: #2c9361;
+}
+
+.freq-stat-icon.warning {
+    background: #fff7e5;
+    color: #d08b08;
+}
+
+.freq-stat-icon.danger,
+.freq-stat-icon.danger-soft {
+    background: #fff0f0;
+    color: #cf4949;
+}
+
+.freq-stat-value {
+    display: block;
+
+    overflow: hidden;
+
+    color: #263547;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.freq-stat-value.freq-stat-text {
+    font-size: 12px;
+}
+
+.freq-stat-label {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #8a96a7;
+
+    font-size: 9px;
+}
+
+
+/* ==========================================
+   FREQUÊNCIA MÍNIMA ANUAL
+========================================== */
+
+.freq-meta-card {
+    padding: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f6fbff,
+            #f9fcff
+        );
+
+    border: 1px solid #dfeef9;
+    border-radius: 12px;
+}
+
+.freq-meta-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.freq-meta-title > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.freq-meta-title strong {
+    color: #334155;
+
+    font-size: 12px;
+}
+
+.freq-meta-title span {
+    margin-top: 2px;
+
+    color: #7a8798;
+
+    font-size: 9px;
+}
+
+.freq-meta-percent {
+    color: #168ee8 !important;
+
+    font-size: 16px !important;
+}
+
+.freq-progress-track {
+    width: 100%;
+    height: 8px;
+
+    margin: 11px 0;
+
+    overflow: hidden;
+
+    background: #dfe8ef;
+
+    border-radius: 999px;
+}
+
+.freq-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #38a5ff,
+            #087edc
+        );
+
+    border-radius: inherit;
+
+    transition:
+        width .3s ease;
+}
+
+.freq-meta-mensagens {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 16px;
+}
+
+.freq-meta-mensagens p {
+    margin: 0;
+
+    color: #68768a;
+
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+
+/* ==========================================
+   LEGENDA
+========================================== */
+
+.freq-legenda {
+    margin-top: 14px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px 14px;
+
+    color: #738094;
+
+    font-size: 9px;
+}
+
+.freq-legenda strong {
+    color: #48566a;
+}
+
+.freq-legenda span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.legenda-dot {
+    width: 8px;
+    height: 8px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+}
+
+.legenda-dot.verde {
+    background: #34a853;
+}
+
+.legenda-dot.vermelho {
+    background: #e74c3c;
+}
+
+.legenda-dot.amarelo {
+    background: #f1c40f;
+}
+
+.legenda-dot.laranja {
+    background: #f39c12;
+}
+
+.legenda-dot.roxo {
+    background: #8e44ad;
+}
+
+.legenda-dot.azul {
+    background: #1f6fb2;
+}
+
+
+/* ==========================================
+   PRESENÇA AUTOMÁTICA / HOJE
+========================================== */
+
+.dot.presenca {
+    background: #34a853 !important;
+}
+
+.dia.presenca-automatica {
+    background-image:
+        linear-gradient(
+            rgba(52, 168, 83, .025),
+            rgba(52, 168, 83, .025)
+        );
+}
+
+.dia.dia-hoje {
+    position: relative;
+
+    outline:
+        2px solid #38a5ff;
+
+    outline-offset: -2px;
+
+    z-index: 2;
+}
+
+.hoje-badge {
+    position: absolute;
+
+    top: 2px;
+    right: 2px;
+
+    padding: 1px 4px;
+
+    background: #38a5ff;
+    color: #ffffff;
+
+    border-radius: 4px;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 6px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+/* ==========================================
+   FREQUÊNCIA MÍNIMA MENSAL
+========================================== */
+
+.meta-status-mes,
+.faltas-restantes-mes {
+    width: 100%;
+
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.faltas-restantes-mes {
+    color: #3f6f93;
+}
+
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+body.dark-mode .frequencia-anual {
+    background: #1d2530;
+    border-color: #333e4b;
+}
+
+body.dark-mode .freq-anual-topo h1,
+body.dark-mode .freq-config-header h2,
+body.dark-mode .freq-stat-value,
+body.dark-mode .freq-meta-title strong {
+    color: #edf4fb;
+}
+
+body.dark-mode .freq-anual-topo p,
+body.dark-mode .freq-config-header p,
+body.dark-mode .freq-field > span,
+body.dark-mode .freq-stat-label,
+body.dark-mode .freq-meta-title span,
+body.dark-mode .freq-meta-mensagens p,
+body.dark-mode .freq-legenda,
+body.dark-mode .meta-status-mes,
+body.dark-mode .faltas-restantes-mes {
+    color: #aeb9c6;
+}
+
+body.dark-mode .freq-config-card,
+body.dark-mode .freq-stat,
+body.dark-mode .freq-meta-card {
+    background: #242e3a;
+    border-color: #364352;
+}
+
+body.dark-mode .freq-field input {
+    background: #1b232d;
+    color: #e8eef5;
+    border-color: #3a4654;
+}
+
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media (max-width: 1150px) {
+
+    .freq-config-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .freq-resumo-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 780px) {
+
+    .frequencia-anual {
+        padding: 17px;
+    }
+
+    .freq-anual-topo {
+        flex-direction: column;
+    }
+
+    .freq-config-grid,
+    .freq-resumo-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .freq-meta-mensagens {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .freq-config-grid,
+    .freq-resumo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .freq-anual-topo h1 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   PERÍODO LETIVO NO CALENDÁRIO
+========================================== */
+
+.dia.ferias-meio-ano {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(56, 165, 255, .05),
+            rgba(56, 165, 255, .05) 5px,
+            rgba(56, 165, 255, .10) 5px,
+            rgba(56, 165, 255, .10) 10px
+        );
+}
+
+.dia.fora-periodo-letivo {
+    opacity: .5;
+}
+
+.periodo-badge {
+    position: absolute;
+
+    left: 2px;
+    bottom: 2px;
+
+    max-width: calc(100% - 4px);
+
+    padding: 1px 3px;
+
+    overflow: hidden;
+
+    background: #edf7ff;
+    color: #167fcf;
+
+    border: 1px solid #cde8fb;
+    border-radius: 4px;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 5.5px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    z-index: 3;
+}
+
+body.dark-mode .dia.ferias-meio-ano {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(56, 165, 255, .08),
+            rgba(56, 165, 255, .08) 5px,
+            rgba(56, 165, 255, .15) 5px,
+            rgba(56, 165, 255, .15) 10px
+        );
+}
+
+body.dark-mode .periodo-badge {
+    background: #263a4b;
+    color: #8dccff;
+    border-color: #38556c;
+}
+
+/* ==========================================
+   PAINEL DE FREQUÊNCIA EXPANSÍVEL
+========================================== */
+
+.freq-anual-topo {
+    position: relative;
+    padding-right: 52px;
+}
+
+
+/* ==========================================
+   BOTÃO DA SETA
+========================================== */
+
+.btn-expandir-frequencia {
+    position: absolute;
+    top: 50%;
+    right: 0;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    background: #f2f8fd;
+    color: #168ee8;
+
+    border: 1px solid #d8eaf7;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    transition:
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn-expandir-frequencia:hover {
+    background: #e5f3ff;
+
+    box-shadow:
+        0 4px 12px
+        rgba(56, 165, 255, .15);
+}
+
+.btn-expandir-frequencia:focus-visible {
+    outline:
+        3px solid
+        rgba(56, 165, 255, .22);
+
+    outline-offset: 2px;
+}
+
+.btn-expandir-frequencia i {
+    transition:
+        transform .25s ease;
+}
+
+
+/* ==========================================
+   SETA PARA CIMA QUANDO ABERTO
+========================================== */
+
+.frequencia-anual:not(.frequencia-recolhida)
+.btn-expandir-frequencia i {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   PAINEL FECHADO
+========================================== */
+
+.frequencia-anual.frequencia-recolhida {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+}
+
+.frequencia-anual.frequencia-recolhida
+.freq-anual-topo {
+    margin-bottom: 0;
+}
+
+
+/* ESCONDE SOMENTE O CONTEÚDO DO DASHBOARD */
+
+.frequencia-anual.frequencia-recolhida
+> .freq-config-card,
+
+.frequencia-anual.frequencia-recolhida
+> .freq-resumo-grid,
+
+.frequencia-anual.frequencia-recolhida
+> .freq-meta-card,
+
+.frequencia-anual.frequencia-recolhida
+> .freq-projecao-card,
+
+.frequencia-anual.frequencia-recolhida
+> .freq-legenda {
+    display: none;
+}
+
+
+/* CABEÇALHO COMPACTO */
+
+.frequencia-anual.frequencia-recolhida
+.freq-anual-topo h1 {
+    margin-bottom: 2px;
+    font-size: 20px;
+}
+
+.frequencia-anual.frequencia-recolhida
+.freq-anual-topo p {
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+body.dark-mode
+.btn-expandir-frequencia {
+    background: #263441;
+    color: #74c2ff;
+    border-color: #394a59;
+}
+
+body.dark-mode
+.btn-expandir-frequencia:hover {
+    background: #2d4050;
+}
+
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media (max-width: 780px) {
+
+    .freq-anual-topo {
+        padding-right: 48px;
+    }
+
+    .btn-expandir-frequencia {
+        top: 18px;
+        transform: none;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .frequencia-anual.frequencia-recolhida {
+        padding: 12px 14px;
+    }
+
+    .frequencia-anual.frequencia-recolhida
+    .freq-anual-topo h1 {
+        font-size: 17px;
+    }
+
+}
+
+
+/* ==========================================
+   PROJEÇÃO ANUAL
+========================================== */
+
+.freq-projecao-card {
+    margin-top: 14px;
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4ebf2;
+    border-radius: 12px;
+}
+
+.freq-projecao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 13px;
+}
+
+.freq-projecao-eyebrow {
+    display: block;
+
+    margin-bottom: 2px;
+
+    color: #168ee8;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.freq-projecao-header h3 {
+    margin: 0;
+
+    color: #334155;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.freq-projecao-header > i {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 32px;
+
+    background: #eef7ff;
+    color: #168ee8;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+}
+
+.freq-projecao-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.freq-projecao-item {
+    min-width: 0;
+
+    padding: 11px 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #edf1f5;
+    border-radius: 9px;
+}
+
+.freq-projecao-item.destaque {
+    background: #f1f8fe;
+    border-color: #d7eaf8;
+}
+
+.freq-projecao-valor {
+    display: block;
+
+    color: #263547;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.15;
+}
+
+.freq-projecao-item.destaque
+.freq-projecao-valor {
+    color: #168ee8;
+}
+
+.freq-projecao-label {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8692a3;
+
+    font-size: 8.5px;
+    line-height: 1.35;
+}
+
+
+/* ==========================================
+   AVISO DA PROJEÇÃO
+========================================== */
+
+.freq-projecao-aviso {
+    margin-top: 11px;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    border: 1px solid;
+    border-radius: 9px;
+
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.freq-projecao-aviso > i {
+    margin-top: 2px;
+}
+
+.freq-projecao-aviso.neutro {
+    background: #f7f9fb;
+    color: #66758a;
+    border-color: #e2e8ef;
+}
+
+.freq-projecao-aviso.seguro {
+    background: #edf9f3;
+    color: #26784f;
+    border-color: #cfeadb;
+}
+
+.freq-projecao-aviso.atencao {
+    background: #fff8e8;
+    color: #99650b;
+    border-color: #efdca9;
+}
+
+.freq-projecao-aviso.critico {
+    background: #fff1f1;
+    color: #b63e3e;
+    border-color: #efcccc;
+}
+
+
+/* ==========================================
+   DARK MODE — PROJEÇÃO
+========================================== */
+
+body.dark-mode
+.freq-projecao-card {
+    background: #242e3a;
+    border-color: #364352;
+}
+
+body.dark-mode
+.freq-projecao-header h3,
+body.dark-mode
+.freq-projecao-valor {
+    color: #edf4fb;
+}
+
+body.dark-mode
+.freq-projecao-item {
+    background: #1f2833;
+    border-color: #35414e;
+}
+
+body.dark-mode
+.freq-projecao-item.destaque {
+    background: #223445;
+    border-color: #35536a;
+}
+
+body.dark-mode
+.freq-projecao-label {
+    color: #a8b4c2;
+}
+
+body.dark-mode
+.freq-projecao-aviso.neutro {
+    background: #202a35;
+    color: #b6c1cc;
+    border-color: #374451;
+}
+
+body.dark-mode
+.freq-projecao-aviso.seguro {
+    background: #20372d;
+    color: #a4dbc0;
+    border-color: #315444;
+}
+
+body.dark-mode
+.freq-projecao-aviso.atencao {
+    background: #3b3321;
+    color: #efd18a;
+    border-color: #5c4d2b;
+}
+
+body.dark-mode
+.freq-projecao-aviso.critico {
+    background: #3b2528;
+    color: #efb0b5;
+    border-color: #5d373c;
+}
+
+
+/* ==========================================
+   RESPONSIVO — PROJEÇÃO
+========================================== */
+
+@media (max-width: 900px) {
+
+    .freq-projecao-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .freq-projecao-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ==========================================
+   MODAL DO MÊS — MAIS LIMPO
+========================================== */
+
+.mes.expanded .info-mes {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #fff;
+}
+
+.mes.expanded .toolbar-cal {
+    margin: 0;
+    padding: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.mes.expanded .toolbar-cal .lado-a,
+.mes.expanded .toolbar-cal .lado-b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mes.expanded .toolbar-label {
+    color: #7b8796;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mes.expanded .anoSelect,
+.mes.expanded .btn-exportar-png,
+.mes.expanded .btn-imprimir {
+    height: 32px;
+    border: 1px solid #e1e8ef;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #536174;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+}
+
+.mes.expanded .anoSelect {
+    padding: 0 9px;
+}
+
+.mes.expanded .btn-exportar-png,
+.mes.expanded .btn-imprimir {
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.mes.expanded .modal-mes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
+    gap: 12px;
+}
+
+.mes.expanded .modal-mes-card {
+    min-width: 0;
+    padding: 14px;
+    background: #f9fbfd;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+}
+
+.mes.expanded .modal-mes-card-header {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mes.expanded .modal-mes-card-header div > span {
+    display: block;
+    margin-bottom: 2px;
+    color: #168ee8;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.mes.expanded .modal-mes-card-header h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mes.expanded .modal-mes-card-header > i {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: #edf7ff;
+    color: #168ee8;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.mes.expanded .bloco-cores,
+.mes.expanded .painel-metas {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.mes.expanded .texto-cores {
+    margin: 0 0 10px;
+    color: #7d8998;
+    font-size: 9px;
+}
+
+.mes.expanded .botoes-cores {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.mes.expanded .cor-item {
+    padding: 8px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: #fff;
+    border: 1px solid #e7edf3;
+    border-radius: 9px;
+}
+
+.mes.expanded .cor-item span {
+    color: #657287;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+.mes.expanded .btn-cor {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(15,23,42,.10);
+    cursor: pointer;
+}
+
+.mes.expanded .linha-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mes.expanded .linha-meta label {
+    color: #657287;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.mes.expanded .meta-input-wrap {
+    position: relative;
+    width: 72px;
+}
+
+.mes.expanded .meta-input-wrap input {
+    width: 100%;
+    height: 32px;
+    padding: 0 25px 0 9px;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #dde6ee;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+}
+
+.mes.expanded .meta-input-wrap span {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    transform: translateY(-50%);
+    color: #8995a5;
+    font-size: 9px;
+}
+
+.mes.expanded .linha-progress {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.mes.expanded .progress-wrap {
+    height: 7px;
+    overflow: hidden;
+    background: #e6edf3;
+    border-radius: 999px;
+}
+
+.mes.expanded .progress-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,#38a5ff,#168ee8);
+}
+
+.mes.expanded .label-presenca {
+    color: #168ee8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mes.expanded .resumos {
+    margin-top: 11px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mes.expanded .resumos > span {
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.mes.expanded .resumos b {
+    color: #8490a0;
+    font-size: 7px;
+    font-weight: 600;
+}
+
+.mes.expanded .resumos em {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    font-style: normal;
+}
+
+body.dark-mode .mes.expanded .info-mes {
+    background: #1d2530;
+}
+
+body.dark-mode .mes.expanded .modal-mes-card {
+    background: #232d38;
+    border-color: #35414e;
+}
+
+body.dark-mode .mes.expanded .modal-mes-card-header h3,
+body.dark-mode .mes.expanded .resumos em {
+    color: #edf4fb;
+}
+
+body.dark-mode .mes.expanded .cor-item,
+body.dark-mode .mes.expanded .resumos > span {
+    background: #1d2530;
+    border-color: #35414e;
+}
+
+@media (max-width: 850px) {
+    .mes.expanded .modal-mes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .mes.expanded .botoes-cores {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mes.expanded .resumos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   FREQUÊNCIA MÍNIMA — AJUSTE DE TEXTO
+========================================== */
+
+.mes.expanded .linha-meta label {
+    max-width: 170px;
+    line-height: 1.35;
+}
+
+.freq-field > span {
+    line-height: 1.35;
+}
+
+.freq-meta-title strong {
+    line-height: 1.3;
+}
+
+/* ==========================================
+   MODAL DO MÊS — LEITURA + SCROLL LATERAL
+========================================== */
+
+/*
+   O modal inteiro não rola.
+   Somente a área direita (.info-mes).
+*/
+.mes.expanded {
+    overflow: hidden !important;
+}
+
+
+/* ==========================================
+   CALENDÁRIO DA ESQUERDA
+========================================== */
+
+.mes.expanded .calendario-mes {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+
+/* ==========================================
+   PAINEL DA DIREITA COM SCROLL
+========================================== */
+
+.mes.expanded .info-mes {
+    height: 100%;
+    max-height: calc(100vh - 32px);
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    padding: 18px 20px 28px;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+    scrollbar-color: #4b6f98 transparent;
+}
+
+
+/* SCROLL CHROME / EDGE / OPERA */
+
+.mes.expanded .info-mes::-webkit-scrollbar {
+    width: 7px;
+}
+
+.mes.expanded .info-mes::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mes.expanded .info-mes::-webkit-scrollbar-thumb {
+    background: #4b6f98;
+    border-radius: 999px;
+}
+
+.mes.expanded .info-mes::-webkit-scrollbar-thumb:hover {
+    background: #5e85b2;
+}
+
+
+/* ==========================================
+   BARRA SUPERIOR
+========================================== */
+
+.mes.expanded .toolbar-cal {
+    padding-bottom: 14px;
+}
+
+.mes.expanded .toolbar-label {
+    font-size: 11px;
+}
+
+.mes.expanded .anoSelect,
+.mes.expanded .btn-exportar-png,
+.mes.expanded .btn-imprimir {
+    height: 36px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mes.expanded .anoSelect {
+    padding: 0 11px;
+}
+
+.mes.expanded .btn-exportar-png,
+.mes.expanded .btn-imprimir {
+    padding: 0 13px;
+}
+
+
+/* ==========================================
+   CARDS DA DIREITA
+========================================== */
+
+.mes.expanded .modal-mes-grid {
+    gap: 15px;
+}
+
+.mes.expanded .modal-mes-card {
+    padding: 17px;
+}
+
+
+/* ==========================================
+   CABEÇALHO DOS CARDS
+========================================== */
+
+.mes.expanded .modal-mes-card-header {
+    margin-bottom: 15px;
+}
+
+.mes.expanded .modal-mes-card-header div > span {
+    font-size: 9px;
+
+    letter-spacing: .07em;
+}
+
+.mes.expanded .modal-mes-card-header h3 {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.mes.expanded .modal-mes-card-header > i {
+    width: 38px;
+    height: 38px;
+
+    flex: 0 0 38px;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   TEXTO "ESCOLHA UMA OPÇÃO..."
+========================================== */
+
+.mes.expanded .texto-cores {
+    margin-bottom: 14px;
+
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+
+/* ==========================================
+   BOTÕES DE REGISTRO
+========================================== */
+
+.mes.expanded .botoes-cores {
+    gap: 9px;
+}
+
+.mes.expanded .cor-item {
+    min-height: 66px;
+
+    padding: 9px 5px;
+
+    justify-content: center;
+
+    gap: 7px;
+}
+
+.mes.expanded .cor-item span {
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.mes.expanded .btn-cor {
+    width: 26px;
+    height: 26px;
+}
+
+
+/* ==========================================
+   FREQUÊNCIA MÍNIMA
+========================================== */
+
+.mes.expanded .linha-meta {
+    gap: 15px;
+}
+
+.mes.expanded .linha-meta label {
+    max-width: none;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.mes.expanded .meta-input-wrap {
+    width: 90px;
+    flex-shrink: 0;
+}
+
+.mes.expanded .meta-input-wrap input {
+    height: 38px;
+
+    padding-left: 11px;
+    padding-right: 28px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mes.expanded .meta-input-wrap span {
+    right: 11px;
+
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   BARRA DE FREQUÊNCIA
+========================================== */
+
+.mes.expanded .linha-progress {
+    margin-top: 15px;
+
+    gap: 12px;
+}
+
+.mes.expanded .progress-wrap {
+    height: 9px;
+}
+
+.mes.expanded .label-presenca {
+    min-width: 40px;
+
+    text-align: right;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   TEXTOS DE FREQUÊNCIA
+========================================== */
+
+.mes.expanded .meta-status-mes,
+.mes.expanded .faltas-restantes-mes {
+    margin-top: 13px;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mes.expanded .faltas-restantes-mes {
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   RESUMOS
+========================================== */
+
+.mes.expanded .resumos {
+    margin-top: 16px;
+
+    gap: 8px;
+}
+
+.mes.expanded .resumos > span {
+    min-height: 55px;
+
+    padding: 9px 6px;
+
+    justify-content: center;
+}
+
+.mes.expanded .resumos b {
+    font-size: 8px;
+    line-height: 1.3;
+}
+
+.mes.expanded .resumos em {
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   MINI AGENDA DO DIA
+========================================== */
+
+.mes.expanded .mini-agenda {
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.mes.expanded .mini-agenda .agenda-data {
+    font-size: 17px;
+}
+
+.mes.expanded .agenda-opcoes {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mes.expanded .agenda-opcoes button {
+    min-height: 36px;
+
+    padding: 8px 13px;
+
+    font-size: 11px;
+}
+
+.mes.expanded .agenda-notas {
+    min-height: 135px;
+
+    padding: 13px;
+
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.mes.expanded .agenda-salvar {
+    min-height: 38px;
+
+    padding: 8px 15px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+body.dark-mode
+.mes.expanded
+.info-mes {
+    scrollbar-color: #4f739d transparent;
+}
+
+body.dark-mode
+.mes.expanded
+.info-mes::-webkit-scrollbar-thumb {
+    background: #4f739d;
+}
+
+body.dark-mode
+.mes.expanded
+.info-mes::-webkit-scrollbar-thumb:hover {
+    background: #648ab5;
+}
+
+
+/* ==========================================
+   TELAS MENORES
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .mes.expanded .info-mes {
+        padding:
+            16px 16px 28px;
+    }
+
+    .mes.expanded .modal-mes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mes.expanded .botoes-cores {
+        grid-template-columns:
+            repeat(5, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .mes.expanded .info-mes {
+        max-height:
+            calc(100vh - 20px);
+    }
+
+    .mes.expanded .meta-status-mes,
+    .mes.expanded .faltas-restantes-mes {
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================
+   MODAL DO MÊS — PAINÉIS UM EMBAIXO DO OUTRO
+========================================== */
+
+.mes.expanded .modal-mes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+
+/* ==========================================
+   REGISTRO / SELETOR DE CORES
+========================================== */
+
+.mes.expanded .botoes-cores {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mes.expanded .cor-item {
+    min-height: 68px;
+    padding: 10px 6px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+}
+
+.mes.expanded .btn-cor {
+    width: 28px;
+    height: 28px;
+}
+
+.mes.expanded .cor-item span {
+    font-size: 10px;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   RESUMO DE FREQUÊNCIA
+========================================== */
+
+.mes.expanded .painel-metas {
+    width: 100%;
+}
+
+.mes.expanded .linha-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+}
+
+.mes.expanded .linha-meta label {
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.mes.expanded .meta-input-wrap {
+    width: 90px;
+    flex-shrink: 0;
+}
+
+.mes.expanded .linha-progress {
+    margin-top: 14px;
+}
+
+.mes.expanded .meta-status-mes,
+.mes.expanded .faltas-restantes-mes {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   CARDS DO RESUMO
+========================================== */
+
+.mes.expanded .resumos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.mes.expanded .resumos > span {
+    min-height: 58px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* ==========================================
+   TELAS MENORES
+========================================== */
+
+@media (max-width: 650px) {
+
+    .mes.expanded .botoes-cores {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .mes.expanded .resumos {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+/* ==========================================
+   FREQUÊNCIA ANUAL — VISUAL MAIS LIMPO
+========================================== */
+
+.frequencia-anual {
+    max-width: 1320px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.freq-anual-topo {
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.freq-eyebrow {
+    margin-bottom: 4px;
+    font-size: 10px;
+    letter-spacing: .08em;
+}
+
+.freq-anual-topo h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.freq-anual-topo p {
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 620px;
+}
+
+.freq-risco {
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   CONFIGURAÇÃO MAIS ENXUTA
+========================================== */
+
+.freq-config-card {
+    padding: 18px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+}
+
+.freq-config-header {
+    margin-bottom: 12px;
+}
+
+.freq-config-header h2 {
+    font-size: 15px;
+    margin: 0 0 2px;
+}
+
+.freq-config-header p {
+    font-size: 11px;
+}
+
+.freq-config-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.freq-field > span {
+    margin-bottom: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.freq-field input {
+    height: 42px;
+    padding: 9px 11px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.freq-input-suffix b {
+    font-size: 12px;
+}
+
+.freq-config-erro {
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   RESUMO MAIS LIMPO
+========================================== */
+
+.freq-resumo-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.freq-stat {
+    padding: 14px 15px;
+    gap: 12px;
+    border-radius: 12px;
+}
+
+.freq-stat-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.freq-stat-value {
+    font-size: 18px;
+    line-height: 1.1;
+}
+
+.freq-stat-value.freq-stat-text {
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+.freq-stat-label {
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+
+/* ==========================================
+   BLOCO DE FREQUÊNCIA MÍNIMA
+========================================== */
+
+.freq-meta-card {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+}
+
+.freq-meta-title {
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.freq-meta-title strong {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.freq-meta-title span {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.freq-meta-percent {
+    font-size: 17px !important;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.freq-progress-track {
+    height: 10px;
+    margin: 12px 0;
+    border-radius: 999px;
+}
+
+.freq-meta-mensagens {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.freq-meta-mensagens p {
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+
+/* ==========================================
+   PROJEÇÃO MAIS ORGANIZADA
+========================================== */
+
+.freq-projecao-card {
+    margin-top: 0;
+    padding: 16px;
+    border-radius: 14px;
+}
+
+.freq-projecao-header {
+    margin-bottom: 14px;
+}
+
+.freq-projecao-eyebrow {
+    font-size: 10px;
+    margin-bottom: 3px;
+}
+
+.freq-projecao-header h3 {
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.freq-projecao-header > i {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+.freq-projecao-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.freq-projecao-item {
+    padding: 13px 14px;
+    border-radius: 10px;
+}
+
+.freq-projecao-valor {
+    font-size: 17px;
+    line-height: 1.1;
+}
+
+.freq-projecao-label {
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.freq-projecao-aviso {
+    margin-top: 13px;
+    padding: 11px 13px;
+    gap: 9px;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+
+/* ==========================================
+   LEGENDA MAIS DISCRETA
+========================================== */
+
+.freq-legenda {
+    margin-top: 12px;
+    gap: 8px 12px;
+    font-size: 10px;
+    opacity: .92;
+}
+
+.freq-legenda strong {
+    font-size: 10px;
+}
+
+.legenda-dot {
+    width: 7px;
+    height: 7px;
+}
+
+
+/* ==========================================
+   HIERARQUIA VISUAL
+========================================== */
+
+.freq-config-card,
+.freq-projecao-card {
+    background: rgba(255, 255, 255, .03);
+}
+
+.freq-meta-card {
+    background: linear-gradient(
+        135deg,
+        rgba(56, 165, 255, .08),
+        rgba(56, 165, 255, .03)
+    );
+}
+
+.freq-projecao-item.destaque {
+    box-shadow: inset 0 0 0 1px rgba(56, 165, 255, .20);
+}
+
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .freq-config-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .freq-resumo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .freq-projecao-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 780px) {
+
+    .frequencia-anual {
+        padding: 16px;
+    }
+
+    .freq-anual-topo {
+        align-items: flex-start;
+    }
+
+    .freq-config-grid,
+    .freq-resumo-grid,
+    .freq-projecao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .freq-meta-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}

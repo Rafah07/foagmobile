@@ -141,10 +141,9 @@ function foag_doc_atualizar(string $codigo, string $tipo, string $arquivoJson, c
 {
     $codigo = foag_doc_codigo($codigo);
     $tipo = foag_doc_tipo($tipo);
+    // O MySQL e a fonte oficial; espelho legado so quando a pasta existe.
     $diretorio = dirname($arquivoJson);
-    if (!is_dir($diretorio)) {
-        throw new RuntimeException('Pasta do usuario nao encontrada.');
-    }
+    $manterEspelho = is_dir($diretorio);
     // Os locks ficam fora da pasta publica, inclusive em desenvolvimento.
     $privado = getenv('FOAG_PRIVATE_DIR');
     if (!is_string($privado) || trim($privado) === '') {
@@ -172,7 +171,7 @@ function foag_doc_atualizar(string $codigo, string $tipo, string $arquivoJson, c
             throw new RuntimeException('O conteudo atualizado e invalido.');
         }
         $json = foag_doc_json($novo);
-        $antes = is_file($arquivoJson) ? file_get_contents($arquivoJson) : null;
+        $antes = ($manterEspelho && is_file($arquivoJson)) ? file_get_contents($arquivoJson) : null;
         if ($antes === false) {
             throw new RuntimeException('Nao foi possivel fazer copia do JSON antes de gravar.');
         }
@@ -183,8 +182,10 @@ function foag_doc_atualizar(string $codigo, string $tipo, string $arquivoJson, c
             $sql = 'INSERT INTO foag_documentos (codigo_usuario, tipo, conteudo_json) VALUES (?, ?, ?) '
                  . 'ON DUPLICATE KEY UPDATE conteudo_json = VALUES(conteudo_json), atualizado_em = CURRENT_TIMESTAMP';
             $pdo->prepare($sql)->execute([$codigo, $tipo, $json]);
-            foag_doc_gravar_atomico($arquivoJson, $json);
-            $arquivoAlterado = true;
+            if ($manterEspelho) {
+                foag_doc_gravar_atomico($arquivoJson, $json);
+                $arquivoAlterado = true;
+            }
             $pdo->commit();
         } catch (Throwable $falha) {
             if ($pdo->inTransaction()) { $pdo->rollBack(); }

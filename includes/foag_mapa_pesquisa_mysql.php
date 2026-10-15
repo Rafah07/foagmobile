@@ -1,5 +1,5 @@
 <?php
-/** FOAG 6E — mapas mentais e pesquisas. MySQL primario; JSON espelho temporario.
+/** FOAG Etapa 2C.2B — mapas mentais e pesquisas: MySQL unico armazenamento.
  * IMPORTANTE: conexao.php e incluido em escopo isolado para nao sobrescrever $senha.
  */
 declare(strict_types=1);
@@ -62,45 +62,30 @@ function foag6e_um(string $tipo,string $codigo,string $id): ?array {
     if (!is_array($item)) throw new RuntimeException('Registro invalido.');
     return $item;
 }
-function foag6e_gravar_handle($handle,string $conteudo): void {
-    if (fseek($handle,0,SEEK_SET)!==0 || !ftruncate($handle,0)) throw new RuntimeException('Nao foi possivel preparar JSON espelho.');
-    $total=strlen($conteudo); $pos=0;
-    while ($pos < $total) {
-        $n=fwrite($handle,substr($conteudo,$pos));
-        if (!is_int($n) || $n <= 0) throw new RuntimeException('Falha ao gravar JSON espelho.');
-        $pos+=$n;
-    }
-    if (!fflush($handle)) throw new RuntimeException('Falha ao finalizar JSON espelho.');
-}
-/** Grava banco + espelho com rollback em caso de erro.
- * Esta trava tambem protege alteracoes concorrentes por usuario/tipo.
+/**
+ * Etapa 2C.2B: os JSON de mapas e pesquisas nao sao mais necessarios.
+ * Conservamos o parametro $arquivo para manter chamadas antigas compativeis;
+ * ele NUNCA e lido, aberto, criado ou modificado.
+ *
+ * A linha do usuario e travada durante a transacao, serializando escritas
+ * concorrentes deste usuario para mapas/pesquisas. O banco faz COMMIT ou
+ * ROLLBACK de toda a operacao, sem depender de gravacao em disco.
  */
 function foag6e_alterar(string $tipo,string $codigo,string $arquivo, callable $operacao) {
     $tipo=foag6e_tipo($tipo); $codigo=foag6e_codigo($codigo);
-    if (!is_dir(dirname($arquivo))) throw new RuntimeException('Pasta JSON do usuario nao encontrada.');
-    $fh=fopen($arquivo,'c+');
-    if ($fh===false) throw new RuntimeException('Nao foi possivel abrir espelho JSON.');
-    $pdo=null; $anterior=null; $tentouEspelho=false;
+    $pdo=foag6e_pdo();
     try {
-        if (!flock($fh, LOCK_EX)) throw new RuntimeException('Nao foi possivel bloquear o espelho.');
-        rewind($fh);$anterior=stream_get_contents($fh);
-        if (!is_string($anterior)) throw new RuntimeException('Nao foi possivel ler o espelho anterior.');
-        $pdo=foag6e_pdo(); $pdo->beginTransaction();
+        $pdo->beginTransaction();
+        $lock=$pdo->prepare('SELECT codigo_usuario FROM usuarios WHERE codigo_usuario=? FOR UPDATE');
+        $lock->execute([$codigo]);
+        if ($lock->fetchColumn()===false) throw new RuntimeException('Conta de usuario inexistente.');
         $resultado=$operacao($pdo);
-        $items=foag6e_listar($tipo,$codigo,$pdo);
-        $espelho=foag6e_encode([$tipo === 'mapas' ? 'mapas' : 'pesquisas'=>$items]);
-        $tentouEspelho=true;
-        foag6e_gravar_handle($fh,$espelho);
         $pdo->commit();
         return $resultado;
     } catch (Throwable $e) {
-        if ($pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
-        if ($tentouEspelho && is_string($anterior)) {
-            try { foag6e_gravar_handle($fh,$anterior); }
-            catch(Throwable $rollbackError) { error_log('FOAG 6E: falha ao restaurar JSON: '.$rollbackError->getMessage()); }
-        }
+        if ($pdo->inTransaction()) $pdo->rollBack();
         throw $e;
-    } finally { flock($fh,LOCK_UN);fclose($fh); }
+    }
 }
 function foag6e_salvar_mapa(string $codigo,string $arquivo,array $map): array {
     return foag6e_alterar('mapas',$codigo,$arquivo,static function(PDO $pdo) use($codigo,$map): array {

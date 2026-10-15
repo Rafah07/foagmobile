@@ -86,40 +86,12 @@ $pastaUsuario =
     $baseJsonDir . '/' . $codigoUsuario;
 
 
-if (!is_dir($pastaUsuario)) {
-
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Pasta do usuário não encontrada.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-
-}
-
-
 // ======================================
 // FLASHCARDS.JSON
 // ======================================
 
 $arquivoFlashcards =
     $pastaUsuario . '/flashcards.json';
-
-
-if (!file_exists($arquivoFlashcards)) {
-
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' => 'Arquivo de flashcards não encontrado.'
-    ], JSON_UNESCAPED_UNICODE);
-
-    exit;
-
-}
 
 
 // ======================================
@@ -297,18 +269,6 @@ if (
 // ======================================
 // CARREGAR JSON
 // ======================================
-
-$conteudo =
-    file_get_contents(
-        $arquivoFlashcards
-    );
-
-
-$flashcardsData =
-    json_decode(
-        $conteudo,
-        true
-    );
 
 $flashcardsData = foag_flash_ler($codigoUsuario,$arquivoFlashcards);
 

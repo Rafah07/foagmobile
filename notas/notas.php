@@ -45,9 +45,6 @@ if (!is_string($foagBoletimCsrf) || strlen($foagBoletimCsrf) !== 64) {
 $baseJsonDir = __DIR__ . '/../json/usuarios';
 $pastaUsuario = $baseJsonDir . '/' . $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit("Pasta do usuário não encontrada.");
-}
 
 $arquivoBoletim = $pastaUsuario . '/notas.json';
 $arquivoMaterias = $pastaUsuario . '/materias.json';

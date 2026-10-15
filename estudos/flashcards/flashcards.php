@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../includes/foag_flashcards_documento.php';
+require_once __DIR__ . '/../../includes/foag_documentos.php';
 
 
 session_start();
@@ -12,151 +13,29 @@ if (empty($_SESSION['codigo_usuario'])) {
 $codigoUsuario = $_SESSION['codigo_usuario'];
 
 
-// ======================================
-// PASTA DO USUÁRIO
-// ======================================
-
-$baseJsonDir =
-    __DIR__ . '/../../json/usuarios';
-
-$pastaUsuario =
-    $baseJsonDir . '/' . $codigoUsuario;
-
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
+// Etapa 2C.2B — visualizacao pelo MySQL (gravar baralhos continua no fluxo legado)
+$pastaUsuario = __DIR__ . '/../../json/usuarios/' . $codigoUsuario;
+$arquivoMaterias = $pastaUsuario . '/materias.json';
+$arquivoFlashcards = $pastaUsuario . '/flashcards.json';
+$arquivoAgenda = $pastaUsuario . '/agenda.json';
+try {
+    $materiasData = foag_est_ler($codigoUsuario, 'materias', $arquivoMaterias);
+    $flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
+    $agendaData = foag_doc_carregar($codigoUsuario, 'agenda', $arquivoAgenda);
+} catch (Throwable $erro) {
+    error_log('[FOAG flashcards leitura MySQL] ' . $erro->getMessage());
+    http_response_code(503);
+    exit('Não foi possível carregar os estudos agora. Tente novamente.');
 }
-
-
-// ======================================
-// CARREGAR materias.json
-// ======================================
-
-$arquivoMaterias =
-    $pastaUsuario . '/materias.json';
-
-$materiasData = [
-    'materias' => []
-];
-
-if (file_exists($arquivoMaterias)) {
-
-    $conteudoMaterias =
-        file_get_contents(
-            $arquivoMaterias
-        );
-
-    $dadosMaterias =
-        json_decode(
-            $conteudoMaterias,
-            true
-        );
-
-
-    if (
-        is_array($dadosMaterias) &&
-        isset($dadosMaterias['materias']) &&
-        is_array($dadosMaterias['materias'])
-    ) {
-
-        $materiasData =
-            $dadosMaterias;
-
-    }
-
-}
-
-
-// ======================================
-// CARREGAR flashcards.json
-// ======================================
-
-$arquivoFlashcards =
-    $pastaUsuario . '/flashcards.json';
-
-
-if (!file_exists($arquivoFlashcards)) {
-
-    $estadoInicial = [
-        'baralhos' => []
-    ];
-
-
-    file_put_contents(
-        $arquivoFlashcards,
-
-        json_encode(
-            $estadoInicial,
-            JSON_PRETTY_PRINT |
-            JSON_UNESCAPED_UNICODE
-        ),
-
-        LOCK_EX
-    );
-
-}
-
-
-$flashcardsData =
-    json_decode(
-        file_get_contents(
-            $arquivoFlashcards
-        ),
-        true
-    );
-
-
-if (!is_array($flashcardsData)) {
-
-    $flashcardsData = [
-        'baralhos' => []
-    ];
-
-}
-
-
-if (
-    !isset($flashcardsData['baralhos']) ||
-    !is_array($flashcardsData['baralhos'])
-) {
-
-    $flashcardsData['baralhos'] =
-        [];
-
-}
-// FOAG 6B: MySQL e a fonte principal dos baralhos.
-$flashcardsData = foag_flash_ler($codigoUsuario, $arquivoFlashcards);
-
+if (!isset($materiasData['materias']) || !is_array($materiasData['materias'])) $materiasData['materias'] = [];
 
 
 // ======================================
 // CARREGAR ANOTAÇÕES DA AGENDA
 // ======================================
 
-$anotacoesData =
-    [];
-
-$arquivoAgenda =
-    $pastaUsuario . '/agenda.json';
-
-if (
-    file_exists(
-        $arquivoAgenda
-    )
-) {
-
-    $agendaData =
-        json_decode(
-            file_get_contents(
-                $arquivoAgenda
-            ),
-            true
-        );
-
-    if (
-        is_array(
-            $agendaData
-        )
-    ) {
+$anotacoesData = [];
+if (is_array($agendaData)) {
 
         $adicionarAnotacao =
             function (
@@ -388,7 +267,6 @@ if (
                 $agendaData
             );
         }
-    }
 }
 
 

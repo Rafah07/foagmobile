@@ -132,31 +132,7 @@ $pastaUsuario =
     $codigoUsuario;
 
 
-if (
-    !is_dir(
-        $pastaUsuario
-    )
-) {
-
-    http_response_code(
-        404
-    );
-
-
-    echo json_encode(
-        [
-            'sucesso' => false,
-
-            'mensagem' =>
-                'Pasta do usuário não encontrada.'
-        ],
-        JSON_UNESCAPED_UNICODE
-    );
-
-
-    exit;
-}
-
+// Pasta legada opcional: salvamento no MySQL.
 
 $arquivoCalendario =
     $pastaUsuario .

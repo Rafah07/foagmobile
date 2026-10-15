@@ -73,19 +73,7 @@ $pastaUsuario =
     $codigoUsuario;
 
 
-if (!is_dir($pastaUsuario)) {
-
-    http_response_code(404);
-
-    echo json_encode([
-        'sucesso' => false,
-        'mensagem' =>
-            'Pasta do usuário não encontrada.'
-    ]);
-
-    exit;
-}
-
+// Sem obrigatoriedade da pasta JSON; MySQL e a fonte oficial.
 
 $arquivoPomodoro =
     $pastaUsuario .
@@ -103,39 +91,7 @@ $dadosAnteriores = [
 ];
 
 
-if (
-    file_exists(
-        $arquivoPomodoro
-    )
-) {
-
-    $conteudoAnterior =
-        foag_est_ler_texto($codigoUsuario, 'pomodoro', $arquivoPomodoro);
-
-
-    if (
-        $conteudoAnterior !== false
-    ) {
-
-        $jsonAnterior =
-            json_decode(
-                $conteudoAnterior,
-                true
-            );
-
-
-        if (
-            is_array(
-                $jsonAnterior
-            )
-        ) {
-
-            $dadosAnteriores =
-                $jsonAnterior;
-        }
-    }
-}
-
+$dadosAnteriores = foag_est_ler((string)$codigoUsuario, 'pomodoro', $arquivoPomodoro);
 
 // ==========================================
 // NORMALIZAR DADOS

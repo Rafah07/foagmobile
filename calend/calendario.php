@@ -41,9 +41,7 @@ $pastaUsuario =
     '/../json/usuarios/' .
     $codigoUsuario;
 
-if (!is_dir($pastaUsuario)) {
-    exit('Pasta do usuário não encontrada.');
-}
+// Pasta JSON nao e obrigatoria para leitura pelo MySQL.
 
 // ======================================
 // FUNÇÃO AUXILIAR JSON

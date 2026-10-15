@@ -89,7 +89,7 @@ function foagLojaLer(string $codigo): array
 function foagLojaEscreverEspelho(string $codigo, array $loja): void
 {
     $arquivo = foagLojaArquivo($codigo);
-    if (!is_dir(dirname($arquivo))) throw new RuntimeException('Pasta JSON nao encontrada.');
+    if (!is_dir(dirname($arquivo))) return; // pasta legada opcional
     $json = json_encode(foagLojaNormalizar($loja), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     $tmp = tempnam(dirname($arquivo), 'loja_');
     if ($tmp === false) throw new RuntimeException('Nao foi possivel criar arquivo temporario.');
@@ -99,6 +99,16 @@ function foagLojaEscreverEspelho(string $codigo, array $loja): void
         }
     } finally {
         if (is_file($tmp)) @unlink($tmp);
+    }
+}
+
+/** Espelho legado e opcional, e nunca faz rollback de uma compra confirmada. */
+function foagLojaEspelhoOpcional(string $codigo, array $loja): void
+{
+    try {
+        foagLojaEscreverEspelho($codigo, $loja);
+    } catch (Throwable $erro) {
+        error_log('[FOAG 2C3 espelho loja] ' . $erro->getMessage());
     }
 }
 
@@ -113,17 +123,11 @@ function foagLojaComprar(string $codigo, string $itemId, int $preco, string $nom
 {
     if ($itemId === '' || strlen($itemId) > 120 || $preco < 0) throw new InvalidArgumentException('Compra invalida.');
     $pdo = foagPontosPDO();
-    $arquivoPontos = foagPontosArquivo($codigo);
-    $arquivoLoja = foagLojaArquivo($codigo);
-    $antesPontosJson = is_file($arquivoPontos) ? file_get_contents($arquivoPontos) : null;
-    $antesLojaJson = is_file($arquivoLoja) ? file_get_contents($arquivoLoja) : null;
-    $pontosEscritos = false;
-    $lojaEscrita = false;
     try {
         $pdo->beginTransaction();
         foagPontosGarantir($pdo, $codigo);
         foagLojaGarantir($pdo, $codigo);
-        // Ordem fixa dos bloqueios em operacoes que modificam pontos/inventario.
+        // Ordem fixa dos bloqueios: pontos e depois loja.
         $linhaPontos = foagPontosLinha($pdo, $codigo, true);
         $linhaLoja = foagLojaLinha($pdo, $codigo, true);
         $pontos = foagPontosDaLinha($linhaPontos);
@@ -150,25 +154,22 @@ function foagLojaComprar(string $codigo, string $itemId, int $preco, string $nom
         ];
         $loja['itens_comprados'][] = $itemId;
         $loja = foagLojaNormalizar($loja);
-        // Restricao UNIQUE por conta e produto como segunda defesa.
+        // Compra, historico de pontos e inventario sao confirmados juntos.
         $stmt = $pdo->prepare('INSERT INTO foag_loja_compras
             (codigo_usuario, item_id, nome_produto, preco_pago, origem) VALUES (?, ?, ?, ?, ?)');
         $stmt->execute([$codigo, $itemId, substr($nome, 0, 200), $preco, 'compra']);
         foagPontosGravarLinha($pdo, $codigo, $pontos, $novosPontos, (int)$linhaPontos['revisao']);
         foagLojaAtualizar($pdo, $codigo, $loja, (int)$linhaLoja['revisao']);
-        foagPontosEscreverEspelho($codigo, $novosPontos);
-        $pontosEscritos = true;
-        foagLojaEscreverEspelho($codigo, $loja);
-        $lojaEscrita = true;
         $pdo->commit();
-        return ['situacao' => 'ok', 'estrelas' => $saldo - $preco, 'loja' => $loja];
-    } catch (Throwable $e) {
+    } catch (Throwable $erro) {
         if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($pontosEscritos) foagLojaRestaurarArquivo($arquivoPontos, $antesPontosJson);
-        if ($lojaEscrita) foagLojaRestaurarArquivo($arquivoLoja, $antesLojaJson);
-        error_log('FOAG 8B compra: ' . $e->getMessage());
+        error_log('FOAG 2C3 compra: ' . $erro->getMessage());
         throw new RuntimeException('Nao foi possivel concluir a compra. Tente novamente.');
     }
+    // O espelho nunca pode cancelar uma compra ja confirmada no MySQL.
+    foagPontosEspelhoOpcional($codigo, $novosPontos);
+    foagLojaEspelhoOpcional($codigo, $loja);
+    return ['situacao' => 'ok', 'estrelas' => $saldo - $preco, 'loja' => $loja];
 }
 
 /** Ativa somente produto equipavel ja adquirido, mantendo MySQL e JSON. */
@@ -178,9 +179,6 @@ function foagLojaAtivar(string $codigo, string $itemId, string $tipo): array
         throw new InvalidArgumentException('Tipo de produto nao equipavel.');
     }
     $pdo = foagPontosPDO();
-    $arquivo = foagLojaArquivo($codigo);
-    $antesJson = is_file($arquivo) ? file_get_contents($arquivo) : null;
-    $gravouJson = false;
     try {
         $pdo->beginTransaction();
         foagLojaGarantir($pdo, $codigo);
@@ -196,14 +194,12 @@ function foagLojaAtivar(string $codigo, string $itemId, string $tipo): array
         }
         $loja['itens_ativos'][$tipo] = $itemId;
         foagLojaAtualizar($pdo, $codigo, $loja, (int)$linha['revisao']);
-        foagLojaEscreverEspelho($codigo, $loja);
-        $gravouJson = true;
         $pdo->commit();
-        return ['situacao' => 'ok', 'loja' => $loja];
-    } catch (Throwable $e) {
+    } catch (Throwable $erro) {
         if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($gravouJson) foagLojaRestaurarArquivo($arquivo, $antesJson);
-        error_log('FOAG 8B ativacao: ' . $e->getMessage());
+        error_log('FOAG 2C3 ativacao: ' . $erro->getMessage());
         throw new RuntimeException('Nao foi possivel ativar este item.');
     }
+    foagLojaEspelhoOpcional($codigo, $loja);
+    return ['situacao' => 'ok', 'loja' => $loja];
 }

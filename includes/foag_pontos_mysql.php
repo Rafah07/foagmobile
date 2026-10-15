@@ -10,13 +10,23 @@ function foagPontosPDO(): PDO
     static $conexao = null;
     if ($conexao instanceof PDO) return $conexao;
     // Isola $senha do banco das variaveis de senha dos demais PHPs.
-    $conexao = (static function (): PDO {
-        require 'C:/xampp/foag-private/conexao.php';
+    $arquivo = getenv('FOAG_DB_CONFIG');
+    if (!is_string($arquivo) || $arquivo === '') {
+        $privado = getenv('FOAG_PRIVATE_DIR');
+        if (!is_string($privado) || $privado === '') {
+            $privado = dirname(__DIR__, 3) . '/foag-private';
+        }
+        $arquivo = rtrim($privado, '/\\') . '/conexao.php';
+    }
+    if (!is_file($arquivo)) throw new RuntimeException('Conexao privada nao encontrada.');
+    $conexao = (static function (string $arquivo): PDO {
+        // Evita colisao com variaveis $senha dos formularios.
+        require $arquivo;
         if (!isset($pdo) || !($pdo instanceof PDO)) {
             throw new RuntimeException('Conexao PDO nao encontrada.');
         }
         return $pdo;
-    })();
+    })($arquivo);
     return $conexao;
 }
 
@@ -55,7 +65,7 @@ function foagPontosArquivo(string $codigo): string
 function foagPontosEscreverEspelho(string $codigo, array $dados): void
 {
     $arquivo = foagPontosArquivo($codigo);
-    if (!is_dir(dirname($arquivo))) throw new RuntimeException('Pasta JSON do usuario nao encontrada.');
+    if (!is_dir(dirname($arquivo))) return; // espelho legado opcional
     $json = json_encode(foagPontosNormalizar($dados), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     $tmp = tempnam(dirname($arquivo), 'pontos_');
     if ($tmp === false) throw new RuntimeException('Falha ao criar espelho temporario.');
@@ -64,6 +74,16 @@ function foagPontosEscreverEspelho(string $codigo, array $dados): void
         if (!rename($tmp, $arquivo)) throw new RuntimeException('Falha ao substituir espelho JSON.');
     } finally {
         if (is_file($tmp)) @unlink($tmp);
+    }
+}
+
+/** Nunca bloqueia operacao MySQL por falha na copia legado; permite migração gradual. */
+function foagPontosEspelhoOpcional(string $codigo, array $dados): void
+{
+    try {
+        foagPontosEscreverEspelho($codigo, $dados);
+    } catch (Throwable $erro) {
+        error_log('[FOAG 2C3 espelho pontos] ' . $erro->getMessage());
     }
 }
 
@@ -162,31 +182,29 @@ function foagPontosSalvar(string $codigo, array $dados): bool
         error_log('FOAG estrelas: gravacao sem revisao bloqueada');
         return false;
     }
-    $pdo = foagPontosPDO();
-    $antigoEspelho = null;
-    $espelhoAlterado = false;
-    $pasta = foagPontosArquivo($codigo);
-    if (is_file($pasta)) $antigoEspelho = file_get_contents($pasta);
     try {
+        $pdo = foagPontosPDO();
         $pdo->beginTransaction();
-        foagPontosGarantir($pdo, $codigo);
-        $linha = foagPontosLinha($pdo, $codigo, true);
-        if ((int)$linha['revisao'] !== $revisao) {
-            $pdo->rollBack();
-            error_log('FOAG estrelas: revisao concorrente bloqueada');
-            return false;
+        try {
+            foagPontosGarantir($pdo, $codigo);
+            $linha = foagPontosLinha($pdo, $codigo, true);
+            if ((int)$linha['revisao'] !== $revisao) {
+                $pdo->rollBack();
+                error_log('FOAG estrelas: revisao concorrente bloqueada');
+                return false;
+            }
+            $antes = foagPontosDaLinha($linha);
+            $novos = foagPontosNormalizar($dados);
+            foagPontosGravarLinha($pdo, $codigo, $antes, $novos, $revisao);
+            $pdo->commit();
+        } catch (Throwable $erro) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $erro;
         }
-        $antes = foagPontosDaLinha($linha);
-        $novos = foagPontosNormalizar($dados);
-        foagPontosGravarLinha($pdo, $codigo, $antes, $novos, $revisao);
-        foagPontosEscreverEspelho($codigo, $novos);
-        $espelhoAlterado = true;
-        $pdo->commit();
+        foagPontosEspelhoOpcional($codigo, $novos);
         return true;
-    } catch (Throwable $e) {
-        if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($espelhoAlterado && $antigoEspelho !== null) @file_put_contents($pasta, $antigoEspelho, LOCK_EX);
-        error_log('FOAG estrelas: erro ao salvar ' . $e->getMessage());
+    } catch (Throwable $erro) {
+        error_log('FOAG estrelas: erro ao salvar ' . $erro->getMessage());
         return false;
     }
 }
@@ -195,104 +213,46 @@ function foagPontosSalvar(string $codigo, array $dados): bool
 function foagPontosCreditar(string $codigo, string $tipo, string $descricao, int $quantidade, string $chave): bool
 {
     if ($quantidade <= 0 || trim($chave) === '') return false;
-    $pdo = foagPontosPDO();
-    $caminho = foagPontosArquivo($codigo);
-    $espelhoAntes = is_file($caminho) ? file_get_contents($caminho) : null;
-    $espelhoAlterado = false;
     try {
+        $pdo = foagPontosPDO();
         $pdo->beginTransaction();
-        foagPontosGarantir($pdo, $codigo);
-        $linha = foagPontosLinha($pdo, $codigo, true);
-        $antes = foagPontosDaLinha($linha);
-        $depois = foagPontosNormalizar($antes);
-        $recebidas = $depois['controle']['recompensas_recebidas'] ?? [];
-        if (in_array($chave, $recebidas, true)) {
-            $pdo->rollBack();
-            return false;
+        try {
+            foagPontosGarantir($pdo, $codigo);
+            $linha = foagPontosLinha($pdo, $codigo, true);
+            $antes = foagPontosDaLinha($linha);
+            $depois = foagPontosNormalizar($antes);
+            $recebidas = $depois['controle']['recompensas_recebidas'] ?? [];
+            if (in_array($chave, $recebidas, true)) {
+                $pdo->rollBack();
+                return false;
+            }
+            $depois['estrelas'] += $quantidade;
+            $agora = new DateTimeImmutable('now', new DateTimeZone('America/Cuiaba'));
+            $depois['historico'][] = [
+                'id' => 'estrela_' . bin2hex(random_bytes(9)),
+                'tipo' => $tipo, 'descricao' => $descricao, 'estrelas' => $quantidade,
+                'data' => $agora->format('Y-m-d H:i:s'), 'timestamp' => $agora->getTimestamp(), 'chave' => $chave
+            ];
+            $depois['controle']['recompensas_recebidas'][] = $chave;
+            foagPontosGravarLinha($pdo, $codigo, $antes, $depois, (int)$linha['revisao']);
+            $pdo->commit();
+        } catch (Throwable $erro) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $erro;
         }
-        $depois['estrelas'] += $quantidade;
-        $agora = new DateTimeImmutable('now', new DateTimeZone('America/Cuiaba'));
-        $depois['historico'][] = [
-            'id' => 'estrela_' . bin2hex(random_bytes(9)),
-            'tipo' => $tipo, 'descricao' => $descricao, 'estrelas' => $quantidade,
-            'data' => $agora->format('Y-m-d H:i:s'), 'timestamp' => $agora->getTimestamp(), 'chave' => $chave
-        ];
-        $depois['controle']['recompensas_recebidas'][] = $chave;
-        foagPontosGravarLinha($pdo, $codigo, $antes, $depois, (int)$linha['revisao']);
-        foagPontosEscreverEspelho($codigo, $depois);
-        $espelhoAlterado = true;
-        $pdo->commit();
+        foagPontosEspelhoOpcional($codigo, $depois);
         return true;
-    } catch (Throwable $e) {
-        if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($espelhoAlterado && $espelhoAntes !== null) @file_put_contents($caminho, $espelhoAntes, LOCK_EX);
-        error_log('FOAG estrelas: erro ao creditar ' . $e->getMessage());
+    } catch (Throwable $erro) {
+        error_log('FOAG estrelas: erro ao creditar ' . $erro->getMessage());
         return false;
     }
 }
 
-/** Compra: trava saldo e inventario na mesma transacao SQL; volta JSON se falhar. */
+/** Compatibilidade: compras legadas usam a mesma transacao MySQL da Loja atual.
+ * O caminho $arquivoLoja deixa de influenciar o resultado.
+ */
 function foagPontosComprar(string $codigo, string $itemId, int $preco, string $nome, string $arquivoLoja): array
 {
-    if ($preco < 0 || $itemId === '') throw new InvalidArgumentException('Compra invalida.');
-    $pdo = foagPontosPDO();
-    $pontosArq = foagPontosArquivo($codigo);
-    $pontosBackup = is_file($pontosArq) ? file_get_contents($pontosArq) : null;
-    $lojaBackup = is_file($arquivoLoja) ? file_get_contents($arquivoLoja) : null;
-    $jsonAlterado = false;
-    $pontosAlterados = false;
-    try {
-        $pdo->beginTransaction();
-        foagPontosGarantir($pdo, $codigo);
-        $linha = foagPontosLinha($pdo, $codigo, true);
-        $antes = foagPontosDaLinha($linha);
-        $saldo = (int)$antes['estrelas'];
-        $loja = is_file($arquivoLoja) ? json_decode((string)file_get_contents($arquivoLoja), true) : [];
-        if (!is_array($loja)) throw new RuntimeException('Inventario da loja invalido.');
-        $comprados = array_values(array_unique(array_map('strval', $loja['itens_comprados'] ?? [])));
-        if (in_array($itemId, $comprados, true)) {
-            $pdo->rollBack();
-            return ['situacao' => 'ja_comprado', 'estrelas' => $saldo, 'loja' => $loja];
-        }
-        if ($saldo < $preco) {
-            $pdo->rollBack();
-            return ['situacao' => 'sem_saldo', 'estrelas' => $saldo, 'loja' => $loja];
-        }
-        $novos = foagPontosNormalizar($antes);
-        $novos['estrelas'] -= $preco;
-        $agora = new DateTimeImmutable('now', new DateTimeZone('America/Cuiaba'));
-        $novos['historico'][] = [
-            'id' => 'gasto_' . bin2hex(random_bytes(9)), 'tipo' => 'compra_loja',
-            'descricao' => 'Compra na loja: ' . $nome, 'estrelas' => -$preco,
-            'data' => $agora->format('Y-m-d H:i:s'), 'timestamp' => $agora->getTimestamp(),
-            'chave' => 'compra_loja_' . $itemId
-        ];
-        $loja['itens_comprados'] = array_values(array_unique(array_merge($comprados, [$itemId])));
-        if (!isset($loja['itens_ativos']) || !is_array($loja['itens_ativos'])) {
-            $loja['itens_ativos'] = ['tema' => null, 'fundo' => null, 'moldura' => null, 'cursor' => null];
-        }
-        foagPontosGravarLinha($pdo, $codigo, $antes, $novos, (int)$linha['revisao']);
-        foagPontosEscreverEspelho($codigo, $novos);
-        $pontosAlterados = true;
-        $texto = json_encode($loja, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-        $tmp = tempnam(dirname($arquivoLoja), 'loja_');
-        if ($tmp === false) throw new RuntimeException('Falha ao criar inventario temporario.');
-        try {
-            if (file_put_contents($tmp, $texto, LOCK_EX) === false || !rename($tmp, $arquivoLoja)) {
-                throw new RuntimeException('Falha ao gravar inventario.');
-            }
-        } finally { if (is_file($tmp)) @unlink($tmp); }
-        $jsonAlterado = true;
-        $pdo->commit();
-        return ['situacao' => 'ok', 'estrelas' => (int)$novos['estrelas'], 'loja' => $loja];
-    } catch (Throwable $e) {
-        if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($pontosAlterados && $pontosBackup !== null) @file_put_contents($pontosArq, $pontosBackup, LOCK_EX);
-        if ($jsonAlterado) {
-            if ($lojaBackup !== null) @file_put_contents($arquivoLoja, $lojaBackup, LOCK_EX);
-            else @unlink($arquivoLoja);
-        }
-        error_log('FOAG Loja / estrelas: ' . $e->getMessage());
-        throw new RuntimeException('Nao foi possivel concluir a compra. Tente novamente.');
-    }
+    require_once __DIR__ . '/foag_loja_mysql.php';
+    return foagLojaComprar($codigo, $itemId, $preco, $nome);
 }
