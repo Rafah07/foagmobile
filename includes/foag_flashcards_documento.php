@@ -1,7 +1,7 @@
 <?php
 /** FOAG Estudos 6B - Flashcards (inclui integracao com Quiz e materias).
  * Tabela: foag_estudos_documentos, tipo 'flashcards'.
- * MySQL = leitura e gravacao oficiais; JSON legado = somente importacao inicial.
+ * MySQL = leitura e gravacao exclusivas; nenhuma importacao automatica JSON.
  * Isola variaveis de conexao para impedir colisao de $senha.
  * Apenas chamar depois da validacao de sessao e de codigo de usuario.
  */
@@ -31,14 +31,8 @@ function foag_flash_ler(string $codigo, string $arquivo): array {
     $sql->execute([$codigo, 'flashcards']);
     $texto = $sql->fetchColumn();
     if ($texto === false) {
+        // Sem linha no SQL, novo usuario recebe baralho vazio.
         $dados = ['baralhos'=>[]];
-        if (is_file($arquivo)) {
-            $raw = file_get_contents($arquivo);
-            if ($raw === false) throw new RuntimeException('Nao foi possivel ler JSON legado.');
-            $dec = json_decode($raw, true);
-            if (!is_array($dec)) throw new RuntimeException('JSON legado invalido (nao sobrescrito).');
-            $dados = foag_flash_validar($dec);
-        }
         // Insercao idempotente, sem sobrescrever documento previamente criado.
         $pdo->prepare('INSERT IGNORE INTO foag_estudos_documentos(codigo_usuario,tipo,conteudo_json) VALUES(?,?,?)')
             ->execute([$codigo,'flashcards',foag_est_json($dados)]);

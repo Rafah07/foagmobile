@@ -62,30 +62,9 @@ function foagPontosArquivo(string $codigo): string
     return dirname(__DIR__) . '/json/usuarios/' . $codigo . '/pontos.json';
 }
 
-function foagPontosEscreverEspelho(string $codigo, array $dados): void
-{
-    $arquivo = foagPontosArquivo($codigo);
-    if (!is_dir(dirname($arquivo))) return; // espelho legado opcional
-    $json = json_encode(foagPontosNormalizar($dados), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-    $tmp = tempnam(dirname($arquivo), 'pontos_');
-    if ($tmp === false) throw new RuntimeException('Falha ao criar espelho temporario.');
-    try {
-        if (file_put_contents($tmp, $json, LOCK_EX) === false) throw new RuntimeException('Falha ao gravar espelho JSON.');
-        if (!rename($tmp, $arquivo)) throw new RuntimeException('Falha ao substituir espelho JSON.');
-    } finally {
-        if (is_file($tmp)) @unlink($tmp);
-    }
-}
-
-/** Nunca bloqueia operacao MySQL por falha na copia legado; permite migração gradual. */
-function foagPontosEspelhoOpcional(string $codigo, array $dados): void
-{
-    try {
-        foagPontosEscreverEspelho($codigo, $dados);
-    } catch (Throwable $erro) {
-        error_log('[FOAG 2C3 espelho pontos] ' . $erro->getMessage());
-    }
-}
+/** Compatibilidade da API interna: espelho individual desativado. */
+function foagPontosEscreverEspelho(string $codigo, array $dados): void { }
+function foagPontosEspelhoOpcional(string $codigo, array $dados): void { }
 
 function foagPontosGarantir(PDO $pdo, string $codigo): void
 {

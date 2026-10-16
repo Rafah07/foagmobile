@@ -1,6 +1,6 @@
 <?php
 /** Etapa 2C.1: resumos do Início consultados no MySQL.
- * Para documentos ainda nao importados, permite leitura LEGADA opcional.
+ * O resumo usa somente dados SQL e valores padrao.
  * Nao grava dados, nao modifica a estrutura da Agenda/Estudos e nao publica JSON.
  */
 declare(strict_types=1);
@@ -29,15 +29,6 @@ function foagInicioDados2C1(PDO $pdo, string $codigo, string $tipo, string $arqu
     if ($conteudo !== false) {
         $dados = json_decode((string)$conteudo, true);
         if (!is_array($dados)) throw new RuntimeException('Resumo invalido no MySQL: ' . $tipo);
-        return $dados;
-    }
-    // Transicao: enquanto a migracao nao estiver 100% completa, somente na
-    // ausencia de registro SQL ler a copia antiga, sem gravar de volta no banco.
-    if (is_file($arquivo)) {
-        $texto = file_get_contents($arquivo);
-        if ($texto === false) throw new RuntimeException('Falha na copia antiga: ' . $tipo);
-        $dados = json_decode($texto, true);
-        if (!is_array($dados)) throw new RuntimeException('JSON legado invalido: ' . $tipo);
         return $dados;
     }
     return $padrao;

@@ -1,5 +1,5 @@
 <?php
-/** FOAG 2C.4: preferencias de usuario/insignias. Dados MySQL com importacao unica do JSON legado. */
+/** FOAG: preferencias e insignias exclusivas do MySQL. */
 declare(strict_types=1);
 require_once __DIR__ . '/../perfil/mysql_perfil.php';
 
@@ -23,14 +23,8 @@ function foagExtraCarregar(PDO $pdo, string $codigo, string $tipo, string $legac
         if (!is_array($dados)) throw new RuntimeException('Registro extra invalido no MySQL.');
         return $dados;
     }
+    // Sem registro: valor padrao novo, jamais arquivo legado.
     $dados=$padrao;
-    if (is_file($legacy)) {
-        $bytes=file_get_contents($legacy);
-        if ($bytes===false) throw new RuntimeException('Nao foi possivel importar dado legado.');
-        $antigo=json_decode($bytes,true,512,JSON_THROW_ON_ERROR);
-        if (!is_array($antigo)) throw new RuntimeException('Dado legado invalido: nao importado.');
-        $dados=$antigo;
-    }
     $pdo->prepare('INSERT IGNORE INTO foag_usuario_extras (codigo_usuario,tipo,conteudo_json) VALUES (?,?,?)')
        ->execute([$codigo,$tipo,foagExtraJson($dados)]);
     $q->execute([$codigo,$tipo]);
@@ -63,9 +57,8 @@ function foagExtraPrimeiraVisita(PDO $pdo,string $codigo,string $arquivoAntigo):
     $q=$pdo->prepare("SELECT conteudo_json FROM foag_usuario_extras WHERE codigo_usuario=? AND tipo='primeiro_acesso'");
     $q->execute([$codigo]);
     if ($q->fetchColumn()!==false) return false;
-    $jaVisitou=is_file($arquivoAntigo);
     $marcador=['primeiro_acesso_em'=>date('Y-m-d H:i:s'),'origem'=>'mysql'];
     $insert=$pdo->prepare("INSERT IGNORE INTO foag_usuario_extras (codigo_usuario,tipo,conteudo_json) VALUES (?,'primeiro_acesso',?)");
     $insert->execute([$codigo,foagExtraJson($marcador)]);
-    return $insert->rowCount()===1 && !$jaVisitou;
+    return $insert->rowCount()===1;
 }

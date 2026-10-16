@@ -81,16 +81,29 @@ function foagRankingCarregarUsuariosMysql(
     string $pastaFotosUrl,
     string $fotoPadrao
 ): array {
-    // require fica dentro da funcao, isolando variaveis de conexao.
-    $arquivoConexao = getenv('FOAG_DB_CONNECTION_FILE') ?: 'C:/xampp/foag-private/conexao.php';
+    // Compatibilidade: FOAG_DB_CONNECTION_FILE, FOAG_DB_CONFIG e FOAG_PRIVATE_DIR.
+    // Nenhum caminho privado precisa existir na pasta publica da hospedagem.
+    $arquivoConexao = getenv('FOAG_DB_CONNECTION_FILE');
+    if (!is_string($arquivoConexao) || trim($arquivoConexao) === '') {
+        $arquivoConexao = getenv('FOAG_DB_CONFIG');
+    }
+    if (!is_string($arquivoConexao) || trim($arquivoConexao) === '') {
+        $privado = getenv('FOAG_PRIVATE_DIR');
+        if (!is_string($privado) || trim($privado) === '') {
+            $privado = dirname(__DIR__, 3) . '/foag-private';
+        }
+        $arquivoConexao = rtrim($privado, '/\\') . '/conexao.php';
+    }
     if (!is_file($arquivoConexao)) {
         throw new RuntimeException('Arquivo privado de conexao nao encontrado.');
     }
-    $pdo = null;
-    require $arquivoConexao;
-    if (!$pdo instanceof PDO) {
-        throw new RuntimeException('Conexao PDO nao disponivel.');
-    }
+    $pdo = (static function (string $caminho): PDO {
+        require $caminho;
+        if (!isset($pdo) || !($pdo instanceof PDO)) {
+            throw new RuntimeException('Conexao PDO nao disponivel.');
+        }
+        return $pdo;
+    })($arquivoConexao);
 
     $sql = <<<'SQL'
 SELECT

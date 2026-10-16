@@ -15,7 +15,7 @@ $pastaUsuario =
     $codigoUsuario;
 
 // Dados de perfil e resumos sao lidos prioritariamente do MySQL.
-// Os caminhos JSON abaixo continuam para funcionalidades ainda nao migradas.
+// Assinaturas de compatibilidade aceitam caminhos, mas os dados sao exclusivamente MySQL.
 require_once __DIR__ . '/../perfil/mysql_perfil.php';
 require_once __DIR__ . '/foag_inicio_mysql_2c1.php';
 try {
@@ -46,22 +46,6 @@ try {
 // ==========================================
 // FUNÇÕES AUXILIARES
 // ==========================================
-
-function carregarJsonInicio($arquivo, $padrao = [])
-{
-    if (!file_exists($arquivo)) {
-        return $padrao;
-    }
-
-    $dados = json_decode(
-        file_get_contents($arquivo),
-        true
-    );
-
-    return is_array($dados)
-        ? $dados
-        : $padrao;
-}
 
 function normalizarListaTarefas($dados)
 {
@@ -245,11 +229,7 @@ $arquivoInicio =
     $pastaUsuario .
     '/inicio.json';
 
-$arquivoFreqMes =
-    $pastaUsuario .
-    '/frequencia_' .
-    date('Y-m') .
-    '.json';
+// Frequencia obtida do Calendario no MySQL.
 
 // ==========================================
 // DADOS BASE
@@ -267,7 +247,7 @@ try {
     exit('Não foi possível carregar os dados do Início. Tente novamente.');
 }
 
-// Anotacoes do inicio ficam no MySQL; importa inicio.json somente uma vez.
+// Anotacoes do Inicio ficam exclusivamente no MySQL.
 try {
     $inicioData = foagExtraCarregar($pdoInicio, (string)$codigoUsuario, 'inicio',
         $arquivoInicio, ['anotacoes_importantes'=>[]]);
@@ -600,18 +580,6 @@ $totalFaltas =
 if (!empty($calendarioData)) {
     coletarStatusFrequencia(
         $calendarioData,
-        $totalPresencas,
-        $totalFaltas
-    );
-} elseif (file_exists($arquivoFreqMes)) {
-    $dadosFreqMes =
-        carregarJsonInicio(
-            $arquivoFreqMes,
-            []
-        );
-
-    coletarStatusFrequencia(
-        $dadosFreqMes,
         $totalPresencas,
         $totalFaltas
     );

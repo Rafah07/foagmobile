@@ -1,15 +1,31 @@
 <?php
-/** FOAG - Comunidade MySQL 8D. Banco = fonte oficial; JSON = espelho temporario. */
+/** FOAG - Comunidade: MySQL como armazenamento exclusivo. */
 declare(strict_types=1);
 
 function foagComunidadePDO(): PDO {
     static $conexao = null;
     if ($conexao instanceof PDO) return $conexao;
-    $conexao = (static function (): PDO {
-        require 'C:/xampp/foag-private/conexao.php';
-        if (!isset($pdo) || !($pdo instanceof PDO)) throw new RuntimeException('Conexao PDO nao encontrada.');
+    // FOAG 2C.5F: nao depender de um caminho exclusivo do XAMPP.
+    // FOAG_DB_CONFIG tem prioridade; FOAG_PRIVATE_DIR aponta para o diretorio privado.
+    $arquivo = getenv('FOAG_DB_CONFIG');
+    if (!is_string($arquivo) || trim($arquivo) === '') {
+        $privado = getenv('FOAG_PRIVATE_DIR');
+        if (!is_string($privado) || trim($privado) === '') {
+            $privado = dirname(__DIR__, 3) . '/foag-private';
+        }
+        $arquivo = rtrim($privado, '/\\') . '/conexao.php';
+    }
+    if (!is_file($arquivo)) {
+        throw new RuntimeException('Configuracao privada de banco nao encontrada.');
+    }
+    $conexao = (static function (string $caminho): PDO {
+        // Importar em escopo isolado protege variaveis como $senha dos formularios.
+        require $caminho;
+        if (!isset($pdo) || !($pdo instanceof PDO)) {
+            throw new RuntimeException('Conexao PDO nao encontrada.');
+        }
         return $pdo;
-    })();
+    })($arquivo);
     return $conexao;
 }
 
@@ -97,35 +113,9 @@ function foagComunidadeInteracoes(PDO $pdo, string $codigo): array {
     }
     return $result;
 }
-function foagComunidadeEspelharChat(PDO $pdo, string $codigo): void {
-    // Chama com lock de arquivo envolvendo consulta, para evitar snapshots antigos.
-    foagComunidadeEspelharAtual($pdo,$codigo,'chat.json', fn()=>['perguntas'=>foagComunidadePerguntas($pdo,$codigo)]);
-}
-function foagComunidadeEspelharInteracoes(PDO $pdo, string $codigo): void {
-    foagComunidadeEspelharAtual($pdo,$codigo,'interacoes.json', fn()=>foagComunidadeInteracoes($pdo,$codigo));
-}
-function foagComunidadeEspelharAtual(PDO $pdo,string $codigo,string $nome, callable $dados): void {
-    $pasta=dirname(__DIR__).'/json/usuarios/'.foagComunidadeCodigo($codigo);
-    if (!is_dir($pasta)) return; // Espelho legado opcional
-    $lock=@fopen($pasta.'/'.$nome.'.lock','c');
-    if (!$lock || !flock($lock,LOCK_EX)) throw new RuntimeException('Nao foi possivel bloquear espelho.');
-    try {
-        $body=json_encode($dados(),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
-        $tmp=tempnam($pasta,'foagcom_');
-        if($tmp===false) throw new RuntimeException('Arquivo temporario nao criado.');
-        try {
-            if (file_put_contents($tmp,$body,LOCK_EX)===false || !rename($tmp,$pasta.'/'.$nome)) {
-                throw new RuntimeException('Falha no espelho JSON.');
-            }
-        } finally { if(is_file($tmp)) @unlink($tmp); }
-    } finally { flock($lock,LOCK_UN);fclose($lock); }
-}
-function foagComunidadeTentarEspelhar(PDO $pdo, string $codigo, string $tipo): void {
-    try {
-        if($tipo==='chat') foagComunidadeEspelharChat($pdo,$codigo);
-        else foagComunidadeEspelharInteracoes($pdo,$codigo);
-    } catch (Throwable $e) {
-        // O registro ja foi salvo e permanece valido no MySQL.
-        error_log('FOAG Comunidade: espelho JSON pendente: '.$e->getMessage());
-    }
-}
+/** Espelhos JSON individuais desativados; dados da Comunidade permanecem no SQL. */
+function foagComunidadeEspelharChat(PDO $pdo, string $codigo): void { }
+function foagComunidadeEspelharInteracoes(PDO $pdo, string $codigo): void { }
+function foagComunidadeEspelharAtual(PDO $pdo, string $codigo, string $nome, callable $dados): void { }
+function foagComunidadeTentarEspelhar(PDO $pdo, string $codigo, string $tipo): void { }
+

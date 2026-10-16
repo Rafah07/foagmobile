@@ -37,42 +37,13 @@ function foagPerfilValidarCodigo(string $codigo): void
     }
 }
 
-function foagPerfilLerJson(string $arquivo): array
-{
-    if (!is_file($arquivo)) {
-        throw new RuntimeException('Arquivo legado do perfil nao encontrado.');
-    }
-    $conteudo = @file_get_contents($arquivo);
-    if ($conteudo === false) {
-        throw new RuntimeException('Falha ao ler arquivo legado do perfil.');
-    }
-    $dados = json_decode($conteudo, true, 512, JSON_THROW_ON_ERROR);
-    if (!is_array($dados)) {
-        throw new RuntimeException('JSON de perfil invalido.');
-    }
-    return $dados;
-}
-
-/** Retorna campos basicos do MySQL com atributos legados adicionais preservados. */
+/** Carrega os campos utilizados pelo Perfil exclusivamente do MySQL.
+ * O parametro $arquivoJson fica na assinatura para os chamadores legados.
+ * Nenhum dado pessoal e lido de um espelho potencialmente desatualizado.
+ */
 function foagPerfilCarregar(PDO $pdo, string $codigo, string $arquivoJson): array
 {
     foagPerfilValidarCodigo($codigo);
-    // A leitura do perfil nao deve exigir a copia JSON.
-    // Se a copia existir, preservar atributos extras; nunca confiar nela para
-    // sobrescrever os campos basicos que vem do banco.
-    $json = [];
-    if (is_file($arquivoJson)) {
-        try {
-            $json = foagPerfilLerJson($arquivoJson);
-            if ((string)($json['codigo_usuario'] ?? '') !== $codigo) {
-                throw new RuntimeException('Codigo divergente no perfil JSON.');
-            }
-        } catch (Throwable $erroLegado) {
-            // Nao bloquear um perfil valido no MySQL por um espelho velho ou corrompido.
-            error_log('[FOAG 2C5A perfil JSON legado ignorado] ' . $erroLegado->getMessage());
-            $json = [];
-        }
-    }
     $sql = 'SELECT u.codigo_usuario, u.nome, u.email,
                    p.nascimento, p.telefone, p.serie, p.escola,
                    p.cidade, p.estado, p.foto, p.termos_aceitos
@@ -85,8 +56,7 @@ function foagPerfilCarregar(PDO $pdo, string $codigo, string $arquivoJson): arra
     if (!is_array($registro)) {
         throw new RuntimeException('Perfil nao encontrado no MySQL.');
     }
-    // Campos basicos sempre vem do banco; JSON guarda compatibilidade/outros campos.
-    return array_merge($json, $registro);
+    return $registro;
 }
 
 /** Grava um arquivo com rename atomico no mesmo diretorio (incl. Windows/XAMPP). */

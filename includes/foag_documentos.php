@@ -2,7 +2,7 @@
 /**
  * FOAG - Armazenamento MySQL da Agenda, Calendario e Horario.
  * 1 registro por usuario/tipo, estrutura JSON preservada nesta fase.
- * A pasta json continua recebendo espelhos temporarios para modulos legados.
+ * Nenhum arquivo JSON individual e consultado ou gravado.
  * Nao exponha /json/usuarios ou /foag-private publicamente.
  */
 
@@ -69,7 +69,7 @@ function foag_doc_json(array $documento): string
         JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
 }
 
-/** Consulta MySQL, e na primeira leitura importa JSON original se ainda nao tiver registro. */
+/** Consulta MySQL; registro ausente e inicializado com padrao seguro. */
 function foag_doc_carregar(string $codigo, string $tipo, string $arquivoJson): array
 {
     $codigo = foag_doc_codigo($codigo);
@@ -86,18 +86,8 @@ function foag_doc_carregar(string $codigo, string $tipo, string $arquivoJson): a
         return $dados;
     }
 
+    // A migracao historica foi concluida: sem registro SQL, iniciar vazio.
     $dados = foag_doc_padrao($tipo);
-    if (is_file($arquivoJson)) {
-        $conteudo = file_get_contents($arquivoJson);
-        if ($conteudo === false) {
-            throw new RuntimeException('Erro ao ler JSON original de ' . $tipo . '.');
-        }
-        $importado = json_decode($conteudo, true);
-        if (!is_array($importado)) {
-            throw new RuntimeException('JSON original de ' . $tipo . ' invalido; preservado para reparo.');
-        }
-        $dados = $importado;
-    }
     $sql = 'INSERT IGNORE INTO foag_documentos (codigo_usuario, tipo, conteudo_json) VALUES (?, ?, ?)';
     $pdo->prepare($sql)->execute([$codigo, $tipo, foag_doc_json($dados)]);
     // Se houve insercao concorrente, prevalece sempre o registro MySQL.
@@ -110,30 +100,8 @@ function foag_doc_carregar(string $codigo, string $tipo, string $arquivoJson): a
     return $decodificado;
 }
 
-function foag_doc_gravar_atomico(string $destino, string $conteudo): void
-{
-    $pasta = dirname($destino);
-    if (!is_dir($pasta)) {
-        throw new RuntimeException('Pasta JSON original nao encontrada: ' . basename($pasta));
-    }
-    $tmp = tempnam($pasta, '.foag_tmp_');
-    if ($tmp === false) {
-        throw new RuntimeException('Nao foi possivel criar arquivo temporario.');
-    }
-    try {
-        if (file_put_contents($tmp, $conteudo, LOCK_EX) !== strlen($conteudo)) {
-            throw new RuntimeException('Nao foi possivel gravar espelho JSON.');
-        }
-        if (!rename($tmp, $destino)) {
-            throw new RuntimeException('Nao foi possivel substituir espelho JSON.');
-        }
-    } finally {
-        if (file_exists($tmp)) { @unlink($tmp); }
-    }
-}
-
 /**
- * Salva o documento no MySQL e um espelho JSON para compatibilidade.
+ * Salva o documento exclusivamente no MySQL.
  * O lock serializa gravacoes entre Agenda e Calendario para este documento.
  * O callback recebe o ultimo estado confirmado e devolve o proximo estado.
  */
@@ -141,9 +109,7 @@ function foag_doc_atualizar(string $codigo, string $tipo, string $arquivoJson, c
 {
     $codigo = foag_doc_codigo($codigo);
     $tipo = foag_doc_tipo($tipo);
-    // O MySQL e a fonte oficial; espelho legado so quando a pasta existe.
-    $diretorio = dirname($arquivoJson);
-    $manterEspelho = is_dir($diretorio);
+    // JSON de usuario desativado: a persistencia e exclusivamente MySQL.
     // Os locks ficam fora da pasta publica, inclusive em desenvolvimento.
     $privado = getenv('FOAG_PRIVATE_DIR');
     if (!is_string($privado) || trim($privado) === '') {
@@ -171,33 +137,15 @@ function foag_doc_atualizar(string $codigo, string $tipo, string $arquivoJson, c
             throw new RuntimeException('O conteudo atualizado e invalido.');
         }
         $json = foag_doc_json($novo);
-        $antes = ($manterEspelho && is_file($arquivoJson)) ? file_get_contents($arquivoJson) : null;
-        if ($antes === false) {
-            throw new RuntimeException('Nao foi possivel fazer copia do JSON antes de gravar.');
-        }
-
+        // O salvamento confirmado no MySQL nunca deve depender do espelho JSON.
         $pdo->beginTransaction();
-        $arquivoAlterado = false;
         try {
             $sql = 'INSERT INTO foag_documentos (codigo_usuario, tipo, conteudo_json) VALUES (?, ?, ?) '
                  . 'ON DUPLICATE KEY UPDATE conteudo_json = VALUES(conteudo_json), atualizado_em = CURRENT_TIMESTAMP';
             $pdo->prepare($sql)->execute([$codigo, $tipo, $json]);
-            if ($manterEspelho) {
-                foag_doc_gravar_atomico($arquivoJson, $json);
-                $arquivoAlterado = true;
-            }
             $pdo->commit();
         } catch (Throwable $falha) {
             if ($pdo->inTransaction()) { $pdo->rollBack(); }
-            if ($arquivoAlterado) {
-                // Melhor esforco para devolver o espelho ao conteudo anterior.
-                try {
-                    if ($antes === null) { @unlink($arquivoJson); }
-                    else { foag_doc_gravar_atomico($arquivoJson, $antes); }
-                } catch (Throwable $restauracao) {
-                    error_log('FOAG: falha ao restaurar JSON apos erro SQL: ' . $restauracao->getMessage());
-                }
-            }
             throw $falha;
         }
         return $novo;

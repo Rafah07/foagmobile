@@ -86,31 +86,9 @@ function foagLojaLer(string $codigo): array
     return foagLojaDaLinha(foagLojaLinha($pdo, $codigo));
 }
 
-function foagLojaEscreverEspelho(string $codigo, array $loja): void
-{
-    $arquivo = foagLojaArquivo($codigo);
-    if (!is_dir(dirname($arquivo))) return; // pasta legada opcional
-    $json = json_encode(foagLojaNormalizar($loja), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-    $tmp = tempnam(dirname($arquivo), 'loja_');
-    if ($tmp === false) throw new RuntimeException('Nao foi possivel criar arquivo temporario.');
-    try {
-        if (file_put_contents($tmp, $json, LOCK_EX) === false || !rename($tmp, $arquivo)) {
-            throw new RuntimeException('Nao foi possivel gravar espelho da Loja.');
-        }
-    } finally {
-        if (is_file($tmp)) @unlink($tmp);
-    }
-}
-
-/** Espelho legado e opcional, e nunca faz rollback de uma compra confirmada. */
-function foagLojaEspelhoOpcional(string $codigo, array $loja): void
-{
-    try {
-        foagLojaEscreverEspelho($codigo, $loja);
-    } catch (Throwable $erro) {
-        error_log('[FOAG 2C3 espelho loja] ' . $erro->getMessage());
-    }
-}
+/** Compatibilidade da API interna: espelho individual desativado. */
+function foagLojaEscreverEspelho(string $codigo, array $loja): void { }
+function foagLojaEspelhoOpcional(string $codigo, array $loja): void { }
 
 function foagLojaRestaurarArquivo(string $arquivo, $anterior): void
 {

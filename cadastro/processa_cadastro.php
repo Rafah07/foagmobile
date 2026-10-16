@@ -2,7 +2,7 @@
 /**
  * FOAG | Cadastro MySQL - Etapa 3
  * Banco (usuarios/perfis) = registro principal.
- * JSON continua sendo gerado temporariamente para as paginas ainda nao migradas.
+ * Nenhum arquivo JSON individual e criado.
  * Nao altera o cadastro.php, o CSS nem as sessoes do login.
  */
 declare(strict_types=1);
@@ -199,26 +199,8 @@ try {
         'termos' => 1
     ]);
 
-    // O banco confirma primeiro. Se nao houver pasta JSON, o cadastro continua valido.
+    // Cadastro concluido exclusivamente nas tabelas usuarios e perfis.
     $pdo->commit();
-    if (is_dir($pastaUsuarios) && is_dir($pastaLogin)) {
-        try {
-            $pastaUsuario = $pastaUsuarios . '/' . $codigoUsuario;
-            if (!is_dir($pastaUsuario) && !mkdir($pastaUsuario, 0755, true)) {
-                throw new RuntimeException('Espelho de cadastro indisponivel.');
-            }
-            $pastaCriada = $pastaUsuario;
-            salvarJsonNovo($pastaUsuario . '/perfil.json', $dadosPerfil);
-            foreach (['agenda.json','calendario.json','horario.json','pomodoro.json','notas.json'] as $nomeJson) {
-                salvarJsonNovo($pastaUsuario . '/' . $nomeJson, []);
-            }
-            salvarJsonNovo($caminhoArquivoLogin, $dadosLogin);
-            $arquivoLoginCriado = $caminhoArquivoLogin;
-        } catch (Throwable $espelhoErro) {
-            error_log('[FOAG cadastro 2C4] Copia JSON opcional: ' . $espelhoErro->getMessage());
-            // Nao remover conta MySQL que ja foi confirmada.
-        }
-    }
     $mensagemFinal = 'Cadastro realizado com sucesso :)';
     $redirecionamento = '../login/index.php';
 } catch (Throwable $erro) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * FOAG Etapa 7 - Boletim/Notas: MySQL principal, JSON legado temporario.
+ * FOAG: Boletim e Notas armazenados somente no MySQL.
  * Nao inclua conexao.php no escopo global: ha variaveis com nomes iguais nos formularios.
  */
 declare(strict_types=1);
@@ -41,7 +41,7 @@ function foag_boletim_json(array $dados): string
     );
 }
 
-/** Lê do MySQL; se ainda nao houver registro, importa do JSON, sem sobrescrever o banco. */
+/** Le somente do banco; boletim ainda nao criado retorna null. */
 function foag_boletim_ler(string $codigo, string $arquivo): ?array
 {
     $codigo = foag_boletim_codigo($codigo);
@@ -49,40 +49,14 @@ function foag_boletim_ler(string $codigo, string $arquivo): ?array
     $select = $pdo->prepare('SELECT conteudo_json FROM foag_boletins WHERE codigo_usuario = ?');
     $select->execute([$codigo]);
     $texto = $select->fetchColumn();
-    if ($texto === false) {
-        if (!is_file($arquivo)) return null;
-        $textoLocal = file_get_contents($arquivo);
-        if (!is_string($textoLocal)) throw new RuntimeException('Falha ao ler o boletim original.');
-        $dados = json_decode($textoLocal, true);
-        if (!is_array($dados)) throw new RuntimeException('Boletim JSON invalido: restaure o backup.');
-        $pdo->prepare('INSERT IGNORE INTO foag_boletins (codigo_usuario, conteudo_json) VALUES (?, ?)')
-            ->execute([$codigo, foag_boletim_json($dados)]);
-        $select->execute([$codigo]);
-        $texto = $select->fetchColumn();
-        if ($texto === false) throw new RuntimeException('Falha ao recuperar boletim do banco.');
-    }
+    if ($texto === false) return null;
     $dados = json_decode((string)$texto, true);
     if (!is_array($dados)) throw new RuntimeException('Boletim MySQL invalido: nenhum dado sobrescrito.');
     return $dados;
 }
 
-function foag_boletim_escrever_espelho(string $arquivo, string $texto): void
-{
-    $pasta = dirname($arquivo);
-    if (!is_dir($pasta)) throw new RuntimeException('Pasta de dados do estudante inexistente.');
-    $tmp = tempnam($pasta, '.foag_notas_');
-    if (!is_string($tmp)) throw new RuntimeException('Nao foi possivel preparar espelho JSON.');
-    try {
-        $bytes = file_put_contents($tmp, $texto, LOCK_EX);
-        if ($bytes !== strlen($texto)) throw new RuntimeException('Falha ao escrever espelho JSON.');
-        if (!rename($tmp, $arquivo)) throw new RuntimeException('Falha ao atualizar espelho JSON.');
-    } finally {
-        if (is_file($tmp)) @unlink($tmp);
-    }
-}
-
 /**
- * Salva no MySQL e atualiza o JSON legado; se houver erro de I/O, executa rollback.
+ * Salva somente no MySQL com transacao.
  * Documento idêntico nao altera atualizado_em. Falhas jamais sao ocultadas.
  */
 function foag_boletim_salvar(string $codigo, string $arquivo, array $dados): void

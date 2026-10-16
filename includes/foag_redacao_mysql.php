@@ -1,5 +1,5 @@
 <?php
-/** FOAG 6D - redacao. Banco = fonte principal; redacoes.json = espelho temporario.
+/** FOAG Redacao: rascunhos e correcoes armazenados exclusivamente no MySQL.
  * Nao inclua conexao.php diretamente no escopo do formulario (conflito de $senha).
  */
 declare(strict_types=1);
@@ -59,8 +59,7 @@ function foag_red_ultimo(string $codigo): ?array {
 /**
  * O MySQL e a fonte oficial dos rascunhos; nao depende do redacoes.json.
  * Atualizacoes sao serializadas pela linha da conta, evitando corrida de IDs.
- * O espelho legado e produzido somente se a pasta ja existir, APOS o commit,
- * em melhor esforco; erro no arquivo jamais anula um salvamento confirmado.
+ * A gravacao confirma somente a transacao MySQL, sem arquivo individual.
  */
 function foag_red_salvar_rascunho(string $codigo, string $arquivo, array $entrada): array {
     $codigo=foag_red_codigo($codigo);
@@ -96,28 +95,6 @@ function foag_red_salvar_rascunho(string $codigo, string $arquivo, array $entrad
         throw $erro;
     }
 
-    // Nao criar pasta de estudante; arquivos antigos sao apenas compatibilidade.
-    if (is_dir(dirname($arquivo)) && !is_link(dirname($arquivo))) {
-        try {
-            $legado=['rascunhos'=>[]];
-            if (is_file($arquivo)) {
-                $antigo=file_get_contents($arquivo);
-                $decodificado=is_string($antigo) ? json_decode($antigo,true) : null;
-                if (is_array($decodificado)) $legado=$decodificado;
-            }
-            $legado['rascunhos']=$rascunhos;
-            $tmp=tempnam(dirname($arquivo),'.foag_red_');
-            if (!is_string($tmp)) throw new RuntimeException('Temporario indisponivel.');
-            try {
-                $texto=foag_red_json($legado);
-                if (file_put_contents($tmp,$texto,LOCK_EX)!==strlen($texto) || !rename($tmp,$arquivo)) {
-                    throw new RuntimeException('Falha no espelho de Redacao.');
-                }
-            } finally { if (is_file($tmp)) @unlink($tmp); }
-        } catch (Throwable $erroEspelho) {
-            error_log('[FOAG 2C5A redacao espelho opcional] '.$erroEspelho->getMessage());
-        }
-    }
     return [
         'id'=>$id,'modo_tema'=>$entrada['modo_tema'],'tema'=>$entrada['tema'],
         'contexto_tema'=>$entrada['contexto_tema'],'titulo'=>$entrada['titulo'],

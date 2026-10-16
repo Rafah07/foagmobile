@@ -1,3 +1,0 @@
-# FOAG - arquivos auxiliares PHP nao sao paginas publicas
-# O PHP ainda consegue usa-los via require/include.
-Require all denied
